@@ -938,6 +938,162 @@
           }
         }
       ]
+    },
+    {
+      "name": "26 Contract — login as buyer owner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"owner@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json().data;",
+              "pm.collectionVariables.set(\"ownerToken\", d.accessToken);",
+              "pm.test(\"role CONTRACT_OWNER\", () => pm.expect(d.user.role).to.eql(\"CONTRACT_OWNER\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Contract — list templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ownerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/templates",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "templates"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+              "const list = pm.response.json().data.contractTemplates;",
+              "pm.test(\"has seed templates\", () => pm.expect(list.length).to.be.above(0));",
+              "const tpl = list.find((t) => t.id === \"BUYER_FIRST\") || list[0];",
+              "pm.collectionVariables.set(\"templateId\", tpl.id);",
+              "pm.collectionVariables.set(\"templateVersion\", tpl.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Contract — create draft (POST /contracts)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ownerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/contracts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contracts"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"templateVersion\": {{templateVersion}},\n  \"title\": \"Postman Contract Draft\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"S015\",\n  \"valueMillion\": \"1000.00\",\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-30\",\n  \"signers\": [\n    { \"party\": \"BUYER\", \"userId\": \"u-owner\" },\n    { \"party\": \"SUPPLIER\", \"userId\": \"u-supplier\" }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+              "const c = pm.response.json().data;",
+              "pm.test(\"state DRAFT\", () => pm.expect(c.state).to.eql(\"DRAFT\"));",
+              "pm.collectionVariables.set(\"contractId\", c.id);",
+              "pm.collectionVariables.set(\"contractVersion\", c.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Contract — read draft (GET /contracts/:id)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ownerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/contracts/{{contractId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contracts",
+            "{{contractId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+              "const c = pm.response.json().data;",
+              "pm.test(\"matches created draft\", () => pm.expect(c.id).to.eql(pm.collectionVariables.get(\"contractId\")));"
+            ]
+          }
+        }
+      ]
     }
   ],
   "variable": [
@@ -963,6 +1119,26 @@
     },
     {
       "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "ownerToken",
+      "value": ""
+    },
+    {
+      "key": "templateId",
+      "value": ""
+    },
+    {
+      "key": "templateVersion",
+      "value": ""
+    },
+    {
+      "key": "contractId",
+      "value": ""
+    },
+    {
+      "key": "contractVersion",
       "value": ""
     }
   ]

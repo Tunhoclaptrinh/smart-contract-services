@@ -40,7 +40,11 @@ services:
       RABBITMQ_DEFAULT_USER: scw
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-scw-dev}
     ports: ["127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"]
-    volumes: ["rabbitmq-data:/var/lib/rabbitmq"]
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      # Pre-declare scw.events, scw.dlx, audit.all and audit.all.dlq (definitions.local.path / load_definitions).
+      - ./infra/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-definitions.conf:ro
     networks: [backend]
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
