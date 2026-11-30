@@ -2,6 +2,7 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **feat(nest-common,contracts): enforce record-level permissions and validate permissions.json schema** — đổi `contract-drafts` sang phạm vi `own` cho `CONTRACT_OWNER`/`LEGAL_REVIEWER` và thêm `recordScopes` cấu hình được trong `packages/contracts/permissions.json`; `permissions.ts` kiểm schema ngay lúc khởi động (`validatePermissionMatrix`, `reloadPermissions`, `isRecordVisible`); `BaseService` lọc theo từng bản ghi ngay ở `list`/`export` và kiểm đúng thao tác ở `get`/`update`/`remove`/`bulkDelete`; cập nhật `MODULES.md` và `docs/HE_THONG.md`
 - **fix(scripts): skip docs check on core/sync-base or repos without origin/base** — `scripts/check-docs-updated.mjs` thoát `0` kèm lý do khi chạy trên nhánh `core/sync-base` hoặc khi repo không có `origin/base` (như các repo service khi push nhánh đồng bộ); thêm test tại `scripts/check-docs-updated.test.mjs`
 - **fix(nest-common): coalesce concurrent JWKS fetches on cold start** — `refreshJwks()` dùng chung một promise đang chạy (`jwksInFlight`) để các request đồng thời khi mới khởi động không nhận `401 INVALID_SESSION` trong lúc request đầu đang tải JWKS; cập nhật test `auth-token.test.mjs` và `MODULES.md`
 - **ci(stack): run MS-R8 fault experiments and upload JSON results** — job `stack` chạy `docs/thi-nghiem/run.sh` (khi có trên `main`), in và lưu artifact `fault-experiment-results`

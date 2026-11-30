@@ -27,7 +27,7 @@ gốc.
 | Tệp | Làm gì | Dùng |
 | --- | --- | --- |
 | `auth-token.ts` | JWT RS256: identity ký bằng `JWT_PRIVATE_KEY`, công bố `publicJwks()`; nơi khác kiểm bằng `JWT_PUBLIC_KEY` hoặc `JWKS_URL` (tự tải lại khi gặp `kid` lạ, gộp các lượt gọi đồng thời thành một request JWKS); dev tự sinh khoá ở `.data-jwt` (production chỉ khi `JWT_GENERATE_KEY=true`); `JwtAuthGuard` đặt `req.user` từ claims, không gọi identity | `signActorToken`, `verifyActorTokenAsync`, `JwtAuthGuard`, `publicJwks` |
-| `permissions.ts` | Ma trận quyền từ `packages/contracts/permissions.json`, phạm vi `all`/`own` | `@RequirePermission("x:read")`, `can(role, key)`, `scopeOf` |
+| `permissions.ts` | Ma trận quyền từ `packages/contracts/permissions.json`, kiểm schema ngay lúc khởi động (`validatePermissionMatrix`, `loadPermissionMatrix`, `reloadPermissions`), phạm vi `all`/`org`/`own`/`assigned` và quy tắc bản ghi `recordScopes` (`isRecordVisible`); sửa được trực tiếp qua `permissions.json` mà không đổi mã; mỗi service chỉ sửa mục resource mình sở hữu | `@RequirePermission("x:read")`, `can(role, key)`, `scopeOf`, `isRecordVisible` |
 | `roles.ts`, `guards/roles.guard.ts`, `decorators/*` | Vai trò, `@Public()`, `@Roles()`, `@CurrentUser()`, `@TenantId()` | decorator trên controller |
 | `permissions.controller.ts` | `GET /permissions`: xem ma trận quyền (cần `permissions:read`) | thêm vào module |
 
@@ -74,7 +74,7 @@ Toán tử theo kiểu: chuỗi `eq ne in nin contains startsWith isNull`; số 
 
 | Tệp | Làm gì |
 | --- | --- |
-| `services/base.service.ts` | Toàn bộ luật trên: phạm vi tổ chức, quyền theo thao tác, kiểm trường, tham chiếu, trùng `unique`, nhật ký |
+| `services/base.service.ts` | Toàn bộ luật trên: phạm vi tổ chức và từng bản ghi theo `isRecordVisible` (`all`/`org`/`own`/`assigned`, lọc ngay ở danh sách/xuất, chi tiết ngoài phạm vi trả `404 RECORD_NOT_FOUND`, sửa/xoá ngoài phạm vi `update`/`delete` trả `403 PERMISSION_DENIED`), quyền theo thao tác, kiểm trường, tham chiếu, trùng `unique`, nhật ký |
 | `controllers/base.controller.ts` | Route; `columns`, `export`, `template` khai báo trước `:id` |
 | `dto/resource.dto.ts` | DTO lớp 1 (hình dạng): `ListQueryDto`, `ExportQueryDto`, `ImportBodyDto`, `BulkDeleteDto`, `TemplateQueryDto` |
 | `utils/query-builder.ts` | `parseFilterConditions`, `meets`, `operatorsFor`, `compareCells` (thứ tự tiếng Việt) |
