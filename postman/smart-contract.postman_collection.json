@@ -971,9 +971,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
-              "const data = pm.response.json().data;",
-              "pm.collectionVariables.set(\"ownerToken\", data.accessToken);",
-              "pm.test(\"role CONTRACT_OWNER\", () => pm.expect(data.user.role).to.eql(\"CONTRACT_OWNER\"));"
+              "const d = pm.response.json().data;",
+              "pm.collectionVariables.set(\"ownerToken\", d.accessToken);",
+              "pm.test(\"role CONTRACT_OWNER\", () => pm.expect(d.user.role).to.eql(\"CONTRACT_OWNER\"));"
             ]
           }
         }
