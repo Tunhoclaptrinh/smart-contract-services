@@ -135,6 +135,7 @@ flowchart LR
 | Đầu vào | DTO + `ValidationPipe` toàn cục; CRUD chung kiểm theo `resources.json` | `dto/`, `BaseService` |
 | Danh sách | `/resources/:r` có lọc theo toán tử, cột, facets, nhập, xuất | `MODULES.md` |
 | Lần vết | `x-request-id` từ gateway đi qua mọi service | `bootstrap.ts` |
+| Tiền tệ | Chuỗi số nguyên đồng đầy đủ (`"1000000000"`, schema `money-vnd.v1.json`), tính bằng `BigInt`, hiển thị qua `money.ts` | `money.ts`, `schemas/money-vnd.v1.json` |
 | Nhật ký | ghi qua `Repository.mutate/transact` (chuỗi băm) | `repository.ts` |
 | Dữ liệu | một schema mỗi service (`PG_SCHEMA`), `STORAGE_DRIVER=file` khi test | `postgres-store.ts` |
 

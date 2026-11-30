@@ -79,7 +79,8 @@ Toán tử theo kiểu: chuỗi `eq ne in nin contains startsWith isNull`; số 
 | `dto/resource.dto.ts` | DTO lớp 1 (hình dạng): `ListQueryDto`, `ExportQueryDto`, `ImportBodyDto`, `BulkDeleteDto`, `TemplateQueryDto` |
 | `utils/query-builder.ts` | `parseFilterConditions`, `meets`, `operatorsFor`, `compareCells` (thứ tự tiếng Việt) |
 | `utils/csv.ts`, `utils/csv-parse.ts`, `utils/xlsx.ts` | Ghi CSV (BOM, chống chèn công thức `safeCell`), đọc CSV RFC 4180, ghi XLSX; `attachmentHeader`, `stampedName` |
-| `field-validation.ts` | `fieldProblem`, `draftProblems` (trần phạt `PENALTY_CAP_EXCEEDS_LEGAL_LIMIT`), `invoiceProblems`: luật trường và hồ sơ, **cùng bản** với `@scw/contracts` ở web |
+| `field-validation.ts` | `fieldProblem`, `draftProblems` (trần phạt `PENALTY_CAP_EXCEEDS_LEGAL_LIMIT`), `invoiceProblems`: luật trường, kiểm tiền đồng nguyên qua `money.ts` (`valueVnd`/`amountVnd` chuẩn, giữ `valueMillion`/`amountMillion` chuyển tiếp), **cùng bản** với `@scw/contracts` ở web |
+| `money.ts` | Quy ước tiền đồng nguyên (`packages/contracts/schemas/money-vnd.v1.json`, chuỗi `"0"` hoặc `/^[1-9]\d*$/` như `"1000000000"`, không dùng số thực hay đơn vị triệu); hàm dùng chung `parseVnd`, `compareVnd`, `addVnd`, `subtractVnd`, `multiplyVndByRate`, `multiplyVndByPercent`, `millionToVnd`, `formatVnd` (`full`/`compact`/`million` theo `vi`/`en`), `tryFormatVnd`, **cùng bản** với `@scw/contracts` ở web |
 | `listing.ts` | Engine danh sách trong bộ nhớ cho dữ liệu không qua `/resources` (dữ liệu mẫu, luồng); cùng ý nghĩa `contains`/`gte`/`lte` |
 
 ## Định dạng lỗi
@@ -113,5 +114,5 @@ Toán tử theo kiểu: chuỗi `eq ne in nin contains startsWith isNull`; số 
 
 ## Test
 
-`packages/nest-common/test/*.test.mjs` (chạy trên `dist`, `pnpm test`): `problem`, `list-engine`,
+`packages/nest-common/test/*.test.mjs` (chạy trên `dist`, `pnpm test`): `problem`, `money`, `permissions`, `list-engine`,
 `import`, `export`, `auth-token`, `service-client`, `idempotency`, `events`, `outbox`; `postgres.test.mjs` chạy khi có `DATABASE_URL`.
