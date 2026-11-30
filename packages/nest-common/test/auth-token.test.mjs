@@ -132,7 +132,7 @@ test("concurrent callers share one in-flight JWKS fetch without failing", async 
   });
   try {
     const results = await Promise.all([
-      verifyActorTokenAsync(token),
+      refreshJwks(true).then(() => verifyActorTokenAsync(token)),
       verifyActorTokenAsync(token),
       verifyActorTokenAsync(token),
     ]);
