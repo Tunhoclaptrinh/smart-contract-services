@@ -4,16 +4,12 @@
 # Web and Postman call the gateway only (http://127.0.0.1:3000/api/v1); services publish no port.
 # Each service has its own database (MS-R2), created by infra/postgres-init.sql.
 name: smart-contract
-x-infrastructure: &infrastructure
-  postgres: { condition: service_healthy }
-  rabbitmq: { condition: service_healthy }
 x-service: &service
   restart: unless-stopped
   networks: [backend]
   depends_on:
-    <<: *infrastructure
-    # Bind the audit queue before any producer can publish its first entries.
-    audit: { condition: service_healthy }
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
 services:
   postgres:
     image: postgres:17.6
@@ -127,7 +123,6 @@ services:
 
   audit:
     <<: *service
-    depends_on: *infrastructure
     build: { context: ../btl-backend-audit, dockerfile: service/Dockerfile }
     environment:
       SERVICE_NAME: audit
