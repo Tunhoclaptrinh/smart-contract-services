@@ -2,7 +2,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -154,4 +154,42 @@ test("each client address has its own request budget", async () => {
     headers: { "x-forwarded-for": "198.51.100.8" },
   });
   assert.equal(other.status, 200);
+});
+
+test("routes.json covers audit, signing, and contract endpoints without prefix overlap", () => {
+  const routesFile = JSON.parse(
+    readFileSync(new URL("../routes.json", import.meta.url), "utf8"),
+  );
+  const prefixes = routesFile.routes.map((r) => r.prefix);
+  assert.equal(new Set(prefixes).size, prefixes.length);
+
+  const expected = [
+    ["/api/v1/audit-entries", "audit"],
+    ["/api/v1/audit/overview", "audit"],
+    ["/api/v1/audit/verify", "audit"],
+    ["/api/v1/audit/anchors", "audit"],
+    ["/api/v1/notifications", "audit"],
+    ["/api/v1/notifications/n1/read", "audit"],
+    ["/api/v1/dlq", "audit"],
+    ["/api/v1/dlq/m1/replay", "audit"],
+    ["/api/v1/documents", "signing"],
+    ["/api/v1/documents/d1/content", "signing"],
+    ["/api/v1/signing-sessions", "signing"],
+    ["/api/v1/signing-sessions/s1/steps/1/sign", "signing"],
+    ["/api/v1/verifications", "signing"],
+    ["/api/v1/verifications/v1", "signing"],
+    ["/api/v1/public/verify", "signing"],
+    ["/api/v1/templates", "contract"],
+    ["/api/v1/contracts", "contract"],
+    ["/api/v1/contracts/c1/transitions", "contract"],
+  ];
+  for (const [path, service] of expected) {
+    const matched = routeFor(routesFile.routes, path);
+    assert.equal(matched?.service, service, `${path} -> ${service}`);
+  }
+  assert.equal(
+    isPublic(routesFile.public, "GET", "/api/v1/public/verify"),
+    true,
+  );
+  assert.equal(isPublic(routesFile.public, "GET", "/api/v1/contracts"), false);
 });
