@@ -183,6 +183,13 @@ async function runF2(adminToken) {
   let identityResult = null;
   if (MODE === "stack") {
     const gatewayLimit = Number(process.env.GATEWAY_RATE_LIMIT ?? 600);
+    const warmup = await reqJson(`${BASE_URL}/audit/overview`, {
+      headers: {
+        authorization: `Bearer ${adminToken}`,
+        "x-forwarded-for": "198.51.100.248",
+      },
+    });
+    assert.equal(warmup.status, 200);
     const clientIp = "198.51.100.200";
     const start = performance.now();
     let allowed = 0;
