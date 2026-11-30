@@ -121,6 +121,12 @@
     "GET /api/v1/auth/demo-accounts",
     "POST /api/v1/auth/demo-login",
     "GET /api/v1/auth/outbox",
+    "GET /api/v1/auth/providers",
+    "GET /api/v1/auth/oauth/github/start",
+    "GET /api/v1/auth/oauth/github/callback",
+    "GET /api/v1/auth/oauth/google/start",
+    "GET /api/v1/auth/oauth/google/callback",
+    "POST /api/v1/auth/oauth/exchange",
     "GET /api/v1/.well-known/jwks.json",
     "GET /api/v1/public/*",
     "POST /api/v1/bank-callbacks"

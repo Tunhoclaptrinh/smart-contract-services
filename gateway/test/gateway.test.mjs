@@ -192,4 +192,24 @@ test("routes.json covers audit, signing, and contract endpoints without prefix o
     true,
   );
   assert.equal(isPublic(routesFile.public, "GET", "/api/v1/contracts"), false);
+  assert.equal(
+    isPublic(routesFile.public, "GET", "/api/v1/auth/providers"),
+    true,
+  );
+  assert.equal(
+    isPublic(routesFile.public, "GET", "/api/v1/auth/oauth/github/start"),
+    true,
+  );
+  assert.equal(
+    isPublic(routesFile.public, "POST", "/api/v1/auth/oauth/exchange"),
+    true,
+  );
+  assert.equal(
+    isPublic(routesFile.public, "GET", "/api/v1/auth/oauth/links"),
+    false,
+  );
+  assert.equal(
+    isPublic(routesFile.public, "POST", "/api/v1/auth/oauth/link/github"),
+    false,
+  );
 });
