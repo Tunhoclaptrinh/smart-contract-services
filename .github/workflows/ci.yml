@@ -100,6 +100,13 @@ jobs:
         working-directory: btl-backend
         run: docker compose up --build --wait --wait-timeout 240
       - if: steps.has.outputs.compose == 'true'
+        name: Verify pre-declared audit.all queue exists in RabbitMQ
+        run: |
+          curl -sf -u scw:scw-dev http://127.0.0.1:15672/api/queues/%2F/audit.all | node -e '
+            const q = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            if (q.name !== "audit.all" || !q.durable) process.exit(1);
+            console.log("audit.all ready:", q.name, "arguments=", JSON.stringify(q.arguments));'
+      - if: steps.has.outputs.compose == 'true'
         name: Listen on the event bus (a test queue bound to every event)
         run: |
           api=http://127.0.0.1:15672/api; auth=scw:scw-dev
