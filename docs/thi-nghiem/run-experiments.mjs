@@ -49,7 +49,10 @@ const msSince = (start) => Number((performance.now() - start).toFixed(2));
 
 async function reqJson(url, init = {}) {
   const start = performance.now();
-  const res = await fetch(url, init);
+  const res = await fetch(url, {
+    ...init,
+    headers: { connection: "close", ...(init.headers ?? {}) },
+  });
   const text = await res.text();
   let body;
   try {
