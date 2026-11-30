@@ -2,6 +2,7 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **fix(nest-common): coalesce concurrent JWKS fetches on cold start** — `refreshJwks()` dùng chung một promise đang chạy (`jwksInFlight`) để các request đồng thời khi mới khởi động không nhận `401 INVALID_SESSION` trong lúc request đầu đang tải JWKS; cập nhật test `auth-token.test.mjs` và `MODULES.md`
 - **ci(stack): run MS-R8 fault experiments and upload JSON results** — job `stack` chạy `docs/thi-nghiem/run.sh` (khi có trên `main`), in và lưu artifact `fault-experiment-results`
 - **feat(nest-common)!: rename draft penalty cap error code to PENALTY_CAP_EXCEEDS_LEGAL_LIMIT** — **BREAKING CHANGE (thay đổi phá vỡ tương thích)**: `draftProblems()` trong `field-validation.ts` trả `PENALTY_CAP_EXCEEDS_LEGAL_LIMIT` thay `PENALTY_OVER_LEGAL_CAP` theo bộ mã lỗi mới trong `docs/PHAN_TICH_THIET_KE.md` (cùng `PAYMENT_SPLIT_INVALID`, `MILESTONE_DATES_INVALID`); cập nhật test và `MODULES.md`
 - **feat(infra,ci): pre-declare RabbitMQ audit.all queue and bindings** — thêm `infra/rabbitmq/definitions.json` (`scw.events`, `scw.dlx`, `audit.all`, `audit.all.dlq`, binding `#` khớp `bus.ts`) và `infra/rabbitmq/rabbitmq.conf` (`definitions.local.path`); job CI `stack` kiểm tra queue `audit.all` tồn tại ngay sau `compose up`
