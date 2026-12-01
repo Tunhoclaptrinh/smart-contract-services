@@ -167,3 +167,42 @@ Sau khi stack chạy và khỏe qua gateway (`http://127.0.0.1:3000/api/v1`):
   ```bash
   node scripts/e2e.mjs --out e2e-results.json
   ```
+
+## Quản trị quyền có phiên bản (P3)
+
+Identity sở hữu `permission-versions` (không mở CRUD chung), API quản trị `/permissions/matrix`
+và lịch sử `/permissions/matrix/history`. Chỉ `SYSTEM_ADMIN` có `administration:update` đọc/sửa
+quản trị; `GET /permissions/effective` cho mọi phiên hợp lệ để web dùng cùng một nguồn dữ liệu.
+Ghi từng ô dùng PUT `/permissions/matrix/{role}/{permissionKey}` với `{ scope, reason, version }`;
+reset dùng POST `/permissions/matrix/reset` với `{ reason, version }`. `none` là thu hồi grant.
+Giữ GET `/permissions` cho client đọc cũ. Gateway đã định tuyến tiền tố `/permissions` về identity.
+
+```mermaid
+sequenceDiagram
+  participant W as Web quản trị
+  participant I as Identity
+  participant D as Repository identity
+  participant B as Bus
+  participant S as Service Node
+  W->>I: PUT cell (scope, reason, version)
+  I->>I: role + permission + maxScope + chống tự nâng quyền
+  I->>D: transact revision + hash-chain audit + outbox
+  I->>I: reloadPermissions
+  I-->>W: matrix phiên bản mới
+  D->>B: outbox permissions.changed
+  B->>S: snapshot mới
+  S->>S: lưu replica riêng + reloadPermissions
+  W->>I: nạp lại matrix / lịch sử
+```
+
+Danh sách `maxScope` giữ các phạm vi all đã được khai báo trước đây; vai trò khác chỉ tối đa org.
+Bổ sung các quyền mà audit/execution đang sở hữu và giữ phạm vi documents của signing trong
+ma trận chuẩn để snapshot runtime không làm mất quyền service đã khai báo. Web dùng TanStack Query,
+invalidate sau mỗi lần ghi, làm mới mỗi 30 giây và khi quay lại cửa sổ. Redux chỉ giữ danh tính phiên;
+menu, ROUTE_PERMISSIONS, Can, withPermission và usePermission đọc grant suy ra từ API.
+
+Rollout: đưa PR chassis vào base theo quy trình được duyệt, đồng bộ vào nhánh service rồi chạy kiểm
+tra và triển khai từng service; không sửa mã nghiệp vụ của thành viên. BUS_URL phải bật ở môi trường
+nhiều service. Trong lúc bus lỗi, replica giữ bản cuối và nhận bù qua queue/outbox khi bus phục hồi.
+Các thao tác quản trị luôn đọc revision chủ, version cũ bị từ chối. Chưa triển khai thì các service
+đang chạy vẫn dùng chassis cũ; commit cục bộ không thay đổi môi trường đang triển khai.

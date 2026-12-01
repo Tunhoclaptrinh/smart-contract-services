@@ -67,3 +67,12 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 - **chore: add ESLint and Prettier** — luật lint và định dạng dùng chung (lấy từ CodeCash)
 - **chore: scaffold the API service with NestJS and TypeScript** — NestJS 11, TypeScript `strict`, tiền tố `/api/v1`, `GET /health`
 - **docs: plan the backend base** — phân tích phần nền, nguồn lấy từ CodeCash và thứ tự dựng (`docs/PHAN_TICH.md`)
+
+## Unreleased — runtime permission administration
+
+- Add versioned permission edits/reset with mandatory reasons, optimistic concurrency, role ceilings,
+  self-escalation prevention and protected SYSTEM_ADMIN administration grants.
+- Commit permission revisions, per-cell hash-chain audit and permissions.changed outbox events atomically.
+- Restore runtime snapshots on startup and synchronize Node service replicas over durable bus queues,
+  including initial synchronization for a newly started service.
+- Keep GET /permissions and expose effective grants plus protected matrix/history management endpoints.
