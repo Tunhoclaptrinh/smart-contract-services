@@ -1041,7 +1041,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"templateVersion\": {{templateVersion}},\n  \"title\": \"Postman Contract Draft\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"S015\",\n  \"valueMillion\": \"1000.00\",\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-30\",\n  \"signers\": [\n    { \"party\": \"BUYER\", \"userId\": \"u-owner\" },\n    { \"party\": \"SUPPLIER\", \"userId\": \"u-supplier\" }\n  ]\n}"
+          "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"templateVersion\": {{templateVersion}},\n  \"title\": \"Postman Contract Draft\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"S015\",\n  \"valueVnd\": \"1000000000\",\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-30\",\n  \"signers\": [\n    { \"party\": \"BUYER\", \"userId\": \"u-owner\" },\n    { \"party\": \"SUPPLIER\", \"userId\": \"u-supplier\" }\n  ]\n}"
         }
       },
       "event": [
