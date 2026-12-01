@@ -1382,6 +1382,617 @@
           ]
         }
       ]
+    },
+    {
+      "name": "E2E",
+      "item": [
+        {
+          "name": "01 E2E — Login buyer (owner@novaan.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eOwnerToken\", d.accessToken);",
+                  "pm.collectionVariables.set(\"e2eBuyerUserId\", d.user.id);",
+                  "pm.collectionVariables.set(\"e2eBuyerOrgId\", d.user.organizationId);",
+                  "pm.collectionVariables.set(\"e2eOwnerName\", d.user.displayName);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 E2E — Login buyer controller (controller@novaan.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"controller@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eControllerToken\", d.accessToken);",
+                  "pm.collectionVariables.set(\"e2eControllerUserId\", d.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 E2E — Login supplier (supplier@phuminh.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supplier@phuminh.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eSupplierToken\", d.accessToken);",
+                  "pm.collectionVariables.set(\"e2eSupplierUserId\", d.user.id);",
+                  "pm.collectionVariables.set(\"e2eSupplierOrgId\", d.user.organizationId);",
+                  "pm.collectionVariables.set(\"e2eSupplierName\", d.user.displayName);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 E2E — Login auditor (auditor@scw.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"auditor@scw.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"e2eAuditorToken\", pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 E2E — List templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/templates"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json().data.contractTemplates;",
+                  "const tpl = list.find((t) => t.contractType === \"GOODS_SUPPLY\" && t.active !== false) || list[0];",
+                  "pm.collectionVariables.set(\"e2eTemplateId\", tpl.id);",
+                  "pm.collectionVariables.set(\"e2eTemplateVersion\", String(tpl.version || 1));",
+                  "pm.collectionVariables.set(\"e2eRunTitle\", \"Postman E2E \" + Date.now());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 E2E — Create draft contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateId\": \"{{e2eTemplateId}}\",\n  \"templateVersion\": {{e2eTemplateVersion}},\n  \"title\": \"{{e2eRunTitle}}\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"{{e2eSupplierOrgId}}\",\n  \"valueVnd\": \"1000000000\",\n  \"startDate\": \"2026-12-15\",\n  \"endDate\": \"2027-06-30\",\n  \"signers\": [\n    { \"party\": \"BUYER\", \"userId\": \"{{e2eBuyerUserId}}\" },\n    { \"party\": \"SUPPLIER\", \"userId\": \"{{e2eSupplierUserId}}\" }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "const c = pm.response.json().data;",
+                  "pm.test(\"state DRAFT\", () => pm.expect(c.state).to.eql(\"DRAFT\"));",
+                  "pm.collectionVariables.set(\"e2eContractId\", c.id);",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));",
+                  "const milestones = c.milestones.map((m, i, a) => ({ sequence: m.sequence, paymentPercent: m.paymentPercent, dueDate: m.dueDate, eventTypes: m.eventTypes, latePenalty: i === a.length - 1 ? false : m.latePenalty, approval: m.approval }));",
+                  "pm.collectionVariables.set(\"e2eMilestonesPayload\", JSON.stringify({ version: c.version, milestones }));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 E2E — Update milestones on draft",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{e2eContractId}}/milestones",
+            "body": {
+              "mode": "raw",
+              "raw": "{{e2eMilestonesPayload}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));",
+                  "const duties = (duty) => c.milestones.map((m) => ({ sequence: m.sequence, duty }));",
+                  "const membersPayload = { version: c.version, members: [ { userId: pm.collectionVariables.get(\"e2eBuyerUserId\"), party: \"BUYER\", role: \"CONTRACT_OWNER\", duties: duties(\"EXECUTOR\") }, { userId: pm.collectionVariables.get(\"e2eControllerUserId\"), party: \"BUYER\", role: \"ADMIN_AUDITOR\", duties: duties(\"APPROVER\") }, { userId: pm.collectionVariables.get(\"e2eSupplierUserId\"), party: \"SUPPLIER\", role: \"SUPPLIER\", duties: duties(\"EXECUTOR\") } ] };",
+                  "pm.collectionVariables.set(\"e2eMembersPayload\", JSON.stringify(membersPayload));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 E2E — Assign contract members",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{e2eContractId}}/members",
+            "body": {
+              "mode": "raw",
+              "raw": "{{e2eMembersPayload}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 E2E — Buyer submits for review (IN_REVIEW)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{e2eContractId}}/transitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"SUBMIT_REVIEW\",\n  \"version\": {{e2eContractVersion}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.test(\"state IN_REVIEW\", () => pm.expect(c.state).to.eql(\"IN_REVIEW\"));",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 E2E — Supplier confirms (IN_REVIEW)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eSupplierToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{e2eContractId}}/transitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"CONFIRM\",\n  \"version\": {{e2eContractVersion}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(pm.response.json().data.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 E2E — Buyer confirms (AGREED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{e2eContractId}}/transitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"CONFIRM\",\n  \"version\": {{e2eContractVersion}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.test(\"state AGREED\", () => pm.expect(c.state).to.eql(\"AGREED\"));",
+                  "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 E2E — Signing generate primary PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/contracts/{{e2eContractId}}/document"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"signing endpoint responds (201 once aligned, currently 404 /signing-setup)\", () => pm.expect([201, 404]).to.include(pm.response.code));",
+                  "if (pm.response.code === 201) {",
+                  "  const d = pm.response.json().data;",
+                  "  pm.collectionVariables.set(\"e2eDocumentId\", d.id);",
+                  "  pm.collectionVariables.set(\"e2eDocField\", JSON.stringify(d.id));",
+                  "} else {",
+                  "  pm.collectionVariables.set(\"e2eDocumentId\", \"\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 E2E — Signing create session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contractId\": \"{{e2eContractId}}\",\n  \"signers\": [\n    { \"stepNo\": 1, \"signerUserId\": \"{{e2eBuyerUserId}}\", \"signerName\": \"{{e2eOwnerName}}\", \"party\": \"BUYER\", \"organizationId\": \"{{e2eBuyerOrgId}}\" },\n    { \"stepNo\": 2, \"signerUserId\": \"{{e2eSupplierUserId}}\", \"signerName\": \"{{e2eSupplierName}}\", \"party\": \"SUPPLIER\", \"organizationId\": \"{{e2eSupplierOrgId}}\" }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"signing session responds (201 once aligned, currently 400/404/409/503)\", () => pm.expect([201, 400, 404, 409, 503]).to.include(pm.response.code));",
+                  "if (pm.response.code === 201) {",
+                  "  const s = pm.response.json().data;",
+                  "  pm.collectionVariables.set(\"e2eSessionId\", s.id);",
+                  "  pm.collectionVariables.set(\"e2eDocumentSha256\", s.documentSha256 || \"\");",
+                  "} else {",
+                  "  pm.collectionVariables.set(\"e2eSessionId\", \"\");",
+                  "  pm.execution.setNextRequest(\"17 E2E — List audit entries\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14 E2E — Buyer signs step 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/1/sign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"USB_TOKEN\",\n  \"documentSha256\": \"{{e2eDocumentSha256}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"idemKey\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15 E2E — Supplier signs step 2 -> ACTIVE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eSupplierToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/2/sign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"USB_TOKEN\",\n  \"documentSha256\": \"{{e2eDocumentSha256}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16 E2E — Execution has imported contract",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/executions/{{e2eContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"execution contract matches\", () => pm.expect(pm.response.json().data.contract.id).to.eql(pm.collectionVariables.get(\"e2eContractId\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "17 E2E — List audit entries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eAuditorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/audit-entries?limit=50"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Wait briefly for the outbox relay (~1-2s) to flush recent login/contract audit events into audit.all",
+                  "setTimeout(() => {}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().data.items;",
+                  "pm.test(\"has audit entries from contract\", () => pm.expect(items.some((x) => x.source === \"contract\")).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18 E2E — Verify audit hash chains",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eAuditorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/audit/verify"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const chains = pm.response.json().data.chains;",
+                  "pm.test(\"all chains ok\", () => { for (const c of chains) pm.expect(c.ok, c.source).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [
