@@ -2,6 +2,7 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **docs(base): tighten `docs/GIAO_DIEN_CU.md`** — thêm luật số một: tái dùng giao diện CodeCash cũ tối đa (chép nguyên, chỉ đổi API, tiền, quyền, chữ; cấm thiết kế lại hay bỏ phần giao diện), kèm bằng chứng bắt buộc trong PR
 - **docs(base): add `docs/GIAO_DIEN_CU.md`** — yêu cầu chuyển các màn của CodeCash cũ sang bản BTL cho từng thành viên (luật chung: chép nguyên màn rồi đổi API và tiền; kịch bản bấm test và ảnh chụp tự động bắt buộc cho mọi tính năng; việc của TV2 đến TV6; hạn 5/12)
 - **test(base): add `scripts/check-permission-admin.mjs`** — kiểm sống phần quản lý quyền qua gateway (đọc ma trận, thiếu lý do, không phải quản trị, sai phiên bản → 409, bảo vệ quản trị viên cuối, lịch sử, service khác theo kịp, đặt lại mặc định); in PASS hoặc FAIL từng mục, thoát mã 1 khi có mục hỏng
 - **ci, docs: require all ten E2E steps and record the aligned signing run** — job stack chạy `scripts/e2e.mjs --require-steps 1..10` (trước đó chỉ 1–5 và 10); `docs/E2E_KET_QUA.md` ghi lần chạy 10/10 sau khi signing khớp contract, các lỗi đã sửa và khoản nợ còn lại (`/package` của contract thiếu `ruleSet` và tên tổ chức thật)

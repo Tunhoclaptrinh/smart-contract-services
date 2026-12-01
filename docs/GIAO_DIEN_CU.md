@@ -6,6 +6,14 @@ API và tiền. Hạn chót chung: 5/12 để còn tuần cuối sửa lỗi, đ
 
 ## 0. Luật chung (đọc trước, dán vào mọi prompt giao cho agent)
 
+**LUẬT SỐ MỘT (khắt khe): tái dùng giao diện CodeCash cũ tối đa.** Chép nguyên màn (bố cục, thành phần,
+CSS module, mọi cột, tab, bộ lọc, biểu đồ, panel) rồi chỉ đổi lời gọi API, tiền, quyền, chữ, tên dự
+án. Cấm thiết kế lại, đơn giản hoá, thay thành phần cũ bằng bản tự viết, hay bỏ phần giao diện vì
+backend chưa có dữ liệu (giữ giao diện, hiện trạng thái rỗng). Mỗi PR chuyển màn phải kèm: bảng đối
+chiếu tệp cũ → mới, danh sách chức năng đã giữ, ảnh chụp cạnh nhau cũ và mới, kịch bản bấm test, kết
+quả `git diff --no-index --stat`. Thiếu một thứ thì PR bị trả. Văn bản đầy đủ: `btl-frontend/CLAUDE.md`
+mục 4a (AI đọc qua `AGENTS.md`), mẫu PR `.github/pull_request_template.md`.
+
 - Mã cũ ở `../codecash/apps/web/src/` CHỈ ĐỌC. Không sửa, không commit ở đó.
 - Đọc trước: `btl-frontend/CLAUDE.md`, `docs/DOI_CHIEU_CODECASH.md` (bảng màn, chủ, service),
   `docs/QUY_TRINH_NHANH.md`.
