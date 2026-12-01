@@ -1096,6 +1096,402 @@
       ]
     },
     {
+      "name": "TV2 — Contract",
+      "item": [
+        {
+          "name": "01 Login supplier (supplier@phuminh.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supplier@phuminh.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tv2SupplierToken\", pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Login a buyer colleague outside the contract (controller@novaan.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"controller@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tv2OutsiderToken\", pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Create draft — penalty cap 9% over the legal 8% → 422 (BR-A05)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"templateVersion\": {{templateVersion}},\n  \"title\": \"Postman TV2 — phạt vượt trần\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"S015\",\n  \"valueVnd\": \"1000000000\",\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-30\",\n  \"graceDays\": 5,\n  \"penaltyRatePct\": \"0.10\",\n  \"maxPenaltyPct\": \"9.00\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"code PENALTY_CAP_EXCEEDS_LEGAL_LIMIT\", () => pm.expect(pm.response.json().code).to.eql(\"PENALTY_CAP_EXCEEDS_LEGAL_LIMIT\"));",
+                  "pm.test(\"names the field\", () => pm.expect(pm.response.json().errors.map((e) => e.field)).to.include(\"maxPenaltyPct\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Create draft — value not whole VND → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"templateVersion\": {{templateVersion}},\n  \"title\": \"Postman TV2 — phạt vượt trần\",\n  \"type\": \"GOODS_SUPPLY\",\n  \"supplierId\": \"S015\",\n  \"valueVnd\": \"1000000000.5\",\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-30\",\n  \"graceDays\": 5,\n  \"penaltyRatePct\": \"0.10\",\n  \"maxPenaltyPct\": \"8.00\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"names valueVnd\", () => pm.expect(pm.response.json().errors.map((e) => e.field)).to.include(\"valueVnd\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Supplier reads a draft not yet sent → 404 (BR-A01)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tv2SupplierToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"code RECORD_NOT_FOUND\", () => pm.expect(pm.response.json().code).to.eql(\"RECORD_NOT_FOUND\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Colleague outside the contract reads it → 404 (BR-A01)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tv2OutsiderToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"code RECORD_NOT_FOUND\", () => pm.expect(pm.response.json().code).to.eql(\"RECORD_NOT_FOUND\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Edit with a stale version → 409",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": 999,\n  \"title\": \"Postman — bản cũ\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"code VERSION_CONFLICT\", () => pm.expect(pm.response.json().code).to.eql(\"VERSION_CONFLICT\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Edit the title → 200, version raised",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{contractVersion}},\n  \"title\": \"Postman Contract Draft (sửa)\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.test(\"version raised\", () => pm.expect(c.version).to.eql(Number(pm.collectionVariables.get(\"contractVersion\")) + 1));",
+                  "pm.collectionVariables.set(\"contractVersion\", c.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Send for review without members and duties → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}/transitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"SUBMIT_REVIEW\",\n  \"version\": {{contractVersion}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"EXECUTOR_MISSING listed\", () => pm.expect(pm.response.json().errors.map((e) => e.code)).to.include(\"EXECUTOR_MISSING\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Buyer asks for changes (the supplier's step) → 403 (BR-A02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}/transitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"REQUEST_CHANGES\",\n  \"version\": {{contractVersion}},\n  \"reason\": \"Postman\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"code PERMISSION_DENIED\", () => pm.expect(pm.response.json().code).to.eql(\"PERMISSION_DENIED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 List drafts (status DRAFT, search)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts?status=DRAFT&search=Postman"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"has the draft\", () => pm.expect(pm.response.json().data.items.map((c) => c.id)).to.include(pm.collectionVariables.get(\"contractId\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 Comment on the draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}/comments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Postman: kiểm tra điều khoản phạt\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 Read the thread",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ownerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/contracts/{{contractId}}/comments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"has the comment\", () => pm.expect(pm.response.json().data.map((c) => c.text)).to.include(\"Postman: kiểm tra điều khoản phạt\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "TV6 — Audit",
       "item": [
         {
