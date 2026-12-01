@@ -150,3 +150,20 @@ npx newman run postman/smart-contract.postman_collection.json -e postman/local.p
 
 CI của repo cha (job `stack`) làm đúng hai lệnh này trên mỗi lần push. Thêm service: thêm vào
 `compose.yaml`, tiền tố của nó vào `gateway/routes.json`, request vào `postman/`, sửa bảng mục 1.
+
+### 6.1. Nạp dữ liệu mẫu & kiểm tích hợp E2E
+
+Sau khi stack chạy và khỏe qua gateway (`http://127.0.0.1:3000/api/v1`):
+
+- **Nạp hợp đồng mẫu đủ trạng thái (`scripts/seed-demo.mjs`)**: đăng nhập tài khoản demo (`owner@novaan.vn`, `controller@novaan.vn`, `supplier@phuminh.vn`), tạo các bản nháp hợp đồng từ `GET /templates` ở nhiều trạng thái (`DRAFT`, `IN_REVIEW`, `CHANGES_REQUESTED`, `AGREED`, `CANCELLED`). Chạy lặp an toàn (bỏ qua hợp đồng trùng tiêu đề):
+  ```bash
+  node scripts/seed-demo.mjs [http://127.0.0.1:3000/api/v1]
+  ```
+- **Nạp bộ dữ liệu gốc `SCW_CONTRACT_PACKAGE_V1` (`scripts/seed-datapack.mjs`)**: đọc các tệp CSV (`contracts.csv`, `milestones.csv`, `parties.csv`), quy đổi tiền sang đồng nguyên và đẩy sang `execution` qua `POST /contract-imports` bằng tài khoản `sysadmin@scw.vn` (bỏ qua mục đã tồn tại `409`):
+  ```bash
+  node scripts/seed-datapack.mjs ../codecash/BangD-Case4/DataPack-CASE4_SmartContractWorkflow/01_data [http://127.0.0.1:3000/api/v1]
+  ```
+- **Kiểm tích hợp đầu–cuối (`scripts/e2e.mjs`)**: chạy lần lượt luồng bên mua đăng nhập → tạo nháp từ template → sửa mốc và thành viên → gửi rà soát → hai bên xác nhận `AGREED` → `signing` tạo tài liệu/phiên ký → hai bên ký → `ACTIVE` → `execution` nhận gói → `audit` xác minh chuỗi băm, in `PASS`/`FAIL` kèm `requestId` và log container nếu lỗi:
+  ```bash
+  node scripts/e2e.mjs --out e2e-results.json
+  ```
