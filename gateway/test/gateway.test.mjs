@@ -80,6 +80,17 @@ test("routing takes the longest prefix on a segment boundary", () => {
   assert.equal(isPublic(["GET /a/*"], "POST", "/a/b"), false);
 });
 
+test("an exact route takes its own path and nothing below it", () => {
+  const routes = [
+    { prefix: "/api/v1/resources", service: "list", exact: true },
+    { prefix: "/api/v1/resources/users", service: "users" },
+  ];
+  assert.equal(routeFor(routes, "/api/v1/resources").service, "list");
+  assert.equal(routeFor(routes, "/api/v1/resources/users/u1").service, "users");
+  assert.equal(routeFor(routes, "/api/v1/resources/other"), undefined);
+  assert.equal(routeFor(routes, "/api/v1/resources/"), undefined);
+});
+
 test("public routes pass without a token; others need a valid one", async () => {
   const open = await fetch(`${base}/api/v1/auth/login`, {
     method: "POST",
@@ -187,6 +198,22 @@ test("routes.json covers audit, signing, and contract endpoints without prefix o
     const matched = routeFor(routesFile.routes, path);
     assert.equal(matched?.service, service, `${path} -> ${service}`);
   }
+  // The list of resource definitions comes from identity; only the resources identity owns are
+  // routed below it, so no other generic CRUD path reaches its database.
+  const definitions = routeFor(routesFile.routes, "/api/v1/resources");
+  assert.equal(definitions?.service, "identity");
+  for (const name of ["organizations", "users", "settings"])
+    assert.equal(
+      routeFor(routesFile.routes, `/api/v1/resources/${name}`)?.service,
+      "identity",
+    );
+  for (const name of ["contract-drafts", "milestone-templates", "audit"])
+    assert.equal(
+      routeFor(routesFile.routes, `/api/v1/resources/${name}`),
+      undefined,
+      `${name} must not be routed`,
+    );
+  assert.equal(isPublic(routesFile.public, "GET", "/api/v1/resources"), false);
   assert.equal(
     isPublic(routesFile.public, "GET", "/api/v1/public/verify"),
     true,

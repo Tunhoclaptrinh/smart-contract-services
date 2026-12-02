@@ -10,6 +10,11 @@ vụ**, không đọc body, không import mã service. Toàn cảnh: `docs/HE_TH
 | `src/main.ts` | Đọc `routes.json` và `<TÊN>_URL`, đặt `JWKS_URL` mặc định theo `IDENTITY_URL`, nghe cổng |
 | `test/gateway.test.mjs` | Định tuyến, công khai và token, 404/503/504, CORS, giới hạn |
 
+Route có `"exact": true` chỉ khớp đúng đường dẫn đó. `GET /api/v1/resources` (danh sách mô tả tài nguyên
+cho màn quản trị) đi về identity theo kiểu này; `/resources/<tên>` chỉ được định tuyến cho tài nguyên
+identity sở hữu (`organizations`, `users`, `settings`). Đừng đổi nó thành tiền tố thường: mọi
+`/resources/*` khác sẽ rơi về CRUD chung của identity và ghi vào database của identity.
+
 **Thêm một service**: thêm tiền tố của nó vào `routes.json` (và route công khai nếu có), thêm
 `<TÊN>_URL` vào `compose.yaml`, sửa bảng trong `docs/HE_THONG.md`.
 

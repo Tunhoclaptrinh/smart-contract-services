@@ -1,5 +1,5 @@
 {
-  "$comment": "Path prefix → service (its <NAME>_URL). Longest prefix wins. Add a service's prefixes when it starts (docs/HE_THONG.md). Public routes skip the token check; everything else needs a valid access token.",
+  "$comment": "Path prefix → service (its <NAME>_URL). Longest prefix wins; an exact route takes its own path only. Add a service's prefixes when it starts (docs/HE_THONG.md). Public routes skip the token check; everything else needs a valid access token.",
   "routes": [
     {
       "prefix": "/api/v1/auth",
@@ -8,6 +8,11 @@
     {
       "prefix": "/api/v1/.well-known",
       "service": "identity"
+    },
+    {
+      "prefix": "/api/v1/resources",
+      "service": "identity",
+      "exact": true
     },
     {
       "prefix": "/api/v1/resources/organizations",
