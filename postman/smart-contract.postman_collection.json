@@ -2315,12 +2315,30 @@
           },
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Execution imports the signed contract from the event bus, so the first reads can still miss it.",
+                  "const attempt = Number(pm.collectionVariables.get('e2eImportAttempt') || 0);",
+                  "if (attempt > 0) setTimeout(() => {}, 1500);"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"execution contract matches\", () => pm.expect(pm.response.json().data.contract.id).to.eql(pm.collectionVariables.get(\"e2eContractId\")));"
+                  "const attempt = Number(pm.collectionVariables.get('e2eImportAttempt') || 0);",
+                  "if (pm.response.code === 404 && attempt < 20) {",
+                  "  pm.collectionVariables.set('e2eImportAttempt', attempt + 1);",
+                  "  postman.setNextRequest(\"16 E2E \\u2014 Execution has imported contract\");",
+                  "} else {",
+                  "  pm.collectionVariables.set('e2eImportAttempt', 0);",
+                  "  pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('execution contract matches', () => pm.expect(pm.response.json().data.contract.id).to.eql(pm.collectionVariables.get('e2eContractId')));",
+                  "}"
                 ]
               }
             }
