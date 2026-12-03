@@ -31,6 +31,10 @@
       "service": "identity"
     },
     {
+      "prefix": "/api/v1/directory",
+      "service": "identity"
+    },
+    {
       "prefix": "/api/v1/templates",
       "service": "contract"
     },
