@@ -66,6 +66,15 @@ services:
       DEMO_LOGIN: ${DEMO_LOGIN:-true}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:5173}
       AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-30}
+      # Sign-in with GitHub or Google: a provider shows on the web only when both its id and secret
+      # are set in .env. Register the OAuth app with the callback
+      # http://127.0.0.1:3000/api/v1/auth/oauth/<github|google>/callback.
+      OAUTH_GITHUB_CLIENT_ID: ${OAUTH_GITHUB_CLIENT_ID:-}
+      OAUTH_GITHUB_CLIENT_SECRET: ${OAUTH_GITHUB_CLIENT_SECRET:-}
+      OAUTH_GOOGLE_CLIENT_ID: ${OAUTH_GOOGLE_CLIENT_ID:-}
+      OAUTH_GOOGLE_CLIENT_SECRET: ${OAUTH_GOOGLE_CLIENT_SECRET:-}
+      OAUTH_REDIRECT_BASE_URL: ${OAUTH_REDIRECT_BASE_URL:-}
+      # The mock provider URLs (OAUTH_*_BASE_URL) stay out: identity reads an empty one as set.
     volumes: ["identity-data:/data"]
 
   contract:
