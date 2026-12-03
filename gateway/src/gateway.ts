@@ -16,6 +16,8 @@ import { problemBody, verifyActorTokenAsync } from "@sc/nest-common";
 export interface Route {
   prefix: string;
   service: string;
+  /** Only the path itself, nothing below it. */
+  exact?: boolean;
 }
 export interface GatewayConfig {
   routes: Route[];
@@ -55,10 +57,15 @@ const problem = (
     "application/problem+json",
   );
 
-/** Longest matching prefix, on a segment boundary (`/api/v1/auth` ≠ `/api/v1/authors`). */
+/**
+ * Longest matching prefix, on a segment boundary (`/api/v1/auth` ≠ `/api/v1/authors`). An exact
+ * route matches its own path only.
+ */
 export function routeFor(routes: Route[], path: string): Route | undefined {
   return routes
-    .filter((r) => path === r.prefix || path.startsWith(`${r.prefix}/`))
+    .filter(
+      (r) => path === r.prefix || (!r.exact && path.startsWith(`${r.prefix}/`)),
+    )
     .sort((a, b) => b.prefix.length - a.prefix.length)[0];
 }
 
