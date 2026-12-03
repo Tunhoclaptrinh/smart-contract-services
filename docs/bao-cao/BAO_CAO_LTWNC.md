@@ -4,7 +4,7 @@ Bản ghép nội dung của TV1, kiểm ngày **03/12/2026**. Phần của thà
 
 | Còn thiếu của ai | Cần bổ sung trước khi nộp | Chỗ ghép / ngân sách |
 | --- | --- | --- |
-| TV1 — Nguyễn Tiến Tuấn | Chạy RBAC trên stack thật, ảnh menu/403 mới; xác nhận với giảng viên ngoại lệ Python, yêu cầu ORM và quy mô nhóm; ghép bìa, mục lục, video, tên repo | Mục 1, 2, 8, 9; thêm tối đa 1 trang |
+| TV1 — Nguyễn Tiến Tuấn | Bổ sung seed cho 8 dòng RBAC BLOCKED, ảnh menu/403 mới; xác nhận với giảng viên ngoại lệ Python, yêu cầu ORM và quy mô nhóm; ghép bìa, mục lục, video, tên repo | Mục 1, 2, 8, 9; thêm tối đa 1 trang |
 | TV2 — Bùi Duy Tuấn Anh | Form hợp đồng, kiểm trường, pattern, hook generic của phần mình, test và ảnh đối chứng | Mục 3, 4, 7; thêm tối đa 1,5 trang |
 | TV3 — Lê Hải Anh | Upload/vị trí ký, ký tuần tự, xác minh công khai, test lỗi và ảnh | Mục 4, 7, 9; thêm tối đa 1 trang |
 | TV4 — Nguyễn Quốc Cường | State/luồng mốc, chứng từ, tranh chấp; Profiler, danh sách lớn, kết quả tích hợp decision | Mục 5, 6, 7; thêm tối đa 1,5 trang |
@@ -14,7 +14,7 @@ Bản ghép nội dung của TV1, kiểm ngày **03/12/2026**. Phần của thà
 
 **Cách tính dung lượng.** Đếm đơn vị ngăn bằng khoảng trắng, khoảng 500 đơn vị/trang; sơ đồ và mỗi hình thêm khoảng 0,5 trang. Mục “Ước lượng dung lượng” cuối tệp ghi số đếm của bản này. Khi ghép, thay các khung TV2–TV6 bằng nội dung, không chép thêm cả báo cáo riêng. Giữ tổng nội dung dưới 20 trang, không tính bìa, mục lục, tài liệu tham khảo theo đề.
 
-**Bản chụp mã.** Backend cha `06e8d46` (origin/main), web nền đầu việc `43342e6`; kiểm web trên `8c62bb2`, kiểm script RBAC trên `b31b6dc`. Commit từng service và tình trạng chưa chạy stack nằm trong [RBAC.md](RBAC.md). Nhánh core đi vào base, nhánh web đi vào main; bản tài liệu này không chứa thay mã của hai nhánh đó. Chưa push hoặc chạy CI mới trong phiên.
+**Bản chụp mã.** Backend cha `06e8d46` (origin/main), web nền đầu việc `43342e6`; kiểm web trên `8c62bb2`, kiểm script RBAC trên `b31b6dc`. Commit từng service và kết quả chạy thật trên stack nằm trong [RBAC.md](RBAC.md). Nhánh core đi vào base, nhánh web đi vào main; bản tài liệu này không chứa thay mã của hai nhánh đó. Chưa push hoặc chạy CI mới trong phiên.
 
 ## 1. Đề tài và vai trò
 
@@ -179,11 +179,11 @@ Ba lớp cần phân biệt: web chặn trang/thao tác; gateway xác thực JWT
 | Lớp | Mã nguồn thực hiện | Bằng chứng hiện có |
 | --- | --- | --- |
 | Web | RequireAuth, withPermission/Can, navFor/ROUTE_PERMISSIONS, effective matrix | 30 test RBAC local đạt; đã bổ sung route digitize, bỏ approvals trùng, ghi rõ trang chỉ cần đăng nhập |
-| Gateway | gateway/src/gateway.ts, kiểm token bằng verifyActorTokenAsync, định tuyến theo segment | Có unit test trong lượt 86 đạt; kiểm 401 của stack mới chưa chạy |
-| NestJS service | JwtAuthGuard → RolesGuard + RequirePermission; lớp service/repository kiểm scope | Có mã và unit test; chưa chạy kiểm chéo bảy service thật |
+| Gateway | gateway/src/gateway.ts, kiểm token bằng verifyActorTokenAsync, định tuyến theo segment | Có unit test trong lượt 86 đạt; trên stack thật, mọi route trong bảng trả 401 khi thiếu hoặc giả token |
+| NestJS service | JwtAuthGuard → RolesGuard + RequirePermission; lớp service/repository kiểm scope | Trên stack thật, bảy service trả 403 khi sai vai trò và không lộ bản ghi khác tổ chức ở các ca đã có đối chứng |
 | Decision | app/auth.py, kiểm grant hiện hành và lọc organization khi truy vấn | Đối chiếu mã; không khẳng định không gọi identity, vì có GET /permissions/effective |
 
-Bảng RBAC thật hiện **0 PASS, 0 FAIL, 14 NOT_RUN**. Không viết “0 lỗi phân quyền” như một kết quả đạt. Thiếu Docker là hạn chế môi trường, người dùng đã duyệt tiếp phần báo cáo. Checker không giả token hợp lệ, không suy scope từ tên route; foreign 404 chỉ được đánh giá sau đối chứng record cùng tổ chức trả 200. Seed thiếu kế toán hoặc người thứ ba được ghi BLOCKED.
+Lần chạy thật ngày 03/12/2026 trên stack dùng một lần: **104 PASS, 0 FAIL, 8 BLOCKED**. Tám dòng BLOCKED là do dữ liệu mẫu thiếu kế toán bên mua, thiếu người của tổ chức thứ ba, chưa có lần chấm hay lệnh chi; chúng chưa được tính là đạt. Checker không giả token hợp lệ, không suy scope từ tên route; foreign 404 chỉ được đánh giá sau đối chứng record cùng tổ chức trả 200. Seed thiếu kế toán hoặc người thứ ba được ghi BLOCKED.
 
 SessionSlice quản lý phiên; platform client đọc access token và chỉ refresh một lượt khi nhiều yêu cầu đồng thời gặp 401. Identity kiểm mật khẩu và refresh token; demo seed là ngoại lệ phát triển, không là chính sách sản xuất. Access token trong localStorage còn rủi ro XSS; thu hồi phiên không bảo đảm mọi service bỏ token còn hạn ngay. Không tuyên bố hệ thống đạt chuẩn an toàn sản xuất.
 
