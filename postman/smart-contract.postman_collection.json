@@ -1578,6 +1578,88 @@
           ]
         },
         {
+          "name": "Export filtered audit entries as CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditAuditorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/audit-entries/export?source=identity"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CSV attachment headers\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^text\\/csv;\\s*charset=utf-8$/i);",
+                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.match(/^attachment;.*audit-entries.*\\.csv/i);",
+                  "});",
+                  "pm.test(\"CSV column contract\", () => {",
+                  "  const firstLine = pm.response.text().replace(/^\\uFEFF/, \"\").split(/\\r?\\n/, 1)[0];",
+                  "  pm.expect(firstLine).to.eql(\"id,source,eventSource,seq,action,resource,recordId,createdAt,requestId,hash,prevHash\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject audit CSV export by system admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditAdminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/audit-entries/export"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"response contract\", () => { pm.expect(pm.response.json().code).to.eql(\"PERMISSION_DENIED\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject audit CSV export with invalid source",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditAuditorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/audit-entries/export?source=invalid-audit-source"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"response contract\", () => { pm.expect(pm.response.json().code).to.eql(\"INVALID_OPTION\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Verify chains",
           "request": {
             "method": "GET",
