@@ -44,9 +44,9 @@ Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision
 | Thông báo tranh chấp, 02/12 | Mỗi sự kiện mở và giải quyết tạo một thông báo cho mỗi thành viên trong ba thành viên. Quản trị viên cùng tổ chức nhưng ngoài hợp đồng nhận 0. Nhà cung cấp thử giải quyết bị chặn HTTP 403. |
 | Decision → audit và export, 03/12 | Dùng facts demo gọi decision trực tiếp qua gateway. Hai lượt gửi cùng facts trả cùng `evaluationId`. Audit ghi đúng một mục `decision.made` và một mục `rule_set.published`. Chuỗi audit hợp lệ. CSV có cả hai mục với `AUDITOR` và trả 403 cho `SYSTEM_ADMIN`, `ADMIN_AUDITOR`. |
 | Baseline tải nhật ký k6, 03/12 | `GET /audit-entries` với 2 người dùng ảo trong 30 giây. 59/59 request đạt HTTP 200, tỷ lệ lỗi 0%, p95 57,1 ms. Stack chạy đầy đủ trong lượt đo này. |
-| F4 dừng execution trên luồng ký thật | Đã có công cụ và ca mô phỏng. Lượt Docker gây lỗi theo lịch sau 04/12. Thời gian phục hồi, số hợp đồng hụt và số tin vào DLQ của lượt này còn chờ đo. |
+| Chạy thử F4 trên luồng ký thật, 03/12 | Hai lượt Docker trên bản `main` đều đạt E2E 10/10. Đối chứng mất 0 hợp đồng và DLQ tăng 0. Khi dừng execution, hợp đồng `B010-2026-0002` vẫn lên `ACTIVE` và có 2 tin chờ. Sau khi bật lại, execution nhận đủ 4/4 mốc sau 9,81 giây, mất 0 hợp đồng, audit ghi đúng một mục nhập. DLQ tăng đúng 1 sau ba lần xử lý tin lỗi. |
 
-Lượt F4 ký thật dùng project Compose riêng. Dừng execution trước chữ ký cuối, gửi một phong bì hợp lệ chứa gói hợp đồng lỗi, rồi xác nhận hợp đồng hợp lệ đã `ACTIVE` và hai tin đang chờ. Bật execution, đo đến khi nhập đủ mốc, kiểm đúng một mục audit và đối chiếu UUID gói lỗi trong DLQ sau ba lần xử lý. So sánh với lượt đối chứng. Số k6 đã có từ lượt smoke, phần p95 của thí nghiệm còn chờ lượt đo chính thức.
+Lượt F4 ký thật dùng project Compose riêng. Dừng execution trước chữ ký cuối, gửi một phong bì hợp lệ chứa gói hợp đồng lỗi, rồi xác nhận hợp đồng hợp lệ đã `ACTIVE` và hai tin đang chờ. Tính thời gian phục hồi từ lúc yêu cầu bật lại execution đến lần đọc đầu tiên thấy đủ mốc. Kiểm đúng một mục audit và đối chiếu UUID gói lỗi trong DLQ. Lượt chính thức và số k6 dùng cho báo cáo cuối theo lịch sau 04/12.
 
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
@@ -70,3 +70,4 @@ Trong mẫu này, TBT giảm khoảng 44 ms, LCP tăng khoảng 127 ms và tổn
 - Kịch bản F4, số liệu chi tiết, chạy Postman và đối chiếu phiên bản nằm trong [sổ thí nghiệm TV6 của audit](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/blob/main/service/experiments/TV6.md).
 - Kịch bản bấm thử, ảnh giao diện và kiểm tra phân quyền nằm trong [PR web #38](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/38).
 - Công cụ F4, ca mô phỏng và chứng cứ thông báo tranh chấp nằm trong [PR audit #10](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/10).
+- Consumer sự kiện nghiệp vụ và xuất CSV đã merge qua [PR audit #11](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/11). Nút tải CSV đã merge qua [PR web #59](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/59).
