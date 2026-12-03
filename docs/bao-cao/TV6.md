@@ -54,6 +54,8 @@ Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên
 
 Bộ kiểm thử ngày 03/12 đạt 8/8 ca của service audit. Bộ test chassis và công cụ đạt 79/83 ca, 4 ca phụ thuộc môi trường PostgreSQL hoặc RabbitMQ được bỏ qua trong lượt chạy mặc định. Lượt tích hợp Docker ở bảng trên kiểm chứng riêng đường qua cả PostgreSQL và RabbitMQ.
 
+Màn Nhật ký đã nối API CSV. Lượt kiểm bằng Chrome ngày 03/12 tải được 223 dòng theo bộ lọc `identity` và xác nhận tài khoản chỉ có quyền đọc bị vô hiệu nút tải ở 1280 px và 390 px. Ba ca kiểm riêng của chức năng tải CSV đều đạt. Sau khi cho chú thích Tổng quan xuống dòng, bộ kiểm mobile đạt 21/21 route, gồm Nhật ký và Tổng quan với 0 px tràn ngang.
+
 PR giao diện #38 đã merge cùng kịch bản bấm thử và ảnh 1280 px, 390 px. Lượt chạy lại sau khi main cập nhật đã qua 14/14 tổ hợp kịch bản và kích thước. Bộ Postman `TV6 — Audit` đã đạt 11 request và 20 phép kiểm. Kết quả Lighthouse dưới đây là trung vị ba lần trên mỗi bản build, dùng cùng fixture và cache JavaScript trống.
 
 | Bản build | Performance | LCP | TBT | CLS | JS tải để mở Tổng quan |
