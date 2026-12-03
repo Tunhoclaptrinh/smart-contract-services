@@ -43,6 +43,7 @@ Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision
 | Đối chứng hợp đồng ký thật, 02/12 | E2E 10/10. Hợp đồng `B010-2026-0005` lên `ACTIVE`, execution nhận đủ 4 mốc, audit ghi đúng một mục nhập hợp đồng, DLQ tăng 0. |
 | Thông báo tranh chấp, 02/12 | Mỗi sự kiện mở và giải quyết tạo một thông báo cho mỗi thành viên trong ba thành viên. Quản trị viên cùng tổ chức nhưng ngoài hợp đồng nhận 0. Nhà cung cấp thử giải quyết bị chặn HTTP 403. |
 | Decision → audit và export, 03/12 | Dùng facts demo gọi decision trực tiếp qua gateway. Hai lượt gửi cùng facts trả cùng `evaluationId`. Audit ghi đúng một mục `decision.made` và một mục `rule_set.published`. Chuỗi audit hợp lệ. CSV có cả hai mục với `AUDITOR` và trả 403 cho `SYSTEM_ADMIN`, `ADMIN_AUDITOR`. |
+| Baseline tải nhật ký k6, 03/12 | `GET /audit-entries` với 2 người dùng ảo trong 30 giây. 59/59 request đạt HTTP 200, tỷ lệ lỗi 0%, p95 57,1 ms. Stack chạy đầy đủ trong lượt đo này. |
 | F4 dừng execution trên luồng ký thật | Đã có công cụ và ca mô phỏng. Lượt Docker gây lỗi theo lịch sau 04/12. Thời gian phục hồi, số hợp đồng hụt và số tin vào DLQ của lượt này còn chờ đo. |
 
 Lượt F4 ký thật dùng project Compose riêng. Dừng execution trước chữ ký cuối, gửi một phong bì hợp lệ chứa gói hợp đồng lỗi, rồi xác nhận hợp đồng hợp lệ đã `ACTIVE` và hai tin đang chờ. Bật execution, đo đến khi nhập đủ mốc, kiểm đúng một mục audit và đối chiếu UUID gói lỗi trong DLQ sau ba lần xử lý. So sánh với lượt đối chứng. Số k6 đã có từ lượt smoke, phần p95 của thí nghiệm còn chờ lượt đo chính thức.
