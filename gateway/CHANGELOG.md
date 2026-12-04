@@ -2,6 +2,7 @@
 
 Thay đổi của API gateway (repo cha, nhánh `main`); mới nhất ở trên.
 
+- **feat(gateway,compose): service keys between services** — gateway bỏ mọi header `x-<tên>-key` của request từ ngoài, nên khoá giữa service chỉ dùng được trong mạng nội bộ; `compose.yaml` có một khoá cho mỗi cặp gọi: `EXECUTION_DECISION_KEY` (execution → decision), `EXECUTION_PAYMENT_KEY` (payment → execution), `SIGNING_CONTRACT_KEY` (signing → contract), `AUDIT_SIGNING_KEY` (audit → signing, thêm `SIGNING_URL` cho audit), giá trị dev mặc định
 - **feat(gateway): route the people directory to identity** — `routes.json` thêm tiền tố `/api/v1/directory` về identity cho `GET /directory/people`, nơi người soạn hợp đồng tìm người ký theo tên hoặc email
 - **feat(compose): RabbitMQ and the outbox relay in every service** — dịch vụ `rabbitmq` (giao diện quản trị ở `127.0.0.1:15672`), mọi service có `BUS_URL`, relay đẩy sự kiện và mục nhật ký lên exchange `scw.events`; CI kiểm sự kiện đăng nhập tới được bus
 - **feat(gateway): route every service and wait for all of them** — `routes.json` có tiền tố của contract, signing, execution (`/executions`, không trùng `/contracts`), decision, payment, audit, route công khai `/public/*` và callback ngân hàng; `compose.yaml` chạy đủ 6 service (mỗi service một database, `JWKS_URL`, địa chỉ các service nó gọi); Postman kiểm cả 7 service sống sau gateway
