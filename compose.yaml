@@ -104,10 +104,25 @@ services:
       JWKS_URL: http://identity:3000/api/v1/.well-known/jwks.json
       WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:5173}
       CONTRACT_URL: http://contract:3000
+      # Signer display names come from the identity directory when a session is prepared.
+      IDENTITY_URL: http://identity:3000
       # Service keys (docs/HE_THONG.md): one shared secret per caller → callee pair, sent as
       # x-<caller>-key on the internal network only; the gateway drops them from outside requests.
       SIGNING_CONTRACT_KEY: ${SIGNING_CONTRACT_KEY:-dev-signing-to-contract-key-000000000001}
       AUDIT_SIGNING_KEY: ${AUDIT_SIGNING_KEY:-dev-audit-to-signing-key-0000000000000001}
+      # Ed25519 key that signs audit anchors. Demo stack: generated once on the volume below
+      # (the public keys stay under /data/trust across restarts). Production mounts its own file.
+      AUDIT_ATTESTATION_PRIVATE_KEY_FILE: /data/keys/audit-attestation.pem
+    # Uploaded documents, the trust store and the attestation keys outlive the container.
+    volumes: ["signing-data:/data"]
+    command:
+      - sh
+      - -c
+      - >-
+        node -e "const f=process.env.AUDIT_ATTESTATION_PRIVATE_KEY_FILE,fs=require('node:fs');
+        if(!fs.existsSync(f)){fs.mkdirSync(require('node:path').dirname(f),{recursive:true,mode:0o700});
+        fs.writeFileSync(f,require('node:crypto').generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600})}"
+        && exec node service/dist/main.js
 
   execution:
     <<: *service
@@ -196,6 +211,8 @@ services:
       JWKS_URL: http://identity:3000/api/v1/.well-known/jwks.json
       WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:5173,http://localhost:5173}
       GATEWAY_RATE_LIMIT: ${GATEWAY_RATE_LIMIT:-600}
+      # Creating the signing PDF and opening a session take 13–14 s on a cold demo stack.
+      GATEWAY_TIMEOUT_MS: ${GATEWAY_TIMEOUT_MS:-30000}
     ports: ["127.0.0.1:${GATEWAY_PUBLISH_PORT:-3000}:3000"]
 
 networks:
@@ -204,3 +221,4 @@ volumes:
   postgres-data:
   rabbitmq-data:
   identity-data:
+  signing-data:
