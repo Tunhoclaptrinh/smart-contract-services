@@ -2341,7 +2341,125 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                  "// 200 when signed at once; 202 PENDING_PROVIDER while the simulated device waits.",
+                  "pm.test('sign accepted', () => pm.expect([200, 202]).to.include(pm.response.code));",
+                  "if (pm.response.json().data?.status === 'SIGNED') postman.setNextRequest(\"15 E2E — Supplier signs step 2 -> ACTIVE\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14a E2E — Buyer reads the device challenge",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/1/challenge"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Digital methods wait for the signer's simulated device (PIN, app approval or OTP).",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.collectionVariables.set('e2eTransactionId', c.transactionId);",
+                  "pm.collectionVariables.set('e2eDeviceCode', c.confirmationMode === 'APP_APPROVAL' ? '' : (c.code || '1234'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14b E2E — Buyer approves on the device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/1/challenge",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"{{e2eTransactionId}}\",\n  \"decision\": \"APPROVE\",\n  \"code\": \"{{e2eDeviceCode}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A step approved in the app carries no code.",
+                  "if (!pm.collectionVariables.get('e2eDeviceCode')) {",
+                  "  const body = JSON.parse(pm.request.body.raw);",
+                  "  delete body.code;",
+                  "  pm.request.body.raw = JSON.stringify(body);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('device approved', () => pm.expect([200, 201]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14c E2E — Buyer's step is signed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eOwnerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get('e2eSignAttempt') || 0) > 0) setTimeout(() => {}, 500);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Signing records the signature once it has checked the device's proof.",
+                  "const attempt = Number(pm.collectionVariables.get('e2eSignAttempt') || 0);",
+                  "const step = (pm.response.json().data.steps || []).find((s) => s.stepNo === 1);",
+                  "if (step?.status !== 'SIGNED' && attempt < 20) {",
+                  "  pm.collectionVariables.set('e2eSignAttempt', attempt + 1);",
+                  "  postman.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "  pm.collectionVariables.set('e2eSignAttempt', 0);",
+                  "  pm.test('step 1 signed', () => pm.expect(step?.status).to.eql('SIGNED'));",
+                  "}"
                 ]
               }
             }
@@ -2377,7 +2495,125 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                  "// 200 when signed at once; 202 PENDING_PROVIDER while the simulated device waits.",
+                  "pm.test('sign accepted', () => pm.expect([200, 202]).to.include(pm.response.code));",
+                  "if (pm.response.json().data?.status === 'SIGNED') postman.setNextRequest(\"16 E2E — Execution has imported contract\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15a E2E — Supplier reads the device challenge",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eSupplierToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/2/challenge"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Digital methods wait for the signer's simulated device (PIN, app approval or OTP).",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.collectionVariables.set('e2eTransactionId', c.transactionId);",
+                  "pm.collectionVariables.set('e2eDeviceCode', c.confirmationMode === 'APP_APPROVAL' ? '' : (c.code || '1234'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15b E2E — Supplier approves on the device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eSupplierToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}/steps/2/challenge",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"{{e2eTransactionId}}\",\n  \"decision\": \"APPROVE\",\n  \"code\": \"{{e2eDeviceCode}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A step approved in the app carries no code.",
+                  "if (!pm.collectionVariables.get('e2eDeviceCode')) {",
+                  "  const body = JSON.parse(pm.request.body.raw);",
+                  "  delete body.code;",
+                  "  pm.request.body.raw = JSON.stringify(body);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('device approved', () => pm.expect([200, 201]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15c E2E — Supplier's step is signed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{e2eSupplierToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/signing-sessions/{{e2eSessionId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get('e2eSignAttempt') || 0) > 0) setTimeout(() => {}, 500);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Signing records the signature once it has checked the device's proof.",
+                  "const attempt = Number(pm.collectionVariables.get('e2eSignAttempt') || 0);",
+                  "const step = (pm.response.json().data.steps || []).find((s) => s.stepNo === 2);",
+                  "if (step?.status !== 'SIGNED' && attempt < 20) {",
+                  "  pm.collectionVariables.set('e2eSignAttempt', attempt + 1);",
+                  "  postman.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "  pm.collectionVariables.set('e2eSignAttempt', 0);",
+                  "  pm.test('step 2 signed', () => pm.expect(step?.status).to.eql('SIGNED'));",
+                  "}"
                 ]
               }
             }
