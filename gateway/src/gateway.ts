@@ -116,6 +116,12 @@ const HOP = new Set([
   "host",
 ]);
 
+/**
+ * Service keys (`x-execution-key`, `x-payment-key`, …) authenticate one service calling another
+ * on the internal network. A request from outside never carries one to a service.
+ */
+const SERVICE_KEY = /^x-[a-z]+(-[a-z]+)*-key$/;
+
 export function createGateway(config: GatewayConfig) {
   const limiter = new RateLimiter(config.rateLimit);
 
@@ -208,7 +214,8 @@ export function createGateway(config: GatewayConfig) {
     const upstream = new URL(target);
     const headers: Record<string, string | string[]> = {};
     for (const [key, value] of Object.entries(req.headers))
-      if (value !== undefined && !HOP.has(key)) headers[key] = value;
+      if (value !== undefined && !HOP.has(key) && !SERVICE_KEY.test(key))
+        headers[key] = value;
     headers["x-request-id"] = requestId;
     headers["x-forwarded-for"] = req.headers["x-forwarded-for"]
       ? `${String(req.headers["x-forwarded-for"])}, ${req.socket.remoteAddress ?? ""}`

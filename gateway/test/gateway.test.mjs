@@ -120,6 +120,24 @@ test("public routes pass without a token; others need a valid one", async () => 
   assert.ok(last.headers["x-forwarded-for"]);
 });
 
+test("service keys from outside never reach a service", async () => {
+  await fetch(`${base}/api/v1/auth/me`, {
+    headers: {
+      authorization: `Bearer ${token()}`,
+      "x-payment-key": "k".repeat(40),
+      "x-execution-key": "k".repeat(40),
+      "x-signing-service-key": "k".repeat(40),
+      "x-keyboard": "kept",
+    },
+  });
+  const last = seen.at(-1);
+  assert.equal(last.headers["x-payment-key"], undefined);
+  assert.equal(last.headers["x-execution-key"], undefined);
+  assert.equal(last.headers["x-signing-service-key"], undefined);
+  assert.equal(last.headers["x-keyboard"], "kept");
+  assert.match(last.headers.authorization, /^Bearer /);
+});
+
 test("unknown routes 404, unreachable 503, slow 504, unconfigured 503", async () => {
   const auth = { headers: { authorization: `Bearer ${token()}` } };
   assert.equal((await fetch(`${base}/api/v1/nowhere`)).status, 404);
