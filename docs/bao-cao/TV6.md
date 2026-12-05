@@ -49,11 +49,38 @@ Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision
 | Đối chứng trên main, 04/12 | Backend `126a3d8`, execution `dd658ba`, decision `e8e01de` và audit `d84cc54`. Hợp đồng `B010-2026-0005` đạt E2E 10/10, execution nhận đủ 4/4 mốc, audit ghi một mục nhập, mất 0 hợp đồng và DLQ tăng 0. |
 | Đối chiếu sự kiện sau cập nhật, 04/12 | Hai mã băm `factsSha256` và `decisionSha256` trong `decision.made` khớp với hồ sơ đã lưu. Gửi lại cùng facts chỉ tạo một phong bì và một mục audit. Hai sự kiện tranh chấp mỗi loại gửi một thông báo cho từng thành viên trong ba thành viên và gửi 0 thông báo cho người ngoài hợp đồng. |
 
-Lượt F4 ký thật dùng project Compose riêng. Dừng execution trước chữ ký cuối, gửi một phong bì hợp lệ chứa gói hợp đồng lỗi, rồi xác nhận hợp đồng hợp lệ đã `ACTIVE` và hai tin đang chờ. Tính thời gian phục hồi từ lúc yêu cầu bật lại execution đến lần đọc đầu tiên thấy đủ mốc. Kiểm đúng một mục audit và đối chiếu UUID gói lỗi trong DLQ. Lượt chính thức và số k6 dùng cho báo cáo cuối theo lịch sau 04/12.
+Lượt F4 ký thật dùng project Compose riêng. Dừng Execution trước chữ ký cuối, gửi một phong bì hợp lệ chứa gói hợp đồng lỗi, rồi xác nhận hợp đồng hợp lệ đã `ACTIVE` và hai tin đang chờ. Tính thời gian phục hồi từ lúc yêu cầu bật lại Execution đến lần đọc đầu tiên thấy đủ mốc. Kiểm đúng một mục Audit và đối chiếu UUID gói lỗi trong DLQ.
+
+### Nghiệm thu ngày 05/12
+
+Stack riêng `tv6-final` dùng repo cha `95fa7de`, Signing `85361c4`, Execution `8702c41` và Audit
+trên nhánh PR #17 (`2686297`). Gateway dùng timeout mặc định 30 giây của Compose.
+
+| Lượt F4 | Hợp đồng | E2E | Tin chờ khi dừng | Mốc nhận | Hợp đồng mất | DLQ tăng | Phục hồi |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Đối chứng | `B010-2026-0001` | 10/10 | — | 4/4 | 0 | 0 | — |
+| Dừng Execution | `B010-2026-0002` | 10/10 | 2 | 4/4 | 0 | 1 | 15.275 ms |
+
+Gói lỗi `8c346118-a134-4271-bd4c-c3e73f9dcb3e` vào DLQ sau ba lần xử lý. Audit ghi đúng một mục nhập
+`268e9a30-ce6b-40b5-84e1-ce16c3e9ffa9`. Hai kết quả JSON nằm ở
+`btl-backend-audit/.data/tv6-2026-12-05-baseline.json` và `tv6-2026-12-05-outage.json`.
+
+Với chủ hợp đồng, nhà cung cấp và kiểm soát viên, số thông báo cho cùng UUID mở lượt ký thứ hai là
+0, 1 và 0. Khi hợp đồng kích hoạt, số thông báo là 1, 1 và 0. Cấu hình ký neo mới cho phép quản trị
+tạo neo qua API và kiểm toán viên xác minh thành công chữ ký của năm nguồn có dữ liệu. Kiểm toán
+viên thử tạo neo nhận 403, đường ký nội bộ gọi qua gateway trả 404. Dựng lại container Signing trên
+cùng volume vẫn xác minh được đủ năm nguồn của neo cũ.
+
+Phép đo k6 sau khi Execution phục hồi dùng `GET /audit-entries`, 2 người dùng ảo trong 30 giây.
+Cả 56/56 yêu cầu trả HTTP 200, tỷ lệ lỗi 0%, p95 159,12 ms. Số này đo đường đọc Audit trên
+stack local sau phục hồi. Thời gian phục hồi Execution lấy riêng từ kịch bản F4 trong bảng trên.
 
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
-Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên có thể đọc nhật ký toàn hệ và xác minh chuỗi. Kiểm soát viên chỉ đọc mục của tổ chức. Màn Ngoại lệ hiện báo trạng thái chờ API `GET /exceptions` từ execution. Tải CSV ở `GET /audit-entries/export` dùng quyền xuất và quyền đọc nhật ký, giữ trường truy vết, giới hạn 10.000 dòng và vô hiệu hóa công thức trong ô dữ liệu.
+Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên có thể đọc nhật ký toàn hệ và xác minh chuỗi. Kiểm soát viên chỉ đọc mục của tổ chức. Màn Ngoại lệ đọc `GET /exceptions` theo phạm vi hợp đồng. API này đã vào Execution main. Tải CSV ở `GET /audit-entries/export` dùng quyền xuất và quyền đọc nhật ký, giữ trường truy vết, giới hạn 10.000 dòng và vô hiệu hóa công thức trong ô dữ liệu. [Execution #11](https://github.com/Tunhoclaptrinh/smart-contract-services-execution/pull/11)
+
+Với Execution main, chủ hợp đồng tìm được mốc demo có đề xuất và chuỗi tiền `"1000000"`. Tài khoản
+nhà cung cấp bị chặn HTTP 403. Kiểm tra build web ở 390 px đo 0 px tràn ngang. [Web #76](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/76)
 
 Bộ kiểm thử ngày 03/12 đạt 8/8 ca của service audit. Bộ test chassis và công cụ đạt 79/83 ca, 4 ca phụ thuộc môi trường PostgreSQL hoặc RabbitMQ được bỏ qua trong lượt chạy mặc định. Lượt tích hợp Docker ở bảng trên kiểm chứng riêng đường qua cả PostgreSQL và RabbitMQ.
 
@@ -97,13 +124,19 @@ pnpm.cmd exec vitest run src/features/perf/profiler.bench.test.tsx -t 'ActivityL
 | Thời lượng | Thao tác và điều cần giải thích |
 | --- | --- |
 | 45 giây | Đăng nhập kiểm toán viên, mở Tổng quan và Nhật ký. Chọn nguồn, mở một bản ghi và chỉ ra `requestId`, `hash`, `prevHash`. Tải CSV theo nguồn đang chọn. |
-| 45 giây | Mở Toàn vẹn, bung đầu một chuỗi và bấm kiểm lại. Giải thích audit tính lại băm từng mục và so liên kết với mục trước. Neo hiện lưu trong audit, còn chữ ký xác nhận của signing đang chờ tích hợp. |
+| 45 giây | Mở Toàn vẹn, bung đầu một chuỗi và bấm kiểm lại. Giải thích audit tính lại băm từng mục và so liên kết với mục trước. Trên stack có bản Audit ký neo, tạo neo bằng tài khoản quản trị hệ thống và dùng tài khoản kiểm toán viên đối chiếu `attestation: VERIFIED` qua API xác minh. |
 | 45 giây | Đăng nhập quản trị hệ thống, mở DLQ. Giải thích ba lần thử và cách phát lại về queue gốc. Dùng queue thử riêng nếu cần demo phát lại. Nếu danh sách trống, dùng UUID và số liệu đã lưu trong sổ thí nghiệm. |
 | 45 giây | Trình bày số liệu đối chứng và lượt dừng execution. Giải thích lý do hợp đồng ký vẫn lên `ACTIVE` khi consumer dừng, cách kiểm mất hợp đồng và cách đối chiếu tin lỗi theo UUID. Dùng số đo đúng nhãn trong bảng thí nghiệm. |
 
 Ca phân quyền để chuẩn bị vấn đáp. Tài khoản `SYSTEM_ADMIN` có thể mở DLQ và bị chặn xuất nhật ký. `ADMIN_AUDITOR` đọc nhật ký theo tổ chức và bị chặn xác minh toàn hệ. `AUDITOR` đọc toàn hệ và xác minh chuỗi. Có thể tái lập lệnh HTTP với thư mục Postman `TV6 — Audit`.
 
 ## Nguồn để ghép báo cáo và demo
+
+- Hai PR Audit về sự kiện Decision/Payment và về F4 với xác nhận thiết bị đã merge. Phần ký neo
+  đang ở PR riêng. Repo cha đã có volume bền cho kho khóa của Signing. [Audit #15](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/15) · [Audit #16](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/16) · [Audit #17](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/17) · [Compose #39](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/39)
+- Kiểm thử thông báo thật từ Decision và Payment cần hợp đồng API thống nhất giữa Execution và Decision, metadata
+  người nhận và tín hiệu kết quả thanh toán. Bộ kiểm Audit đã đối chiếu tương thích, phân quyền
+  và chống trùng với sự kiện giả lập.
 
 - Kịch bản F4, số liệu chi tiết, chạy Postman và đối chiếu phiên bản nằm trong [sổ thí nghiệm TV6 của audit](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/blob/main/service/experiments/TV6.md).
 - Kịch bản bấm thử, ảnh giao diện và kiểm tra phân quyền nằm trong [PR web #38](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/38).
