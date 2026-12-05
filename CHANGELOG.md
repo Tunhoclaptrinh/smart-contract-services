@@ -2,6 +2,9 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **feat(nest-common,contracts): carry the milestone evaluation terms in the signed package** — `ContractPackageV1` có thêm `contract.autoReleaseAllowed` và bảy trường của mốc (`ruleScope`, `requiredCondition`, `conditionLogic`, `invoiceRequired`, `approvalRequired`, `approvalQuorum`, `holdOnOpenDispute`, như cột của `milestones.csv`), đều tuỳ chọn để gói cũ vẫn hợp lệ; `withEvaluationTerms()` điền chúng theo luật CodeCash (`factory.ts`, `drafts.ts`) trước khi gói được chốt và ký, nên execution gửi decision dữ kiện đã ký thay vì tự suy ra; cập nhật `contract-package.v1.json`, `MODULES.md`, test `events.test.mjs`
+- **docs(base): service keys between services** — `docs/HE_THONG.md` §3.1: một khoá cho mỗi cặp bên gọi → bên nhận, header `x-<bên gọi>-key`, gateway bỏ header này từ ngoài, việc từng khoá được làm, luật so khoá và không dùng lại JWT người dùng cho job nền
+
 - **test(rbac): add a gateway and service authorization checker** — `check-rbac.mjs` kiểm route đọc/ghi của bảy service, token thiếu/giả, sai quyền và phạm vi tổ chức có đối chứng; đọc OpenAPI, ma trận chuẩn/runtime và decorator, báo BLOCKED thay vì đoán fixture; bootstrap dùng E2E riêng, in Markdown/JSON, có unit test không cần Docker.
 
 - **docs(base): tighten `docs/GIAO_DIEN_CU.md`** — thêm luật số một: tái dùng giao diện CodeCash cũ tối đa (chép nguyên, chỉ đổi API, tiền, quyền, chữ; cấm thiết kế lại hay bỏ phần giao diện), kèm bằng chứng bắt buộc trong PR
