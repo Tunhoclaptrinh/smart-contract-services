@@ -2,6 +2,7 @@
 
 Thay đổi của API gateway (repo cha, nhánh `main`); mới nhất ở trên.
 
+- **feat(compose): wire the signing names, audit anchors and a longer gateway timeout** — signing có `IDENTITY_URL` (lưu tên người ký từ danh bạ, signing#17), `AUDIT_ATTESTATION_PRIVATE_KEY_FILE` với khoá Ed25519 tự sinh một lần lúc khởi động (route ký neo của signing#16) và volume `signing-data` cho `/data` (tài liệu tải lên, kho tin cậy, khoá); gateway đặt `GATEWAY_TIMEOUT_MS` mặc định 30 giây vì tạo PDF và mở phiên ký mất 13–14 giây trên stack mới
 - **feat(gateway,compose): service keys between services** — gateway bỏ mọi header `x-<tên>-key` của request từ ngoài, nên khoá giữa service chỉ dùng được trong mạng nội bộ; `compose.yaml` có một khoá cho mỗi cặp gọi: `EXECUTION_DECISION_KEY` (execution → decision), `EXECUTION_PAYMENT_KEY` (payment → execution), `SIGNING_CONTRACT_KEY` (signing → contract), `AUDIT_SIGNING_KEY` (audit → signing, thêm `SIGNING_URL` cho audit), giá trị dev mặc định
 - **feat(gateway): route the people directory to identity** — `routes.json` thêm tiền tố `/api/v1/directory` về identity cho `GET /directory/people`, nơi người soạn hợp đồng tìm người ký theo tên hoặc email
 - **feat(compose): RabbitMQ and the outbox relay in every service** — dịch vụ `rabbitmq` (giao diện quản trị ở `127.0.0.1:15672`), mọi service có `BUS_URL`, relay đẩy sự kiện và mục nhật ký lên exchange `scw.events`; CI kiểm sự kiện đăng nhập tới được bus
