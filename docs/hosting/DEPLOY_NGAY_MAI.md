@@ -101,7 +101,8 @@ Chỉ chuyển bước nếu provisioning và preflight thành công. Bạn khô
 
 Mở `.hosting/render-copy.html` bằng trình duyệt trên máy. Mỗi nhóm có tên service và đúng tên
 biến Render; bấm **Copy**, sang Render dán vào đúng ô. Dữ liệu đang ẩn vẫn copy được. Các giá trị
-YOUR-… hoặc chưa có DB sẽ bị chặn Copy để tránh đưa placeholder lên cloud.
+YOUR-… hoặc chưa có DB sẽ bị chặn Copy để tránh đưa placeholder lên cloud. Nếu trình duyệt
+chặn clipboard và hiện “Chưa copy được”, bấm Hiện/ẩn, chọn giá trị rồi Ctrl+C thủ công.
 
 ![Bảng Copy private có đánh số thao tác](anh/COPY-01.png)
 
