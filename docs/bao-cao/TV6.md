@@ -182,8 +182,38 @@ Tab Thông báo của nhà cung cấp hiện đúng mục xác minh này ở 128
 Cấu hình thử dùng riêng cho lượt này. Khi hai PR lên `main`, chạy lại ca nộp PDF trên bản tích hợp.
 Ca từ chối qua nghiệp vụ cần tình huống đầu vào khiến Signing phát `evidence.rejected`.
 
-Web `cd9c934` vẫn đặt `MILESTONE_ID_VERIFIED=false`. TV4 và TV5 có thể dùng hai ID
-`B010-2026-0006:1` và `B010-2026-0006:2` để đối chiếu mapping của màn duyệt chi với kết quả qua API.
+### Nghiệm thu giao diện sau khi tích hợp
+
+Web `a9cb2fb` đã mở tạo lệnh chi theo mã mốc Execution. Stack riêng dùng cấu hình Compose `2031ff4`,
+Signing `46e4b43` với hai module tài liệu biên dịch từ bản có cùng mã nguồn `19af373`, Execution `e6d2a0c`,
+Decision `f4dee75`, Payment `becbfef` và Audit `4effb1c`. Hợp đồng `B010-2026-0007` đạt 10/10 bước trên
+runtime Contract `2b4050f` đang chạy và Execution nhập đủ bốn mốc.
+
+Tài chính `finance@novaan.vn` mở từng mốc ở `/approvals/B010-2026-0007/1` và `/approvals/B010-2026-0007/2`,
+bấm lập lệnh và chuyển tiền trên web. Hai lần tạo lệnh trả HTTP 201. Hai lượt gửi đến Bank Simulator
+trả HTTP 504 do timeout, sau đó nút **Đối soát** trả HTTP 200 và hiển thị trạng thái cuối.
+
+| Mốc | Trạng thái đối soát | UUID sự kiện | Thông báo tài chính / chủ hợp đồng |
+| --- | --- | --- | ---: |
+| `B010-2026-0007:1` | `SETTLED` | `ce1af739-518a-4711-9d38-f12679221b8c` | 1 / 0 |
+| `B010-2026-0007:2` | `FAILED` | `729cb5e4-1725-4ac6-b06b-7cc2c563c0a1` | 1 / 0 |
+
+Mỗi mốc lưu đúng một lệnh. Audit xác minh 7/7 chuỗi. Kết quả local ở
+`btl-backend-audit/.data/tv6-main-payment-browser.json`, ảnh trong `tv6-main-payment-browser/`.
+Hai lệnh minh họa đối soát từ giao diện. Bảng số liệu F2 cần chạy đúng kịch bản đo của nhóm.
+
+Với chứng từ, nhà cung cấp chọn PDF demo và bấm **Nộp chứng từ** ở `/submissions/B010-2026-0007/4`.
+Hai API tải và nộp tệp đều trả HTTP 201. Signing ghi `VERIFIED` và phát `evidence.verified` với UUID
+`445254c6-5504-44d0-b93a-cfd35ca16a73`. Nhà cung cấp nhận một thông báo, chủ hợp đồng nhận 0 và Audit
+ghi đúng một mục truy vết. Thông báo mang đúng mã xác minh trên web ở 1280 px và 390 px. Kết quả local ở
+`btl-backend-audit/.data/tv6-main-evidence-browser.json`, ảnh trong `tv6-main-evidence-browser/` và
+`tv6-main-evidence-notice-confirmed/`.
+
+Ca lỗi dùng mốc demo `B010-2026-0005:4` để mô phỏng Signing không đọc được tệp vừa tải lên.
+Hai API tải và nộp tệp đều trả HTTP 201. Signing phát `evidence.rejected` với lý do `DOCUMENT_CHANGED`
+và UUID `6ad7a232-7d37-41be-938d-faee268d0329`. Nhà cung cấp nhận một thông báo, chủ hợp đồng nhận 0.
+Audit xác minh 7/7 chuỗi. PDF demo được đưa lại đúng vị trí sau lượt thử. Kết quả local ở
+`btl-backend-audit/.data/tv6-main-evidence-fault.json`.
 
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
