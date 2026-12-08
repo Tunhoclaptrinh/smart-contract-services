@@ -107,6 +107,7 @@ services:
       JWKS_URL: http://identity:3000/api/v1/.well-known/jwks.json
       WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:5173}
       CONTRACT_URL: http://contract:3000
+      EXECUTION_URL: http://execution:3000
       # Signer display names come from the identity directory when a session is prepared.
       IDENTITY_URL: http://identity:3000
       # Service keys (docs/HE_THONG.md): one shared secret per caller → callee pair, sent as
