@@ -2,6 +2,8 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **docs(core): map current service implementation and source lineage** — README dẫn tới chín repo, bảng minh chứng trỏ mã/kiểm thử, nguồn kế thừa được phân định rõ; đánh dấu tài liệu khởi tạo và cập nhật bảng phạm vi service từ hiện thực đã có.
+
 - **feat(contracts): let company admins manage their templates** — `permissions.json` cấp `ORG_ADMIN` (phạm vi `org`) quyền đọc, tạo, sửa, xoá `contract-templates` và `milestone-templates`, đúng bản contract đang dùng (contract#26); identity cấp quyền theo ma trận này nên mọi repo cần kéo `base`
 - **feat(nest-common,contracts): carry the milestone evaluation terms in the signed package** — `ContractPackageV1` có thêm `contract.autoReleaseAllowed` và bảy trường của mốc (`ruleScope`, `requiredCondition`, `conditionLogic`, `invoiceRequired`, `approvalRequired`, `approvalQuorum`, `holdOnOpenDispute`, như cột của `milestones.csv`), đều tuỳ chọn để gói cũ vẫn hợp lệ; `withEvaluationTerms()` điền chúng theo luật CodeCash (`factory.ts`, `drafts.ts`) trước khi gói được chốt và ký, nên execution gửi decision dữ kiện đã ký thay vì tự suy ra; cập nhật `contract-package.v1.json`, `MODULES.md`, test `events.test.mjs`
 - **docs(base): service keys between services** — `docs/HE_THONG.md` §3.1: một khoá cho mỗi cặp bên gọi → bên nhận, header `x-<bên gọi>-key`, gateway bỏ header này từ ngoài, việc từng khoá được làm, luật so khoá và không dùng lại JWT người dùng cho job nền
@@ -85,3 +87,10 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 - Restore runtime snapshots on startup and synchronize Node service replicas over durable bus queues,
   including initial synchronization for a newly started service.
 - Keep GET /permissions and expose effective grants plus protected matrix/history management endpoints.
+
+## 2026-12-09
+
+- Dùng TypeORM cho adapter PostgreSQL, giữ nguyên schema, dữ liệu JSON, khóa phiên bản,
+  trigger append-only và transaction chứa outbox/audit.
+- Loại bỏ `any` khi kiểm tra đầu vào xóa hàng loạt; bổ sung kiểm thử PostgreSQL tương thích
+  dữ liệu cũ, rollback và ghi từ nhiều instance.
