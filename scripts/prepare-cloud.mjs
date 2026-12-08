@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import yaml from "js-yaml";
+import { format, resolveConfig } from "prettier";
 
 export const services = [
   "identity",
@@ -218,8 +219,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   );
   await writeFile(
     "render.yaml",
-    "# Free-tier demo: read docs/hosting/RENDER_NEON_VERCEL.md before applying.\n" +
-      yaml.dump(blueprint(prefix), { lineWidth: 110, noRefs: true }),
+    await format(
+      "# Free-tier demo: read docs/hosting/RENDER_NEON_VERCEL.md before applying.\n" +
+        yaml.dump(blueprint(prefix), { lineWidth: 110, noRefs: true }),
+      {
+        ...(await resolveConfig("render.yaml")),
+        parser: "yaml",
+      },
+    ),
   );
   console.log(
     `Public Blueprint: render.yaml. Private inputs: ${result.destination} (${result.created ? "created" : "kept unchanged"}).`,

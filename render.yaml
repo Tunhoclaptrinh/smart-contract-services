@@ -10,12 +10,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -25,7 +25,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -45,11 +45,11 @@ services:
       - key: SEED_PASSWORD
         sync: false
       - key: DEMO_LOGIN
-        value: 'false'
+        value: "false"
       - key: JWT_GENERATE_KEY
-        value: 'false'
+        value: "false"
       - key: AUTH_RATE_LIMIT
-        value: '60'
+        value: "60"
   - type: web
     name: scw-contract
     runtime: docker
@@ -60,12 +60,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -75,7 +75,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -111,12 +111,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -126,7 +126,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -183,12 +183,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -198,7 +198,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -246,12 +246,12 @@ services:
     dockerContext: .
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -261,7 +261,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -300,12 +300,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -315,7 +315,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -355,9 +355,9 @@ services:
           name: scw-decision
           envVarKey: RENDER_EXTERNAL_URL
       - key: BANK_SIMULATOR_DELAY_MS
-        value: '2000'
+        value: "2000"
       - key: BANK_SIMULATOR_FAILURE_RATE
-        value: '0'
+        value: "0"
     dockerCommand: >-
       node -e 'const b=require("./service/dist/bank-simulator/bank-simulator.js");const
       s=b.createBankSimulator(b.bankSimulatorConfigFromEnv());s.server.listen(3999,"127.0.0.1",()=>require("./service/dist/main.js"));process.once("SIGTERM",()=>s.server.close())'
@@ -371,12 +371,12 @@ services:
     dockerContext: .
     dockerfilePath: ./service/Dockerfile
     healthCheckPath: /api/v1/health
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: API_HOST
         value: 0.0.0.0
       - key: API_PORT
-        value: '10000'
+        value: "10000"
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
@@ -386,7 +386,7 @@ services:
       - key: TRUST_DIR
         value: /data/trust
       - key: OUTBOX_INTERVAL_MS
-        value: '5000'
+        value: "5000"
       - key: AUDIT_PERSONAL_KEY
         generateValue: true
       - key: SERVICE_NAME
@@ -432,18 +432,18 @@ services:
     dockerContext: .
     dockerfilePath: ./gateway/Dockerfile
     healthCheckPath: /healthz
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: "off"
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: '10000'
+        value: "10000"
       - key: GATEWAY_HOST
         value: 0.0.0.0
       - key: GATEWAY_TIMEOUT_MS
-        value: '110000'
+        value: "110000"
       - key: GATEWAY_RATE_LIMIT
-        value: '600'
+        value: "600"
       - key: WEB_ORIGIN
         fromService:
           type: web
