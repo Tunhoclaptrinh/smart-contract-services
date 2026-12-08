@@ -1,5 +1,10 @@
 # Changelog — gateway
 
+## 2026-12-08 — Demo evidence upload
+
+- Configure EXECUTION_URL for signing so evidence file uploads and downloads can use Execution's existing milestone authorization endpoints with the caller JWT.
+
+
 ## 2026-12-08
 
 - Pass optional OPENAI_API_KEY, ANTHROPIC_API_KEY and MILESTONE_READER_MODEL through compose to contract for milestone suggestions. Empty defaults keep provider credentials out of source; an unconfigured reader returns a coded 503 while contract stays healthy.
