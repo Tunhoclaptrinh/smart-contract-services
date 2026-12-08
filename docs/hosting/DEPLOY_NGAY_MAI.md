@@ -65,7 +65,7 @@ Không cần tạo thêm tài khoản để vượt hạn mức.
 | Q5 | `Review`/màn kiểm tra cuối → `Create Instance` | Tổng chi phí là Free trước khi xác nhận; nếu flow của shared plan ngắn hơn, bỏ qua màn không có |
 | Q6 | Khi instance sẵn sàng, bấm tên `scw-bus` | Trang Instance details |
 | Q7 | Trong phần kết nối, copy **AMQPS URL** đầy đủ | Có `amqps://`, user, password và vhost; không chỉ copy Host |
-| Q8 | Lấy HTTPS origin của RabbitMQ management từ link quản lý instance | Dùng origin HTTPS, không dùng URL AMQPS hoặc chỉ tên trang customer portal |
+| Q8 | Mở nút RabbitMQ management ở góc trên trái theo tài liệu CloudAMQP, rồi copy HTTPS origin của trang quản lý | Dùng origin HTTPS, không dùng URL AMQPS hoặc chỉ tên trang customer portal |
 
 Dán hai giá trị vào `.hosting/render-inputs.env`:
 
@@ -217,7 +217,7 @@ thuộc nền tảng. Không cam kết một số phút cố định hoặc bả
 | [Neon connection details](https://github.com/neondatabase/website/blob/main/content/faqs/find-connection-details-neon-console.md) | Connect modal, database/role/branch, pooling toggle | Tài liệu chính thức, đọc 09/12/2026 |
 | [Render Blueprint](https://render.com/docs/infrastructure-as-code) | New > Blueprint, Connect, Branch, Blueprint Path, Deploy Blueprint | Tài liệu chính thức, đọc 09/12/2026 |
 | [Render env vars](https://render.com/docs/blueprint-spec) | Các ô sync:false và tham chiếu service | Tài liệu chính thức, đọc 09/12/2026 |
-| [CloudAMQP Getting started](https://www.cloudamqp.com/docs/index.html) và [Instance Overview](https://www.cloudamqp.com/docs/cloudamqp-overview/) | Tạo instance, chọn broker, Host/User/Vhost/AMQP URL | Tài liệu chính thức, đọc 09/12/2026; màn shared plan riêng chưa quan sát trực tiếp |
+| [CloudAMQP Getting started](https://www.cloudamqp.com/docs/index.html), [RabbitMQ setup](https://www.cloudamqp.com/docs/rabbitmq-server/) và [Instance Overview](https://www.cloudamqp.com/docs/cloudamqp-overview/) | Tạo instance, chọn broker, Host/User/Vhost/AMQP URL | Tài liệu chính thức, đọc 09/12/2026; màn shared plan riêng chưa quan sát trực tiếp |
 | [Vercel Managing projects](https://vercel.com/docs/projects/managing-projects) | Create New > Project, scope, import, framework/build settings | Tài liệu chính thức, đọc 09/12/2026 |
 | Cửa sổ Chrome riêng | Trang đăng nhập của cả 4 nền tảng | Đã quan sát trực tiếp; dashboard sau đăng nhập chưa xác minh |
 

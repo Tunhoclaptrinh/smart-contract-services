@@ -119,7 +119,7 @@ Các URL liên service, public key và biến dùng chung được tham chiếu 
 network traffic. Khóa cặp service và khóa HMAC riêng được Render sinh tự động; không sửa hoặc
 xóa chúng tùy ý sau khi đã có dữ liệu.
 
-5. Apply, chờ build/start. Cold start ban đầu có thể làm readiness thất bại tạm thời; xem logs.
+5. Bấm `Deploy Blueprint`, chờ build/start. Cold start ban đầu có thể làm readiness thất bại tạm thời; xem logs.
 6. Copy URL HTTPS thực tế của gateway. Không đoán URL nếu Render thêm hậu tố.
 7. Chạy kiểm tra trước khi dùng:
 
