@@ -31,3 +31,7 @@ rồi dọn. Không dùng URL cloud production cho suite thử nghiệm. `DATABA
 suite nhận để kiểm tra provisioning trên PostgreSQL riêng của CI.
 
 Hướng dẫn thao tác thật và nguồn giới hạn nền tảng ở [RENDER_NEON_VERCEL.md](RENDER_NEON_VERCEL.md).
+
+Kiểm tra phạm vi nhánh gateway đang phụ thuộc việc đồng bộ nền: seed của main/PR #49 chưa có
+trong lịch sử base ban đầu. Nhánh nền cloud mang đúng nội dung seed hiện có về base; sau khi
+merge/sync cần cập nhật nhánh gateway và chạy lại check:base. Không bỏ qua hoặc tắt cổng kiểm tra.

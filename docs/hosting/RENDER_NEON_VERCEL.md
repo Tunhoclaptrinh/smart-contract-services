@@ -34,6 +34,11 @@ Các thay đổi cần có ở nhánh triển khai:
   khóa môi trường và lưu bytes PostgreSQL. Không deploy bản cũ với filesystem tạm.
 - Repo web: cấu hình `core/vercel-deploy` vào `base`, đồng bộ `main` để có đầy đủ màn nghiệp vụ.
 
+Thứ tự tích hợp: PR nền backend vào `base` → PR đồng bộ `base` sang `main` → cập nhật nhánh
+sửa gateway từ `main`, kiểm CI rồi merge gateway. `main` hiện đã có cập nhật seed từ PR #49;
+PR nền cloud đưa cùng nội dung đó về `base` để sửa lệch lịch sử, không đổi logic seed so với main.
+Frontend cũng cần đồng bộ `base` sang `main` sau PR Vercel. PR Signing tích hợp vào `main` riêng.
+
 Các repo service còn lại dùng `main` của mình. Chassis mới cần được đồng bộ theo quy trình repo;
 không dùng bản `base` làm ứng dụng hoàn chỉnh. Bộ này không tự merge PR hay thay đổi tài khoản cloud.
 
