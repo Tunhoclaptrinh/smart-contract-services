@@ -1,5 +1,10 @@
 # Changelog — gateway
 
+## 2026-12-08
+
+- Pass optional OPENAI_API_KEY, ANTHROPIC_API_KEY and MILESTONE_READER_MODEL through compose to contract for milestone suggestions. Empty defaults keep provider credentials out of source; an unconfigured reader returns a coded 503 while contract stays healthy.
+
+
 Thay đổi của API gateway (repo cha, nhánh `main`); mới nhất ở trên.
 
 - **feat(compose): run the demo bank beside payment** — container payment khởi động `bank-simulator/main.js` cùng service, vì payment gọi ngân hàng giả lập ở `127.0.0.1`; thiếu nó thì bước chuyển tiền không chạy trên stack (F2)

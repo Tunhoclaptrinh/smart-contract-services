@@ -82,6 +82,9 @@ services:
     build: { context: ../btl-backend-contract, dockerfile: service/Dockerfile }
     environment:
       SERVICE_NAME: contract
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MILESTONE_READER_MODEL: ${MILESTONE_READER_MODEL:-}
       BUS_URL: amqp://scw:${RABBITMQ_PASSWORD:-scw-dev}@rabbitmq:5672
       STORAGE_DRIVER: postgres
       DATABASE_URL: postgres://contract:contract-dev@postgres:5432/contract
