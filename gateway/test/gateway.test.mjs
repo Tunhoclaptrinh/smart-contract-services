@@ -258,3 +258,92 @@ test("routes.json covers audit, signing, and contract endpoints without prefix o
     false,
   );
 });
+
+test("HTTPS upstream verifies TLS, receives its own Host and preserves secure cookies", async () => {
+  const { createServer: createTlsServer, globalAgent } =
+    await import("node:https");
+  const { execFileSync } = await import("node:child_process");
+  const directory = mkdtempSync(join(tmpdir(), "gw-tls-"));
+  const cert = join(directory, "cert.pem"),
+    key = join(directory, "key.pem");
+  execFileSync(
+    "openssl",
+    [
+      "req",
+      "-x509",
+      "-newkey",
+      "rsa:2048",
+      "-nodes",
+      "-keyout",
+      key,
+      "-out",
+      cert,
+      "-days",
+      "1",
+      "-subj",
+      "/CN=localhost",
+      "-addext",
+      "subjectAltName=IP:127.0.0.1",
+    ],
+    { stdio: "ignore" },
+  );
+  const previousCa = globalAgent.options.ca;
+  const httpsUpstream = createTlsServer(
+    { key: readFileSync(key), cert: readFileSync(cert) },
+    (req, res) => {
+      res.setHeader(
+        "Set-Cookie",
+        "sc_refresh=test-only; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth",
+      );
+      res.end(
+        JSON.stringify({
+          host: req.headers.host,
+          proto: req.headers["x-forwarded-proto"],
+        }),
+      );
+    },
+  );
+  const port = await listen(httpsUpstream);
+  const proxy = createGateway({
+    routes: [{ prefix: "/api/v1/auth", service: "identity" }],
+    public: ["GET /api/v1/auth/login"],
+    targets: { identity: `https://127.0.0.1:${port}` },
+    origins: [],
+    rateLimit: 20,
+    timeoutMs: 2000,
+  });
+  const proxyPort = await listen(proxy);
+  try {
+    globalAgent.options.ca = readFileSync(cert);
+    const response = await fetch(
+      `http://127.0.0.1:${proxyPort}/api/v1/auth/login`,
+      { headers: { "x-forwarded-proto": "https" } },
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      host: `127.0.0.1:${port}`,
+      proto: "https",
+    });
+    assert.match(
+      response.headers.get("set-cookie"),
+      /HttpOnly; Secure; SameSite=Strict/,
+    );
+    globalAgent.options.ca = previousCa;
+    globalAgent.destroy();
+    const refused = await fetch(
+      `http://127.0.0.1:${proxyPort}/api/v1/auth/login`,
+    );
+    assert.equal(
+      refused.status,
+      503,
+      "untrusted upstream certificates must still fail",
+    );
+  } finally {
+    globalAgent.options.ca = previousCa;
+    for (const server of [proxy, httpsUpstream]) {
+      server.closeAllConnections();
+      await new Promise((done) => server.close(done));
+    }
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

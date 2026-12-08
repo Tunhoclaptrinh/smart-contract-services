@@ -29,3 +29,10 @@ identity sở hữu (`organizations`, `users`, `settings`). Đừng đổi nó t
 
 Chạy cả hệ: từ thư mục này lên một cấp, `docker compose up --build --wait`, rồi
 `npx newman run postman/smart-contract.postman_collection.json -e postman/local.postman_environment.json`.
+
+## HTTPS upstream trên cloud
+
+Gateway hỗ trợ HTTP nội bộ và HTTPS công khai, chọn transport theo URL, kiểm TLS mặc định,
+gửi Host của upstream và chuyển tiếp cookie. Render Free dùng URL HTTPS của từng service;
+không trỏ tới private hostname. Test TLS tự sinh chứng chỉ dùng riêng, kiểm cả chứng chỉ không
+được tin cậy bị từ chối.

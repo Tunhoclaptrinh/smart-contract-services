@@ -4,6 +4,7 @@ import {
   type IncomingMessage,
   type ServerResponse,
 } from "node:http";
+import { request as httpsRequest } from "node:https";
 import { randomUUID } from "node:crypto";
 import { problemBody, verifyActorTokenAsync } from "@sc/nest-common";
 
@@ -221,12 +222,20 @@ export function createGateway(config: GatewayConfig) {
       ? `${String(req.headers["x-forwarded-for"])}, ${req.socket.remoteAddress ?? ""}`
       : (req.socket.remoteAddress ?? "");
     headers["x-forwarded-host"] = String(req.headers.host ?? "");
-    headers["x-forwarded-proto"] = "http";
+    headers["x-forwarded-proto"] =
+      req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+    // Public Render upstreams route by Host and terminate TLS; local Compose keeps plain HTTP.
+    headers.host = upstream.host;
+    if (upstream.protocol !== "http:" && upstream.protocol !== "https:")
+      return problem(res, 503, "UPSTREAM_UNAVAILABLE", requestId, path);
+    const requestUpstream =
+      upstream.protocol === "https:" ? httpsRequest : httpRequest;
 
-    const proxied = httpRequest(
+    const proxied = requestUpstream(
       {
         hostname: upstream.hostname,
-        port: upstream.port || 80,
+        protocol: upstream.protocol,
+        port: upstream.port || (upstream.protocol === "https:" ? 443 : 80),
         method,
         path: `${path}${url.search}`,
         headers,
