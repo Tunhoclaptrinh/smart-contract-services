@@ -113,10 +113,58 @@ nhật ký giữ đúng một mục mỗi UUID và chuỗi băm hợp lệ. Đ�
 RabbitMQ tới Audit. Bằng chứng nằm trong `btl-backend-audit/.data/tv6-2026-12-08-payment-proof.json`
 và `tv6-2026-12-08-payment-tests.log`.
 
-Ca từ hợp đồng ký thật đến kết quả thanh toán trên stack chung cần bản Payment có S4 và settlement
-được tích hợp vào `main`, cùng một mốc đủ điều kiện chi. Nếu quy tắc nghiệp vụ yêu cầu thông báo
-cho cả các thành viên được phân công mốc, TV5 cần xác nhận danh sách được lưu cùng lệnh chi.
+Payment `becbfef` đã có S4 và settlement trên `main`. Repo cha `f3dc66b` chạy Bank Simulator trong
+cùng container Payment. Quy tắc trên Payment `main` chọn người duyệt tài chính gửi lệnh làm người
+nhận. Nếu nhóm muốn gửi cho các thành viên được phân công mốc, TV5 cần chốt danh sách được lưu cùng
+lệnh chi.
 [Payment #15](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/15) · [Payment #16](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/16) · [Payment #17](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/17)
+
+### Quy tắc người nhận trên Contract và Signing main ngày 08/12
+
+| Sự kiện | Người nhận do service nguồn ghi vào phong bì v1 |
+| --- | --- |
+| `contract.review_requested` | Thành viên đã lưu bên nhà cung cấp. |
+| `contract.agreed` | Thành viên đã lưu của hợp đồng, trừ tài khoản thực hiện thao tác chuyển sang `AGREED`. |
+| `evidence.verified`, `evidence.rejected` | Tài khoản đã yêu cầu xác minh trong sự kiện `verification.requested`. Yêu cầu thiếu tài khoản dùng danh sách rỗng. |
+
+Đối chiếu từ Contract `2b4050f` và Signing `d93f550`. Audit gửi theo `data.recipientIds` và dùng UUID
+sự kiện để chống trùng.
+
+### Nghiệm thu tích hợp trên main ngày 08/12
+
+Stack `tv6-final` chạy repo cha `f3dc66b`, Contract `2b4050f`, Signing `d93f550`, Execution `e6d2a0c`,
+Decision `f4dee75`, Payment `becbfef`, Audit `4effb1c` và Identity `0ed8799`. Contract, Decision, Audit
+và gateway build từ Dockerfile của từng repo. Signing và Payment dùng bản biên dịch từ `main` trên
+lớp dependency sẵn có với manifest và lockfile giữ nguyên. Execution và Identity cập nhật ma trận
+quyền trên lớp runtime có cùng mã nghiệp vụ.
+
+Hợp đồng demo `B010-2026-0006` đạt 10/10 bước và Execution nhập đủ 4 mốc. Ca thử chờ Contract chuyển
+`ACTIVE` sau khi Signing xử lý tác vụ nền. Hai mốc đầu dùng điều kiện đã ký và chính sách chi tự động
+được ghi trong gói ký. Decision trả `RELEASE`, Execution báo đủ điều kiện chi và Payment trả HTTP 201
+cho cả hai lệnh do `finance@novaan.vn` tạo. Lượt đối chứng `B010-2026-0005` có cùng kết quả Decision,
+còn tài khoản tài chính chưa được phân công bị trả 403 `CONTRACT_ACCESS_DENIED` khi tạo lệnh.
+
+Bank Simulator mặc định trả kết quả chậm hơn timeout của Payment. Hai lượt gửi lệnh đều nhận
+HTTP 504 `UPSTREAM_TIMEOUT:bank-simulator`. Gọi reconcile nhận HTTP 200 và lần lượt chốt `SETTLED`
+cho mốc 1, `FAILED` cho mốc 2.
+
+| Sự kiện | UUID | Tài khoản nhận một thông báo mỗi người |
+| --- | --- | --- |
+| `contract.review_requested` | `c0aa2dae-4d50-4e58-aca4-51699c345495` | `u-supplier` |
+| `contract.agreed` | `789b5aff-3606-415c-9414-b05dfee28d4b` | `u-supplier`, `u-novaan-controller`, `u-novaan-finance` |
+| `evidence.verified` | `cf296944-1f32-4208-9a85-efbb0c93c825` | `u-owner` |
+| `evidence.rejected` | `dca6fa60-a8a0-4662-91a0-e00bbd78986c` | `u-owner` |
+| `payment.settled` | `0dc471b0-644d-4d0c-aca8-1cc432408225` | `u-novaan-finance` |
+| `payment.failed` | `7e1a509c-12de-4f53-857d-3957d47ef29b` | `u-novaan-finance` |
+
+Hai ca Signing dùng tài liệu tải lên và phong bì `verification.requested` mẫu để kích hoạt job xác
+minh của Signing. Signing phát kết quả qua RabbitMQ. Qua gateway, mỗi tài khoản ngoài danh sách đã
+thử nhận 0 thông báo. Phát lại từng UUID vào `audit.all` giữ nguyên số thông báo và đúng một mục nhật
+ký mỗi sự kiện. Audit xác minh 7/7 chuỗi. Kết quả local nằm trong
+`btl-backend-audit/.data/tv6-2026-12-08-main-acceptance.json` và `tv6-2026-12-08-main-signed.json`.
+
+Web `cd9c934` vẫn đặt `MILESTONE_ID_VERIFIED=false`. TV4 và TV5 có thể dùng hai ID
+`B010-2026-0006:1` và `B010-2026-0006:2` để đối chiếu mapping của màn duyệt chi với kết quả qua API.
 
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
@@ -124,6 +172,11 @@ Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên
 
 Với Execution main, chủ hợp đồng tìm được mốc demo có đề xuất và chuỗi tiền `"1000000"`. Tài khoản
 nhà cung cấp bị chặn HTTP 403. Kiểm tra build web ở 390 px đo 0 px tràn ngang. [Web #76](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/76)
+
+Web `cd9c934` đạt 46/46 ca Audit trong bốn tệp kiểm thử với lệnh
+`pnpm exec vitest run src/features/audit --pool=threads --maxWorkers=1`. Trên máy Windows thử nghiệm,
+lượt đầu dùng worker mặc định hết thời gian chờ khi khởi tạo ba tiến trình. Lượt dùng worker threads
+chạy đủ bốn tệp.
 
 Bộ kiểm thử ngày 03/12 đạt 8/8 ca của service audit. Bộ test chassis và công cụ đạt 79/83 ca, 4 ca phụ thuộc môi trường PostgreSQL hoặc RabbitMQ được bỏ qua trong lượt chạy mặc định. Lượt tích hợp Docker ở bảng trên kiểm chứng riêng đường qua cả PostgreSQL và RabbitMQ.
 
