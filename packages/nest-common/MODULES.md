@@ -151,3 +151,10 @@ transaction manager, có advisory lock theo schema và điều kiện phiên b�
 Kiểm thử PostgreSQL thật: `DATABASE_URL=<database-thử-nghiệm> node --test
 packages/nest-common/test/postgres.test.mjs` sau `pnpm build`; kiểm tra tương thích dữ liệu cũ,
 rollback, ghi đồng thời, khóa duy nhất, thứ tự và tính bất biến của chuỗi băm.
+
+Kiểm tra ngày 09/12/2026: typecheck, lint, format, tài liệu và phạm vi nhánh nền đều đạt.
+Bộ kiểm thử chassis/scripts có 97 ca đạt, gồm 7 ca PostgreSQL thật (PostgreSQL 17.6);
+1 ca RabbitMQ bỏ qua do không cấu hình `BUS_URL`. Bản ghép với `main` tại `f6ad483`
+qua thêm 8 ca gateway và smoke API. PostgreSQL kiểm thử dùng container riêng đã dọn;
+không chạy reset trên dữ liệu đang dùng. Thay đổi hiện chỉ ở nhánh `core/postgres-typeorm`;
+chưa push/merge hay kéo chassis về các repo service.
