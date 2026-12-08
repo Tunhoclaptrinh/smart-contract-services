@@ -1,6 +1,6 @@
 # Báo cáo Thành viên 6 — Audit, thông báo và hàng đợi
 
-**Hệ thống** Smart Contract Workflow (SCW). **Ngày cập nhật** 04/12/2026.
+**Hệ thống** Smart Contract Workflow (SCW). **Ngày cập nhật** 08/12/2026.
 
 ## Kiến trúc Microservices
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ### MS 4.3 · Chống trùng, tính toàn vẹn và DLQ
 
-RabbitMQ có thể giao lại cùng một tin. Consumer dùng UUID của phong bì để chống trùng. Bản sao `audit.entry` dùng thêm cặp service nguồn và ID mục gốc, vì relay có thể phát cùng một mục với UUID phong bì mới. Nếu cùng khóa nguồn mà nội dung khác nhau, audit giữ bản đã nhận và báo xung đột. Kiểm toàn vẹn tính lại SHA-256 và kiểm chuỗi liên kết cho từng nguồn. Neo Merkle hiện lưu trong kho audit. Chứng thực độc lập qua signing cần hợp đồng `POST /attestations` và khóa công khai tin cậy.
+RabbitMQ có thể giao lại cùng một tin. Consumer dùng UUID của phong bì để chống trùng. Bản sao `audit.entry` dùng thêm cặp service nguồn và ID mục gốc, vì relay có thể phát cùng một mục với UUID phong bì mới. Nếu cùng khóa nguồn mà nội dung khác nhau, audit giữ bản đã nhận và báo xung đột. Kiểm toàn vẹn tính lại SHA-256 và kiểm chuỗi liên kết cho từng nguồn. Audit lưu lô đầu chuỗi cùng chứng thực do Signing cấp. Khi xác minh, Audit tính lại mã băm của lô và lấy khóa công khai Signing theo `keyId` để kiểm chữ ký Ed25519.
 
 Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision.made` có thể tạo thông báo cho `recipientIds`; `rule_set.published` vẫn để lại dấu truy vết khi không có người nhận. Dấu nghiệp vụ dùng chuỗi local do audit niêm phong, giữ nguồn phát riêng và không đưa payload vào báo cáo. Mỗi người nhận có tối đa một thông báo cho cùng UUID. Khi quản trị viên phát lại DLQ, chassis đưa tin về đúng queue gốc và chờ broker xác nhận publish trước khi bỏ mục DLQ cũ.
 
@@ -74,6 +74,40 @@ cùng volume vẫn xác minh được đủ năm nguồn của neo cũ.
 Phép đo k6 sau khi Execution phục hồi dùng `GET /audit-entries`, 2 người dùng ảo trong 30 giây.
 Cả 56/56 yêu cầu trả HTTP 200, tỷ lệ lỗi 0%, p95 159,12 ms. Số này đo đường đọc Audit trên
 stack local sau phục hồi. Thời gian phục hồi Execution lấy riêng từ kịch bản F4 trong bảng trên.
+
+### Nghiệm thu thông báo từ hợp đồng ký thật ngày 07/12
+
+Hợp đồng `B010-2026-0003` đạt 10/10 bước, lên `ACTIVE` và Execution nhận đủ 4 mốc.
+Execution gửi dữ kiện đã ký để Decision chấm mốc đầu tiên. Kết quả `HOLD` tạo một sự kiện
+`decision.made` với UUID `51be4536-2c91-4207-a19a-32bf6767d735`. Hai mã băm trong sự kiện khớp với
+hồ sơ Decision. Hai thành viên được phân công nhận mỗi người một thông báo. Hai tài khoản ngoài
+danh sách nhận 0. Giao lại cùng UUID qua RabbitMQ giữ nguyên các số đếm và Audit chỉ có một mục.
+Kiểm toán viên xác minh đủ 7/7 chuỗi và tải được CSV có mục truy vết. Mốc ký trước khi công bố
+điều khoản chấm trả HTTP 409 `SIGNED_FACTS_UNAVAILABLE`. [Audit #20](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/20)
+
+### Nghiệm thu Payment → Audit ngày 08/12
+
+Payment dùng nhánh `feat/tv5-payment-settlement-events` tại `f8a2303`. Lượt kiểm dùng Payment Outbox,
+RabbitMQ và PostgreSQL riêng, cùng consumer Audit tại `a39b844`. Nguồn tạo lệnh chi dùng fixture có
+reservation đã xác nhận. Bank Simulator chạy hai cấu hình để tạo kết quả thành công và thất bại.
+Ca tích hợp nạp bản biên dịch của Audit từ repo cùng cấp và kiểm thông báo trực tiếp qua Audit service.
+
+| Sự kiện | UUID | `u-finance` | `u-owner` | Mục nhật ký sau phát lại |
+| --- | --- | ---: | ---: | ---: |
+| `payment.settled` | `ce55cf58-7776-4538-8c1f-e4a2c9804924` | 1 | 0 | 1 |
+| `payment.failed` | `fec82a45-aa88-4ca4-895a-4048845c8bbc` | 1 | 0 | 1 |
+
+`u-finance` là người duyệt gửi lệnh. Payment lưu ID này trong ý định chuyển khoản và gửi lại qua
+`recipientIds` khi ghi kết quả. `u-owner` cùng tổ chức và ngoài danh sách. Sau khi khởi động lại
+consumer, RabbitMQ xác nhận hai bản phát lại cùng UUID. Số thông báo vẫn là 1 và 0 cho mỗi sự kiện,
+nhật ký giữ đúng một mục mỗi UUID và chuỗi băm hợp lệ. Đạt 8/8 ca, gồm 7 ca Payment và 1 ca qua
+RabbitMQ tới Audit. Bằng chứng nằm trong `btl-backend-audit/.data/tv6-2026-12-08-payment-proof.json`
+và `tv6-2026-12-08-payment-tests.log`.
+
+Ca từ hợp đồng ký thật đến kết quả thanh toán trên stack chung cần bản Payment có S4 và settlement
+được tích hợp vào `main`, cùng một mốc đủ điều kiện chi. Nếu quy tắc nghiệp vụ yêu cầu thông báo
+cho cả các thành viên được phân công mốc, TV5 cần xác nhận danh sách được lưu cùng lệnh chi.
+[Payment #15](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/15) · [Payment #16](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/16) · [Payment #17](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/pull/17)
 
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
@@ -132,11 +166,8 @@ Ca phân quyền để chuẩn bị vấn đáp. Tài khoản `SYSTEM_ADMIN` có
 
 ## Nguồn để ghép báo cáo và demo
 
-- Hai PR Audit về sự kiện Decision/Payment và về F4 với xác nhận thiết bị đã merge. Phần ký neo
-  đang ở PR riêng. Repo cha đã có volume bền cho kho khóa của Signing. [Audit #15](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/15) · [Audit #16](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/16) · [Audit #17](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/17) · [Compose #39](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/39)
-- Kiểm thử thông báo thật từ Decision và Payment cần hợp đồng API thống nhất giữa Execution và Decision, metadata
-  người nhận và tín hiệu kết quả thanh toán. Bộ kiểm Audit đã đối chiếu tương thích, phân quyền
-  và chống trùng với sự kiện giả lập.
+- Các PR Audit về sự kiện Decision/Payment, F4 với xác nhận thiết bị và ký neo đã merge. Repo cha
+  có volume bền cho kho khóa Signing. [Audit #15](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/15) · [Audit #16](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/16) · [Audit #17](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/17) · [Compose #39](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/39)
 
 - Kịch bản F4, số liệu chi tiết, chạy Postman và đối chiếu phiên bản nằm trong [sổ thí nghiệm TV6 của audit](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/blob/main/service/experiments/TV6.md).
 - Kịch bản bấm thử, ảnh giao diện và kiểm tra phân quyền nằm trong [PR web #38](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/38).
