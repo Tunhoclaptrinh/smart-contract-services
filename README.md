@@ -73,3 +73,5 @@ Lịch sử phát triển nằm trong commit/PR và [CHANGELOG.md](CHANGELOG.md)
 Bộ chuẩn bị [Render Free + Neon Free + Vercel Hobby](docs/hosting/RENDER_NEON_VERCEL.md)
 gồm Blueprint cho 7 service/gateway, tạo database/role cách ly và cấu hình khóa ổn định.
 Cần đọc các giới hạn sleep/quota trước khi Apply; cấu hình không tạo gói trả phí.
+
+Hướng dẫn theo nút bấm cho buổi triển khai: [DEPLOY_NGAY_MAI.md](docs/hosting/DEPLOY_NGAY_MAI.md).

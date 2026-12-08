@@ -98,3 +98,5 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 - Thêm bộ chuẩn bị Render Free/Neon/Vercel: Blueprint 8 dịch vụ Free, khóa một lần không tự xoay, provisioning database/role riêng và readiness theo yêu cầu; không tự tạo tài nguyên cloud.
 
 - Đưa script seed hiện có trên main (PR #49) về nhánh nền đúng quy trình; nội dung không đổi so với main. Cần đồng bộ base → main trước khi kiểm tra lại nhánh gateway để loại bỏ lệch lịch sử nền.
+
+- Giảm thao tác triển khai bằng readiness chỉ cần URL gateway, bảng Copy private và hướng dẫn từng nút được đối chiếu tài liệu chính thức ngày 09/12/2026.

@@ -35,3 +35,8 @@ Hướng dẫn thao tác thật và nguồn giới hạn nền tảng ở [RENDE
 Kiểm tra phạm vi nhánh gateway đang phụ thuộc việc đồng bộ nền: seed của main/PR #49 chưa có
 trong lịch sử base ban đầu. Nhánh nền cloud mang đúng nội dung seed hiện có về base; sau khi
 merge/sync cần cập nhật nhánh gateway và chạy lại check:base. Không bỏ qua hoặc tắt cổng kiểm tra.
+
+Bổ sung cho bàn giao: 4 ca helper đạt, gồm cold-start HTML, readiness đủ bảy upstream, cấu hình
+thiếu không được báo thành công và worksheet private escape script tags. Dashboard cloud cần
+đăng nhập, mới quan sát được trang login; bảng nút bấm được đối chiếu tài liệu chính thức ngày
+09/12/2026, chưa xác nhận toàn bộ màn riêng của tài khoản.

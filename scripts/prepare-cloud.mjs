@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import yaml from "js-yaml";
+import { copySheet } from "./hosting-copy-sheet.mjs";
 import { format, resolveConfig } from "prettier";
 
 export const services = [
@@ -185,6 +186,7 @@ export async function prepare(directory = ".hosting") {
   try {
     const contents = await readFile(destination, "utf8");
     await inputArtifacts(dir, contents);
+    await copySheet(dir);
     return { destination, created: false };
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
@@ -207,6 +209,7 @@ export async function prepare(directory = ".hosting") {
   ].join("\n");
   await writeFile(destination, contents, { flag: "wx", mode: 0o600 });
   await inputArtifacts(dir, contents);
+  await copySheet(dir);
   return { destination, created: true };
 }
 

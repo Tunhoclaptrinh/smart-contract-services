@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
+import { copySheet } from "./hosting-copy-sheet.mjs";
 import { services } from "./prepare-cloud.mjs";
 const { Client } = createRequire(
   new URL("../packages/nest-common/package.json", import.meta.url),
@@ -119,6 +120,7 @@ export async function provision(
     "# PRIVATE: one scoped URL per Render service\n" + urls.join("\n") + "\n",
     { mode: 0o600 },
   );
+  await copySheet(dir);
   return {
     applied: true,
     databases: plan.databases.map((row) => row.name),

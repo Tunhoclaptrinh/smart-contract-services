@@ -4,6 +4,8 @@ Bộ cấu hình giữ **7 service nghiệp vụ + gateway**, database/role riê
 bền vững và web cùng origin với API. Các gói Free có sleep/quota: đây là bản triển khai đầy đủ
 chức năng để học và demo, không có cam kết luôn sẵn sàng như production trả phí.
 
+Bản thao tác theo từng nút: [DEPLOY_NGAY_MAI.md](DEPLOY_NGAY_MAI.md).
+
 ## 1. Những gì cần chuẩn bị
 
 | Nền tảng | Tạo gì | Chi phí cấu hình trong bộ này |
@@ -118,16 +120,16 @@ network traffic. Khóa cặp service và khóa HMAC riêng được Render sinh 
 xóa chúng tùy ý sau khi đã có dữ liệu.
 
 5. Apply, chờ build/start. Cold start ban đầu có thể làm readiness thất bại tạm thời; xem logs.
-6. Ghi URL HTTPS thực tế của cả 8 dịch vụ vào `.hosting/services.json`, theo mẫu
-   [services.example.json](services.example.json). Không đoán URL nếu Render thêm hậu tố.
+6. Copy URL HTTPS thực tế của gateway. Không đoán URL nếu Render thêm hậu tố.
 7. Chạy kiểm tra trước khi dùng:
 
 ```bash
-node scripts/warm-cloud.mjs .hosting/services.json
+node scripts/warm-gateway.mjs https://URL-GATEWAY-THUC-TE.onrender.com
 ```
 
-Script gọi từng service song song theo yêu cầu của người vận hành, chờ tối đa khoảng 5 phút,
-kiểm JSON readiness rồi kiểm `gateway /api/v1/health`. Nó không phải cron giữ thức liên tục.
+Script kiểm health qua gateway theo yêu cầu của người vận hành, chờ cold start trong khoảng
+5 phút và chỉ đạt khi đủ bảy upstream đều ok. Cách nâng cao dùng `warm-cloud.mjs` với
+[services.example.json](services.example.json) vẫn được giữ. Nó không phải cron giữ thức liên tục.
 Nếu Neon hoặc Render hết quota, script không nâng gói hay tạo tài khoản khác.
 
 ## 5. Deploy web lên Vercel
