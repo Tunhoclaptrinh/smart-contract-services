@@ -158,6 +158,11 @@ services:
       # Service keys (docs/HE_THONG.md): one shared secret per caller → callee pair, sent as
       # x-<caller>-key on the internal network only; the gateway drops them from outside requests.
       EXECUTION_PAYMENT_KEY: ${EXECUTION_PAYMENT_KEY:-dev-payment-to-execution-key-00000000001}
+    # Demo bank: the simulator listens on the container's loopback, beside the service (F2).
+    command:
+      - sh
+      - -c
+      - node service/dist/bank-simulator/main.js & exec node service/dist/main.js
 
   audit:
     <<: *service
