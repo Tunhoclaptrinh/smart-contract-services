@@ -163,6 +163,14 @@ thử nhận 0 thông báo. Phát lại từng UUID vào `audit.all` giữ nguy�
 ký mỗi sự kiện. Audit xác minh 7/7 chuỗi. Kết quả local nằm trong
 `btl-backend-audit/.data/tv6-2026-12-08-main-acceptance.json` và `tv6-2026-12-08-main-signed.json`.
 
+Lượt kiểm nộp chứng từ qua API trên stack này dùng tài khoản `supplier@phuminh.vn` và mốc
+`B010-2026-0004:4`, đang chờ `WARRANTY_COMPLETED`. `POST /api/v1/documents/evidence` qua gateway
+trả HTTP 404, nên lượt chạy dừng ở bước tải PDF thử. Signing `main` tại `d93f550` thiếu route nhận
+tệp theo mốc. Signing #22 thêm route này và dùng Execution để kiểm phạm vi. Compose #47 bổ sung
+`EXECUTION_URL` cho Signing. Khi hai PR được triển khai, chạy lại từ bước tải tệp, rồi nộp mốc và
+kiểm `evidence.verified` theo UUID ở tài khoản nhà cung cấp và tài khoản đối chứng.
+[Signing #22](https://github.com/Tunhoclaptrinh/smart-contract-services-signing/pull/22) · [Compose #47](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/47)
+
 Web `cd9c934` vẫn đặt `MILESTONE_ID_VERIFIED=false`. TV4 và TV5 có thể dùng hai ID
 `B010-2026-0006:1` và `B010-2026-0006:2` để đối chiếu mapping của màn duyệt chi với kết quả qua API.
 
