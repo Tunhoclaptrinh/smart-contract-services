@@ -37,9 +37,18 @@ Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision
 
 ### MS 5.4 và 6.2 · Thiết kế và kết quả thí nghiệm
 
+Các mã F1–F4 trong bảng này theo mục 9 của [tài liệu thiết kế](../PHAN_TICH_THIET_KE.md).
+
+| Mã | Tình huống nghiệp vụ | Số liệu dùng để ghép báo cáo |
+| --- | --- | --- |
+| F1 · TV4 | Tắt Decision khi nộp chứng từ (S3) | Chờ tỷ lệ request thành công, p95 và thời gian xử lý hết các mốc `PENDING_EVALUATION` sau khi bật lại Decision. |
+| F2 · TV5 | Ngân hàng chậm 5 giây và lỗi 30% (S4) | Lượt chuẩn bị trên Bank Simulator có 30/100 giao dịch mẫu lỗi, 0 giao dịch quyết toán trùng và circuit breaker mở 10.009 ms. Chờ số liệu lệnh `PENDING` được đối soát trên stack S4. [Kết quả Bank Simulator](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/blob/e53fef51414e76a98f2af2d42f17ad0f0b27f9c1/service/integration/f2-results/metrics.md) |
+| F3 · TV3 | Lỗi giữa quy trình ký (S1) | Chờ số hợp đồng kẹt `SIGNING` trước và sau xử lý, cùng thời gian bù trừ. |
+| F4 · TV6 | Tắt Execution trước chữ ký cuối, kèm một gói hợp đồng lỗi (S2) | Ngày 05/12, hai lượt đều đạt 10/10 bước và mất 0 hợp đồng. Khi bật lại Execution, 4/4 mốc được nhập sau 15.275 ms và gói lỗi vào DLQ sau 3 lần xử lý. |
+
 | Lượt | Kết quả quan sát |
 | --- | --- |
-| F4 identity → audit, 30/11 | Tắt audit, đăng nhập 100 lần rồi bật lại. Nhận đủ 100/100 mục, mất 0, DLQ tăng 0. Gửi 100 lượt mất 54,86 giây. Sau khi audit qua kiểm tra sức khỏe, mất 18,56 giây để đối chiếu đủ mục. |
+| Phục hồi đường Identity → Audit, 30/11 | Tắt audit, đăng nhập 100 lần rồi bật lại. Nhận đủ 100/100 mục, mất 0, DLQ tăng 0. Gửi 100 lượt mất 54,86 giây. Sau khi audit qua kiểm tra sức khỏe, mất 18,56 giây để đối chiếu đủ mục. |
 | Đối chứng hợp đồng ký thật, 02/12 | E2E 10/10. Hợp đồng `B010-2026-0005` lên `ACTIVE`, execution nhận đủ 4 mốc, audit ghi đúng một mục nhập hợp đồng, DLQ tăng 0. |
 | Thông báo tranh chấp, 02/12 | Mỗi sự kiện mở và giải quyết tạo một thông báo cho mỗi thành viên trong ba thành viên. Quản trị viên cùng tổ chức nhưng ngoài hợp đồng nhận 0. Nhà cung cấp thử giải quyết bị chặn HTTP 403. |
 | Decision → audit và export, 03/12 | Dùng facts demo gọi decision trực tiếp qua gateway. Hai lượt gửi cùng facts trả cùng `evaluationId`. Audit ghi đúng một mục `decision.made` và một mục `rule_set.published`. Chuỗi audit hợp lệ. CSV có cả hai mục với `AUDITOR` và trả 403 cho `SYSTEM_ADMIN`, `ADMIN_AUDITOR`. |
@@ -117,6 +126,16 @@ Với Execution main, chủ hợp đồng tìm được mốc demo có đề xu�
 nhà cung cấp bị chặn HTTP 403. Kiểm tra build web ở 390 px đo 0 px tràn ngang. [Web #76](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/76)
 
 Bộ kiểm thử ngày 03/12 đạt 8/8 ca của service audit. Bộ test chassis và công cụ đạt 79/83 ca, 4 ca phụ thuộc môi trường PostgreSQL hoặc RabbitMQ được bỏ qua trong lượt chạy mặc định. Lượt tích hợp Docker ở bảng trên kiểm chứng riêng đường qua cả PostgreSQL và RabbitMQ.
+
+Ngày 08/12, bộ test Audit tại `a39b844` đạt 11/11 ca với Node.js 24.19.0. Công cụ V8 ghi độ phủ
+JavaScript đã biên dịch cho ba module `audit-service`, `anchor-attestations` và `broker-queues`.
+Kết quả chung là 91,47% dòng, 82,43% nhánh và 97,47% hàm. Riêng `broker-queues` đạt 17,78% dòng.
+HTTP smoke chạy `main.js` trong tiến trình con và báo cáo độ phủ của lượt này chỉ liệt kê ba module trên.
+Chạy lại từ `btl-backend-audit/service` sau khi build và dùng môi trường test cục bộ.
+
+```powershell
+node --experimental-test-coverage --test-coverage-include='dist/*.js' --test test/*.test.mjs
+```
 
 Màn Nhật ký đã nối API CSV. Lượt kiểm bằng Chrome ngày 03/12 tải được 223 dòng theo bộ lọc `identity` và xác nhận tài khoản chỉ có quyền đọc bị vô hiệu nút tải ở 1280 px và 390 px. Ba ca kiểm riêng của chức năng tải CSV đều đạt. Sau khi cho chú thích Tổng quan xuống dòng, bộ kiểm mobile đạt 21/21 route, gồm Nhật ký và Tổng quan với 0 px tràn ngang.
 
