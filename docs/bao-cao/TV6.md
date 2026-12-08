@@ -171,6 +171,17 @@ tệp theo mốc. Signing #22 thêm route này và dùng Execution để kiểm 
 kiểm `evidence.verified` theo UUID ở tài khoản nhà cung cấp và tài khoản đối chứng.
 [Signing #22](https://github.com/Tunhoclaptrinh/smart-contract-services-signing/pull/22) · [Compose #47](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/47)
 
+Lượt đối chứng trên stack riêng dùng hai module tài liệu biên dịch từ Signing #22 (`19af373`) và
+`EXECUTION_URL` theo Compose #47 (`3a9f3cc`). Tài khoản `supplier@phuminh.vn` tải một PDF demo vào
+mốc trên qua `POST /documents/evidence` rồi gọi `POST /milestones/{id}/evidence/batch`. Hai lệnh
+đều trả HTTP 201. Execution phát yêu cầu xác minh và Signing phát `evidence.verified` với UUID
+`ffc80686-1852-444b-b708-f028b1f35651`. Audit ghi một thông báo cho `u-supplier`, 0 cho `u-owner`
+và xác minh 7/7 chuỗi. Kết quả local ở `btl-backend-audit/.data/tv6-main-evidence-upload.json`.
+Tab Thông báo của nhà cung cấp hiện đúng mục xác minh này ở 1280 px và 390 px. Ảnh local nằm trong
+`btl-backend-audit/.data/tv6-evidence-verified-browser/`.
+Cấu hình thử dùng riêng cho lượt này. Khi hai PR lên `main`, chạy lại ca nộp PDF trên bản tích hợp.
+Ca từ chối qua nghiệp vụ cần tình huống đầu vào khiến Signing phát `evidence.rejected`.
+
 Web `cd9c934` vẫn đặt `MILESTONE_ID_VERIFIED=false`. TV4 và TV5 có thể dùng hai ID
 `B010-2026-0006:1` và `B010-2026-0006:2` để đối chiếu mapping của màn duyệt chi với kết quả qua API.
 
