@@ -94,3 +94,5 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
   trigger append-only và transaction chứa outbox/audit.
 - Loại bỏ `any` khi kiểm tra đầu vào xóa hàng loạt; bổ sung kiểm thử PostgreSQL tương thích
   dữ liệu cũ, rollback và ghi từ nhiều instance.
+
+- Thêm bộ chuẩn bị Render Free/Neon/Vercel: Blueprint 8 dịch vụ Free, khóa một lần không tự xoay, provisioning database/role riêng và readiness theo yêu cầu; không tự tạo tài nguyên cloud.
