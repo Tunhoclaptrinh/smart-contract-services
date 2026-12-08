@@ -2,6 +2,8 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **fix(test): mutate decoded JWT signature in service smoke check** — đổi một byte chữ ký thay vì thay hai ký tự cuối base64url, tránh ca token giả vẫn có chữ ký gốc do các bit đệm; vẫn yêu cầu HTTP 401 và `INVALID_SESSION`.
+
 - **docs(core): map current service implementation and source lineage** — README dẫn tới chín repo, bảng minh chứng trỏ mã/kiểm thử, nguồn kế thừa được phân định rõ; đánh dấu tài liệu khởi tạo và cập nhật bảng phạm vi service từ hiện thực đã có.
 
 - **feat(contracts): let company admins manage their templates** — `permissions.json` cấp `ORG_ADMIN` (phạm vi `org`) quyền đọc, tạo, sửa, xoá `contract-templates` và `milestone-templates`, đúng bản contract đang dùng (contract#26); identity cấp quyền theo ma trận này nên mọi repo cần kéo `base`
@@ -94,3 +96,9 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
   trigger append-only và transaction chứa outbox/audit.
 - Loại bỏ `any` khi kiểm tra đầu vào xóa hàng loạt; bổ sung kiểm thử PostgreSQL tương thích
   dữ liệu cũ, rollback và ghi từ nhiều instance.
+
+- Thêm bộ chuẩn bị Render Free/Neon/Vercel: Blueprint 8 dịch vụ Free, khóa một lần không tự xoay, provisioning database/role riêng và readiness theo yêu cầu; không tự tạo tài nguyên cloud.
+
+- Đưa script seed hiện có trên main (PR #49) về nhánh nền đúng quy trình; nội dung không đổi so với main. Cần đồng bộ base → main trước khi kiểm tra lại nhánh gateway để loại bỏ lệch lịch sử nền.
+
+- Giảm thao tác triển khai bằng readiness chỉ cần URL gateway, bảng Copy private và hướng dẫn từng nút được đối chiếu tài liệu chính thức ngày 09/12/2026.

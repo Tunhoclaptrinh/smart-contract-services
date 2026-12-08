@@ -67,3 +67,11 @@ Cách chạy toàn hệ từ `main`, seed và điều kiện môi trường ở 
 Nguồn khởi tạo và đối chiếu tệp được ghi ở [NGUON_GOC.md](docs/NGUON_GOC.md),
 [PHAN_TICH.md](docs/PHAN_TICH.md), [DOI_CHIEU_CODECASH.md](docs/DOI_CHIEU_CODECASH.md).
 Lịch sử phát triển nằm trong commit/PR và [CHANGELOG.md](CHANGELOG.md).
+
+## Triển khai miễn phí trên cloud
+
+Bộ chuẩn bị [Render Free + Neon Free + Vercel Hobby](docs/hosting/RENDER_NEON_VERCEL.md)
+gồm Blueprint cho 7 service/gateway, tạo database/role cách ly và cấu hình khóa ổn định.
+Cần đọc các giới hạn sleep/quota trước khi Apply; cấu hình không tạo gói trả phí.
+
+Hướng dẫn theo nút bấm cho buổi triển khai: [DEPLOY_NGAY_MAI.md](docs/hosting/DEPLOY_NGAY_MAI.md).

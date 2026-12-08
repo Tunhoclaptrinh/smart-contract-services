@@ -234,3 +234,10 @@ tra và triển khai từng service; không sửa mã nghiệp vụ của thành
 nhiều service. Trong lúc bus lỗi, replica giữ bản cuối và nhận bù qua queue/outbox khi bus phục hồi.
 Các thao tác quản trị luôn đọc revision chủ, version cũ bị từ chối. Chưa triển khai thì các service
 đang chạy vẫn dùng chassis cũ; commit cục bộ không thay đổi môi trường đang triển khai.
+
+## Triển khai Render Free, Neon và Vercel
+
+Xem [hướng dẫn cloud](hosting/RENDER_NEON_VERCEL.md): đủ bảy service và gateway công khai HTTPS,
+Neon database/role riêng, CloudAMQP miễn phí, Signing lưu bytes PostgreSQL và khóa môi trường.
+Web dùng Vercel external rewrite để API cùng origin. Blueprint không dùng private service hay
+persistent disk; gói Free có sleep và quota, không bảo đảm chạy liên tục.
