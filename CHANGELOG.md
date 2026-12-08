@@ -2,6 +2,8 @@
 
 Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 
+- **fix(test): mutate decoded JWT signature in service smoke check** — đổi một byte chữ ký thay vì thay hai ký tự cuối base64url, tránh ca token giả vẫn có chữ ký gốc do các bit đệm; vẫn yêu cầu HTTP 401 và `INVALID_SESSION`.
+
 - **docs(core): map current service implementation and source lineage** — README dẫn tới chín repo, bảng minh chứng trỏ mã/kiểm thử, nguồn kế thừa được phân định rõ; đánh dấu tài liệu khởi tạo và cập nhật bảng phạm vi service từ hiện thực đã có.
 
 - **feat(contracts): let company admins manage their templates** — `permissions.json` cấp `ORG_ADMIN` (phạm vi `org`) quyền đọc, tạo, sửa, xoá `contract-templates` và `milestone-templates`, đúng bản contract đang dùng (contract#26); identity cấp quyền theo ma trận này nên mọi repo cần kéo `base`
