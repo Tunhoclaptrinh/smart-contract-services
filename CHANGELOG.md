@@ -85,3 +85,10 @@ Mỗi bước dựng phần nền ghi một mục; mới nhất ở trên.
 - Restore runtime snapshots on startup and synchronize Node service replicas over durable bus queues,
   including initial synchronization for a newly started service.
 - Keep GET /permissions and expose effective grants plus protected matrix/history management endpoints.
+
+## 2026-12-09
+
+- Dùng TypeORM cho adapter PostgreSQL, giữ nguyên schema, dữ liệu JSON, khóa phiên bản,
+  trigger append-only và transaction chứa outbox/audit.
+- Loại bỏ `any` khi kiểm tra đầu vào xóa hàng loạt; bổ sung kiểm thử PostgreSQL tương thích
+  dữ liệu cũ, rollback và ghi từ nhiều instance.
