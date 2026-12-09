@@ -2087,7 +2087,7 @@
                   "const c = pm.response.json().data;",
                   "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));",
                   "const duties = (duty) => c.milestones.map((m) => ({ sequence: m.sequence, duty }));",
-                  "const membersPayload = { version: c.version, members: [ { userId: pm.collectionVariables.get(\"e2eBuyerUserId\"), party: \"BUYER\", role: \"CONTRACT_OWNER\", duties: duties(\"EXECUTOR\") }, { userId: pm.collectionVariables.get(\"e2eControllerUserId\"), party: \"BUYER\", role: \"ADMIN_AUDITOR\", duties: duties(\"APPROVER\") }, { userId: pm.collectionVariables.get(\"e2eSupplierUserId\"), party: \"SUPPLIER\", role: \"SUPPLIER\", duties: duties(\"EXECUTOR\") } ] };",
+                  "const membersPayload = { version: c.version, members: [ { userId: pm.collectionVariables.get(\"e2eBuyerUserId\"), party: \"BUYER\", role: \"CONTRACT_OWNER\", duties: duties(\"APPROVER\") }, { userId: pm.collectionVariables.get(\"e2eControllerUserId\"), party: \"BUYER\", role: \"ADMIN_AUDITOR\", duties: duties(\"EXECUTOR\") }, { userId: pm.collectionVariables.get(\"e2eSupplierUserId\"), party: \"SUPPLIER\", role: \"SUPPLIER\", duties: duties(\"EXECUTOR\") } ] };",
                   "pm.collectionVariables.set(\"e2eMembersPayload\", JSON.stringify(membersPayload));"
                 ]
               }
