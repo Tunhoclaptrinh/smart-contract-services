@@ -31,7 +31,7 @@ async function call(method, path, token, body, headers = {}) {
 // ── people ───────────────────────────────────────────────────────────────────────────────────
 const PEOPLE = {
   owner: "owner@novaan.vn", // CONTRACT_OWNER, drafts and approves
-  pm: "pm2@novaan.vn", // second buyer person: carries out the buyer's own milestones
+  pm: "pm2@novaan.vn", // second contract owner: may approve, never on a contract they carry out
   finance: "finance@novaan.vn", // FINANCE_APPROVER
   second: "second@novaan.vn", // SECONDARY_APPROVER
   legal: "legal@novaan.vn", // LEGAL_REVIEWER
@@ -74,8 +74,10 @@ const sidesOf = (m) => new Set((m.eventTypes ?? []).map((event) => EVENT_SIDE[ev
 
 /**
  * The team a contract needs. The supplier's people carry out the milestones with the supplier's
- * documents (two people share them when the supplier has two); the buyer's second person carries
- * out the buyer's own; the owner and the policy's other roles approve, never what they carry out.
+ * documents (two people share them when the supplier has two); the buyer's contract officer
+ * (LEGAL_REVIEWER, the only buyer role allowed to submit evidence) carries out the buyer's own; the
+ * owner and the policy's other roles approve, never what they carry out. Finance is on every
+ * contract because only FINANCE_APPROVER may order the payment of an eligible milestone.
  */
 function team(contract, supplierKeys) {
   const policyRoles = APPROVAL_ROLES[contract.approvalPolicy] ?? ["CONTRACT_OWNER"];
@@ -89,14 +91,14 @@ function team(contract, supplierKeys) {
   row("owner", "BUYER", "CONTRACT_OWNER").approves = approvable;
   for (const m of contract.milestones) {
     const sides = sidesOf(m);
-    if (sides.size === 0 || sides.has("BUYER")) row("pm", "BUYER").executes.push(m.sequence);
+    if (sides.size === 0 || sides.has("BUYER")) row("legal", "BUYER", "LEGAL_REVIEWER").executes.push(m.sequence);
     if (sides.has("SUPPLIER")) {
       const key = supplierKeys[m.sequence % supplierKeys.length];
       row(key, "SUPPLIER", "SUPPLIER").executes.push(m.sequence);
     }
   }
   for (const key of supplierKeys) row(key, "SUPPLIER", "SUPPLIER");
-  if (policyRoles.includes("FINANCE_APPROVER")) row("finance", "BUYER", "FINANCE_APPROVER").approves = approvable;
+  row("finance", "BUYER", "FINANCE_APPROVER").approves = policyRoles.includes("FINANCE_APPROVER") ? approvable : [];
   if (policyRoles.includes("SECONDARY_APPROVER")) row("second", "BUYER", "SECONDARY_APPROVER").approves = approvable;
   row("legal", "BUYER", "LEGAL_REVIEWER");
   const documentsOf = (r) => [
