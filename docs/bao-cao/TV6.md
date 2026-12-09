@@ -1,6 +1,15 @@
 # Báo cáo Thành viên 6 — Audit, thông báo và hàng đợi
 
-**Hệ thống** Smart Contract Workflow (SCW). **Ngày cập nhật** 08/12/2026.
+**Hệ thống** Smart Contract Workflow (SCW). **Ngày cập nhật** 09/12/2026.
+
+## Tóm tắt phần bàn giao TV6
+
+| Hạng mục | Kết quả dùng khi nộp bài | Bằng chứng |
+| --- | --- | --- |
+| Nhật ký, phân quyền và toàn vẹn | Audit tập trung nhật ký từ các service. Kiểm toán viên xác minh 7/7 chuỗi trên lượt tích hợp, kiểm soát viên bị chặn kiểm toàn hệ. | [Audit #20](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/20) |
+| Đối chiếu mã băm | Sao chép đủ SHA-256, so sánh mã tham chiếu và kiểm liên kết giữa hai mục liên tiếp. Ca cùng mã và ca đổi một ký tự đều chạy ở 1280 px và 390 px. | [Web #94](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/94) · [Kịch bản và ảnh](https://github.com/Tunhoclaptrinh/smart-contract-web/blob/main/docs/kich-ban/tv6-doi-chieu-ma-bam.md) |
+| Thông báo và chống trùng | Kiểm bằng hợp đồng ký thật, chứng từ và thanh toán. Với mỗi sự kiện được chọn, người trong `recipientIds` nhận đúng một thông báo, tài khoản đối chứng nhận 0. Giao lại cùng UUID giữ đúng một mục Audit. | [Báo cáo nghiệm thu #48](https://github.com/Tunhoclaptrinh/smart-contract-services/pull/48) |
+| F4 và DLQ | Đối chứng và lượt dừng Execution đều đạt 10/10 bước, mất 0 hợp đồng. Sau khi bật lại, đủ 4/4 mốc sau 15,275 giây, một tin lỗi vào DLQ sau ba lần xử lý. | [Sổ thí nghiệm TV6](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/blob/main/service/experiments/TV6.md) |
 
 ## Kiến trúc Microservices
 
@@ -37,13 +46,16 @@ Consumer đăng ký `#` và xử lý phong bì v1 theo metadata chung. `decision
 
 ### MS 5.4 và 6.2 · Thiết kế và kết quả thí nghiệm
 
-Các mã F1–F4 trong bảng này theo mục 9 của [tài liệu thiết kế](../PHAN_TICH_THIET_KE.md).
+Các mã F1–F4 trong bảng này theo thí nghiệm nghiệp vụ S1–S4 tại mục 9 của tài liệu thiết kế.
+Bộ kiểm tầng nền dùng cùng mã cho timeout gateway, rate limit, circuit breaker và outbox Identity → Audit.
+Khi ghép báo cáo, ghi tên tình huống bên cạnh mã thí nghiệm để gắn đúng số liệu.
+[Thí nghiệm nghiệp vụ](../PHAN_TICH_THIET_KE.md) · [Kết quả kiểm tầng nền](../thi-nghiem/README.md)
 
 | Mã | Tình huống nghiệp vụ | Số liệu dùng để ghép báo cáo |
 | --- | --- | --- |
-| F1 · TV4 | Tắt Decision khi nộp chứng từ (S3) | Chờ tỷ lệ request thành công, p95 và thời gian xử lý hết các mốc `PENDING_EVALUATION` sau khi bật lại Decision. |
-| F2 · TV5 | Ngân hàng chậm 5 giây và lỗi 30% (S4) | Lượt chuẩn bị trên Bank Simulator có 30/100 giao dịch mẫu lỗi, 0 giao dịch quyết toán trùng và circuit breaker mở 10.009 ms. Chờ số liệu lệnh `PENDING` được đối soát trên stack S4. [Kết quả Bank Simulator](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/blob/e53fef51414e76a98f2af2d42f17ad0f0b27f9c1/service/integration/f2-results/metrics.md) |
-| F3 · TV3 | Lỗi giữa quy trình ký (S1) | Chờ số hợp đồng kẹt `SIGNING` trước và sau xử lý, cùng thời gian bù trừ. |
+| F1 · TV4 | Tắt Decision khi nộp chứng từ (S3) | Theo số liệu TV4 bàn giao, ghi chứng từ thành công 5/5 lượt (100%), p95 14,0 ms, thời gian phục hồi 10.019,8 ms. Số mốc được chấm lại chưa được nêu trong kết quả bàn giao. [Bản sửa job chấm lại · Execution #16](https://github.com/Tunhoclaptrinh/smart-contract-services-execution/pull/16) |
+| F2 · TV5 | Ngân hàng chậm 5 giây và cấu hình lỗi 30% (S4) | Phase 2.21 ghi nhận 20/20 lượt gọi ban đầu timeout, p95 4.212,29 ms. Worker đối soát 20/20 lệnh sau 2.841,44 ms tính từ batch cuối, gồm 15 `SETTLED`, 5 `FAILED` (25% quan sát) và 0 lần quyết toán trùng. Ca đo riêng circuit breaker mở 10.024,06 ms. Số liệu trên nhánh thử nghiệm TV5, dùng Payment, PostgreSQL và RabbitMQ thật, với Bank Simulator và hai upstream Execution, Decision giả lập. [Báo cáo Phase 2.21](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/blob/22d00e1/docs/bao-cao/TV5_F2_PHASE221.md) · [Bảng số liệu](https://github.com/Tunhoclaptrinh/smart-contract-services-payment/blob/22d00e1/service/integration/f2-results-phase221/metrics.md) |
+| F3 · TV3 | Lỗi giữa quy trình ký (S1) | Signing đã cập nhật lưu tệp và khóa ký bền vững. Cần số hợp đồng kẹt `SIGNING` trước và sau xử lý, thời gian bù trừ và tình huống lỗi dùng khi đo. [Signing #24](https://github.com/Tunhoclaptrinh/smart-contract-services-signing/pull/24) |
 | F4 · TV6 | Tắt Execution trước chữ ký cuối, kèm một gói hợp đồng lỗi (S2) | Ngày 05/12, hai lượt đều đạt 10/10 bước và mất 0 hợp đồng. Khi bật lại Execution, 4/4 mốc được nhập sau 15.275 ms và gói lỗi vào DLQ sau 3 lần xử lý. |
 
 | Lượt | Kết quả quan sát |
@@ -200,7 +212,7 @@ trả HTTP 504 do timeout, sau đó nút **Đối soát** trả HTTP 200 và hi�
 
 Mỗi mốc lưu đúng một lệnh. Audit xác minh 7/7 chuỗi. Kết quả local ở
 `btl-backend-audit/.data/tv6-main-payment-browser.json`, ảnh trong `tv6-main-payment-browser/`.
-Hai lệnh minh họa đối soát từ giao diện. Bảng số liệu F2 cần chạy đúng kịch bản đo của nhóm.
+Hai lệnh minh họa đối soát từ giao diện. Số liệu tải và phục hồi F2 lấy từ lượt Phase 2.21 của TV5 trong bảng thí nghiệm.
 
 Với chứng từ, nhà cung cấp chọn PDF demo và bấm **Nộp chứng từ** ở `/submissions/B010-2026-0007/4`.
 Hai API tải và nộp tệp đều trả HTTP 201. Signing ghi `VERIFIED` và phát `evidence.verified` với UUID
@@ -215,6 +227,14 @@ và UUID `6ad7a232-7d37-41be-938d-faee268d0329`. Nhà cung cấp nhận một th
 Audit xác minh 7/7 chuỗi. PDF demo được đưa lại đúng vị trí sau lượt thử. Kết quả local ở
 `btl-backend-audit/.data/tv6-main-evidence-fault.json`.
 
+### Đăng ký tổ chức trên stack tích hợp ngày 08/12
+
+Gửi đăng ký nhà cung cấp demo qua Identity `f5b6b62`. Identity phát `organization.registered` với UUID
+`36e6bbaa-6762-4f17-9d2d-2ae40920794c`. Sau khi phát lại cùng UUID vào `audit.all`, broker xác nhận xử lý,
+Audit vẫn có đúng một mục truy vết và 0 thông báo vì sự kiện không có `recipientIds`. Kiểm toàn vẹn đạt
+7/7 chuỗi. Ca này nghiệm thu Identity → Audit. Kết quả local ở
+`btl-backend-audit/.data/tv6-organization-registration.json`.
+
 ## Lập trình Web nâng cao · Kiểm thử và hiệu năng
 
 Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên có thể đọc nhật ký toàn hệ và xác minh chuỗi. Kiểm soát viên chỉ đọc mục của tổ chức. Màn Ngoại lệ đọc `GET /exceptions` theo phạm vi hợp đồng. API này đã vào Execution main. Tải CSV ở `GET /audit-entries/export` dùng quyền xuất và quyền đọc nhật ký, giữ trường truy vết, giới hạn 10.000 dòng và vô hiệu hóa công thức trong ô dữ liệu. [Execution #11](https://github.com/Tunhoclaptrinh/smart-contract-services-execution/pull/11)
@@ -222,10 +242,51 @@ Các màn TV6 đọc theo quyền của phiên đăng nhập. Kiểm toán viên
 Với Execution main, chủ hợp đồng tìm được mốc demo có đề xuất và chuỗi tiền `"1000000"`. Tài khoản
 nhà cung cấp bị chặn HTTP 403. Kiểm tra build web ở 390 px đo 0 px tràn ngang. [Web #76](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/76)
 
+Ngày 08/12, Web main `5b9c7c5` đạt 49/49 ca Audit và Hướng dẫn trong năm tệp kiểm thử.
+`pnpm build` chạy thành công. Kịch bản trình duyệt trên bản build này đạt 15/15 bước ở mỗi độ rộng
+1280 px và 390 px, gồm ca mã khớp và ca đổi một ký tự. Ảnh của lượt kiểm nằm trong
+`btl-backend-audit/.data/tv6-final-paper-hash/`. Chạy lại bộ test và build từ `btl-frontend` trên Windows.
+
+```powershell
+pnpm exec vitest run src/features/audit src/features/guide/GuidePage.test.tsx --pool=threads --maxWorkers=1 --testTimeout=60000
+pnpm build
+```
+
 Web `cd9c934` đạt 46/46 ca Audit trong bốn tệp kiểm thử với lệnh
 `pnpm exec vitest run src/features/audit --pool=threads --maxWorkers=1`. Trên máy Windows thử nghiệm,
 lượt đầu dùng worker mặc định hết thời gian chờ khi khởi tạo ba tiến trình. Lượt dùng worker threads
 chạy đủ bốn tệp.
+
+Ngày 09/12, web main `d6f159c` bổ sung khu vực Decision vào menu chung. Sau khi đồng bộ, build thành công
+và 83/83 ca Audit, Hướng dẫn, phân quyền và Decision đạt trong bảy tệp kiểm thử. Bộ kiểm bố cục với dữ liệu
+mẫu ở 390 px đo 0 px tràn ngang trên cả sáu màn Toàn vẹn, Ngoại lệ, Tổng quan kiểm toán, Nhật ký, DLQ
+và Thông báo. [Web #98](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/98)
+
+Trên stack Docker demo, năm kịch bản trình duyệt đều đạt ở 1280 px và 390 px, gồm không gian kiểm toán,
+Ngoại lệ, Hướng dẫn, DLQ và chặn quyền nhà cung cấp. Lượt đầu hết 8 giây chờ dữ liệu ở Tổng quan kiểm toán
+và Ngoại lệ. Hai kịch bản đạt khi chạy lại với giới hạn chờ 25 giây trong bản sao cục bộ của công cụ chụp.
+Kết quả từng bước và ảnh nằm trong `btl-backend-audit/.data/tv6-dec09-browser/`.
+
+Cùng ngày, Audit main `4effb1c` đạt 11/11 ca, gồm phân quyền HTTP, neo ký bằng khóa Signing,
+chống trùng và xác minh queue gốc khi phát lại. Gọi `GET /audit/verify` bằng kiểm toán viên trên
+stack demo trả 7/7 chuỗi hợp lệ.
+
+Sau khi đồng bộ Web main `545b0af`, TV6 nối thông báo `decision.made` tới trang tra cứu đúng
+`evaluationId`. Bản sửa `f7455f5` đạt hai ca hồi quy. Trên stack demo, chủ hợp đồng mở đúng đánh giá và
+nhà cung cấp bị chặn ở 1280 px lẫn 390 px. API của nhà cung cấp trả HTTP 403 và màn Thông báo đo 0 px
+tràn ngang với dữ liệu mẫu. Kịch bản và ảnh nằm trong `btl-frontend/docs/kich-ban/tv6-thong-bao-danh-gia.md`.
+
+Lượt kiểm liên service trên stack demo đang chạy ghi nhận hợp đồng `B010-2026-0008` còn ở `SIGNING`
+tại lần đọc ngay sau ký. Khi kiểm lại, cả hai lượt ký đã `SIGNED`, hợp đồng `ACTIVE` và Execution có đủ
+4 mốc. Bản sao cục bộ của `scripts/e2e.mjs` đọc lại trạng thái mỗi 500 ms trong tối đa 10 giây khi còn
+`SIGNING`. Hợp đồng mới `B010-2026-0009` đạt 10/10 bước với bản sao này, Audit xác minh 7/7 chuỗi.
+Kết quả ở `btl-backend-audit/.data/tv6-existing-demo-e2e-await.json`.
+
+Stack mới `tv6-latest` dựng từ các nhánh `main` vừa đồng bộ có 10/10 container khỏe. Lượt E2E chờ
+`ACTIVE` đạt 10/10 bước với hợp đồng `B010-2026-0001`, Execution có đủ 4 mốc và Audit xác minh 7/7 chuỗi.
+Lô neo `bf35c5b2-d251-46ef-86bd-003e6da3c55e` ký bằng Ed25519. Kiểm toán viên kiểm được chữ ký neo
+cho cả 5 nguồn có dữ liệu trong lô. Kết quả nằm ở `btl-backend-audit/.data/tv6-latest-main-e2e.json`
+và `btl-backend-audit/.data/tv6-latest-main-anchor.json`.
 
 Bộ kiểm thử ngày 03/12 đạt 8/8 ca của service audit. Bộ test chassis và công cụ đạt 79/83 ca, 4 ca phụ thuộc môi trường PostgreSQL hoặc RabbitMQ được bỏ qua trong lượt chạy mặc định. Lượt tích hợp Docker ở bảng trên kiểm chứng riêng đường qua cả PostgreSQL và RabbitMQ.
 
@@ -276,12 +337,38 @@ pnpm.cmd exec vitest run src/features/perf/profiler.bench.test.tsx -t 'ActivityL
 
 ## Kịch bản trình bày TV6 trong 3 phút
 
+### Kiểm tra trước khi trình bày
+
+1. Mở web bản `main` trên stack demo. Khi diễn tập trên máy này, web ở `http://127.0.0.1:4181` và
+   gateway của project `tv6-latest` ở `http://127.0.0.1:13009`.
+2. Chuẩn bị các phiên trình duyệt riêng cho `auditor@scw.vn`, `supplier@phuminh.vn` hoặc
+   `finance@novaan.vn`, và `sysadmin@scw.vn`. Mở sẵn một bản ghi đã niêm phong, kết quả xác minh lô neo
+   và ảnh của lượt F4 có UUID tin lỗi. Nếu DLQ trống, dùng ảnh F4 để chỉ ra UUID và queue gốc.
+   Chỉ phát lại trực tiếp khi đã chuẩn bị tin thử trên stack demo.
+3. Từ `btl-backend-audit`, chạy kiểm tích hợp đối chứng trên project đang hoạt động. Lệnh chờ Contract
+   chuyển `ACTIVE` nếu lần đọc đầu ngay sau xác nhận thiết bị vẫn trả `SIGNING`.
+
+   ```powershell
+   node service/experiments/signed-f4.mjs --project tv6-latest --baseline --out .data/tv6-defense-baseline.json
+   ```
+
+   Ngày 09/12, lệnh đạt 10/10 bước với hợp đồng `B010-2026-0011`. Execution nhận đủ 4 mốc, ghi đúng một
+   mục nhập hợp đồng. Audit xác minh 7/7 chuỗi, mất 0 hợp đồng và DLQ tăng 0. Lượt này dùng để kiểm trước
+   khi demo. Số liệu khi dừng Execution nằm trong bảng F4 ở trên.
+
+Trên web main `545b0af`, ba kịch bản không gian kiểm toán, DLQ và chặn quyền đều đạt ở 1280 px và
+390 px. API xuất nhật ký theo nguồn trả tệp CSV. Lượt gom test web có một ca CSV lỗi ở phần kiểm mock
+tải tệp. Chạy riêng tệp kiểm CSV đạt 3/3 ca. Audit service đạt 11/11 ca và lượt kiểm qua gateway đạt
+7/7 ca. Ảnh local nằm trong `btl-backend-audit/.data/tv6-main-defense/`.
+
+### Trình bày
+
 | Thời lượng | Thao tác và điều cần giải thích |
 | --- | --- |
-| 45 giây | Đăng nhập kiểm toán viên, mở Tổng quan và Nhật ký. Chọn nguồn, mở một bản ghi và chỉ ra `requestId`, `hash`, `prevHash`. Tải CSV theo nguồn đang chọn. |
-| 45 giây | Mở Toàn vẹn, bung đầu một chuỗi và bấm kiểm lại. Giải thích audit tính lại băm từng mục và so liên kết với mục trước. Trên stack có bản Audit ký neo, tạo neo bằng tài khoản quản trị hệ thống và dùng tài khoản kiểm toán viên đối chiếu `attestation: VERIFIED` qua API xác minh. |
-| 45 giây | Đăng nhập quản trị hệ thống, mở DLQ. Giải thích ba lần thử và cách phát lại về queue gốc. Dùng queue thử riêng nếu cần demo phát lại. Nếu danh sách trống, dùng UUID và số liệu đã lưu trong sổ thí nghiệm. |
-| 45 giây | Trình bày số liệu đối chứng và lượt dừng execution. Giải thích lý do hợp đồng ký vẫn lên `ACTIVE` khi consumer dừng, cách kiểm mất hợp đồng và cách đối chiếu tin lỗi theo UUID. Dùng số đo đúng nhãn trong bảng thí nghiệm. |
+| 45 giây | Mở **Nhật ký**, chọn nguồn và bấm **Xem chi tiết**. Nêu `requestId` để truy vết, `hash` để đối chiếu bản ghi và `prevHash` để liên kết với mục trước. Sao chép mã băm, dán vào **Đối chiếu**, rồi đổi một ký tự để thấy hai kết quả. |
+| 45 giây | Mở **Kiểm tra toàn vẹn → Kiểm tra lại** và chỉ ra trạng thái chữ ký neo. Giải thích Audit tính lại chuỗi SHA-256 và dùng khóa công khai Signing theo `keyId` để kiểm chữ ký Ed25519 của lô neo. Khi đối tác cần xác minh PDF đã ký, họ mở trang **Xác minh công khai** của TV3 và dùng SHA-256 của tệp PDF. |
+| 45 giây | Mở **Thông báo** bằng nhà cung cấp hoặc tài chính. Trình bày cùng một UUID cho hai tài khoản trong ảnh nghiệm thu. Tài khoản trong `recipientIds` nhận một thông báo, tài khoản đối chứng nhận 0. Khi phát lại cùng UUID, số mục Audit và số thông báo giữ nguyên. |
+| 45 giây | Mở **DLQ** bằng quản trị hệ thống và trình bày bảng F4. Hợp đồng vẫn lên `ACTIVE` khi Execution dừng nhờ outbox và broker. Lượt thử mất 0 hợp đồng, phục hồi đủ 4/4 mốc sau 15,275 giây và một tin lỗi vào DLQ sau ba lần xử lý. Khi demo phát lại, chọn tin ở hàng đợi thử và kiểm queue đích là queue gốc. |
 
 Ca phân quyền để chuẩn bị vấn đáp. Tài khoản `SYSTEM_ADMIN` có thể mở DLQ và bị chặn xuất nhật ký. `ADMIN_AUDITOR` đọc nhật ký theo tổ chức và bị chặn xác minh toàn hệ. `AUDITOR` đọc toàn hệ và xác minh chuỗi. Có thể tái lập lệnh HTTP với thư mục Postman `TV6 — Audit`.
 
@@ -292,5 +379,6 @@ Ca phân quyền để chuẩn bị vấn đáp. Tài khoản `SYSTEM_ADMIN` có
 
 - Kịch bản F4, số liệu chi tiết, chạy Postman và đối chiếu phiên bản nằm trong [sổ thí nghiệm TV6 của audit](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/blob/main/service/experiments/TV6.md).
 - Kịch bản bấm thử, ảnh giao diện và kiểm tra phân quyền nằm trong [PR web #38](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/38).
+- Đối chiếu mã băm, phân vai TV6 và đối tác, ảnh ca khớp, khác và sai định dạng nằm trong [kịch bản mã băm](https://github.com/Tunhoclaptrinh/smart-contract-web/blob/main/docs/kich-ban/tv6-doi-chieu-ma-bam.md).
 - Công cụ F4, ca mô phỏng và chứng cứ thông báo tranh chấp nằm trong [PR audit #10](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/10).
 - Consumer sự kiện nghiệp vụ và xuất CSV đã merge qua [PR audit #11](https://github.com/Tunhoclaptrinh/smart-contract-services-audit/pull/11). Nút tải CSV đã merge qua [PR web #59](https://github.com/Tunhoclaptrinh/smart-contract-web/pull/59).
