@@ -1898,7 +1898,7 @@
           ]
         },
         {
-          "name": "02 E2E — Login buyer controller (controller@novaan.vn)",
+          "name": "02 E2E — Login buyer contract officer (legal@novaan.vn)",
           "request": {
             "method": "POST",
             "header": [
@@ -1910,7 +1910,7 @@
             "url": "{{baseUrl}}/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"controller@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+              "raw": "{\n  \"email\": \"legal@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
             }
           },
           "event": [
@@ -1921,8 +1921,39 @@
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                   "const d = pm.response.json().data;",
-                  "pm.collectionVariables.set(\"e2eControllerToken\", d.accessToken);",
-                  "pm.collectionVariables.set(\"e2eControllerUserId\", d.user.id);"
+                  "pm.collectionVariables.set(\"e2eLegalToken\", d.accessToken);",
+                  "pm.collectionVariables.set(\"e2eLegalUserId\", d.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02b E2E — Login buyer finance approver (finance@novaan.vn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"finance@novaan.vn\",\n  \"password\": \"{{seedPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"e2eFinanceToken\", d.accessToken);",
+                  "pm.collectionVariables.set(\"e2eFinanceUserId\", d.user.id);"
                 ]
               }
             }
@@ -2087,7 +2118,7 @@
                   "const c = pm.response.json().data;",
                   "pm.collectionVariables.set(\"e2eContractVersion\", String(c.version));",
                   "const duties = (duty) => c.milestones.map((m) => ({ sequence: m.sequence, duty }));",
-                  "const membersPayload = { version: c.version, members: [ { userId: pm.collectionVariables.get(\"e2eBuyerUserId\"), party: \"BUYER\", role: \"CONTRACT_OWNER\", duties: duties(\"APPROVER\") }, { userId: pm.collectionVariables.get(\"e2eControllerUserId\"), party: \"BUYER\", role: \"ADMIN_AUDITOR\", duties: duties(\"EXECUTOR\") }, { userId: pm.collectionVariables.get(\"e2eSupplierUserId\"), party: \"SUPPLIER\", role: \"SUPPLIER\", duties: duties(\"EXECUTOR\") } ] };",
+                  "const membersPayload = { version: c.version, members: [ { userId: pm.collectionVariables.get(\"e2eBuyerUserId\"), party: \"BUYER\", role: \"CONTRACT_OWNER\", duties: duties(\"APPROVER\") }, { userId: pm.collectionVariables.get(\"e2eLegalUserId\"), party: \"BUYER\", role: \"LEGAL_REVIEWER\", duties: duties(\"EXECUTOR\") }, { userId: pm.collectionVariables.get(\"e2eFinanceUserId\"), party: \"BUYER\", role: \"FINANCE_APPROVER\", duties: [] }, { userId: pm.collectionVariables.get(\"e2eSupplierUserId\"), party: \"SUPPLIER\", role: \"SUPPLIER\", duties: duties(\"EXECUTOR\") } ] };",
                   "pm.collectionVariables.set(\"e2eMembersPayload\", JSON.stringify(membersPayload));"
                 ]
               }
