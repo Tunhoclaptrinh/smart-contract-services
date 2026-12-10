@@ -85,7 +85,7 @@ export function blueprint(prefix = "scw") {
             input("JWT_PRIVATE_KEY"),
             input("JWT_PUBLIC_KEY"),
             input("SEED_PASSWORD"),
-            value("DEMO_LOGIN", false),
+            value("DEMO_LOGIN", true),
             value("JWT_GENERATE_KEY", false),
             value("AUTH_RATE_LIMIT", 60),
           ]

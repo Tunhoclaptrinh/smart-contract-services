@@ -197,9 +197,10 @@ Không tạo một project khác chỉ để đổi cấu hình Node.
    thật → lưu theo nút hiện tại của dashboard. Sau đó mở Blueprint → sync theo chức năng sync
    của Blueprint để các biến tham chiếu nhận giá trị mới, chờ deploy hoàn tất rồi chạy readiness lại.
    Các nút lưu/sync sau đăng nhập chưa được quan sát trực tiếp; cần đối chiếu màn thực tế lúc làm.
-3. Trên web, đăng nhập bằng tài khoản seed và mật khẩu riêng; thử reload một route sâu, refresh
-   phiên, mở PDF, tạo/ký một hợp đồng và xem thông báo. Không bật demo-login công khai để tránh
-   nhập mật khẩu.
+3. Trên web, chọn tài khoản mẫu trong danh sách đăng nhập nhanh (`DEMO_LOGIN=true` trong
+   Blueprint demo), hoặc nhập email và mật khẩu seed riêng. Thử reload một route sâu, refresh
+   phiên, mở PDF, tạo/ký một hợp đồng và xem thông báo. Đăng nhập nhanh cho phép người có URL
+   dùng tài khoản mẫu không cần mật khẩu; đặt `DEMO_LOGIN=false` khi dùng dữ liệu riêng.
 4. Sau khi thử, lưu lại URL web, URL gateway và backup .hosting riêng. Không public file Copy.
 
 ## Những phần đã giảm thao tác

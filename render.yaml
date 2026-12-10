@@ -45,7 +45,7 @@ services:
       - key: SEED_PASSWORD
         sync: false
       - key: DEMO_LOGIN
-        value: "false"
+        value: "true"
       - key: JWT_GENERATE_KEY
         value: "false"
       - key: AUTH_RATE_LIMIT
