@@ -237,8 +237,7 @@ async function signStep(stepNo, auth) {
 
 // Track state across steps
 let ownerAuth;
-let legalAuth;
-let financeAuth;
+let controllerAuth;
 let supplierAuth;
 let auditorAuth;
 let template;
@@ -247,11 +246,10 @@ let signingDoc;
 let session;
 let auditBlockedBy = null;
 
-// 1. Login buyer, contract officer, finance approver, supplier, auditor
-const s1 = await runStep(1, "Login buyer, contract officer, finance approver, supplier, auditor", "identity", async () => {
+// 1. Login buyer, controller, supplier, auditor
+const s1 = await runStep(1, "Login buyer, controller, supplier, auditor", "identity", async () => {
   ownerAuth = await login("owner@novaan.vn");
-  legalAuth = await login("legal@novaan.vn");
-  financeAuth = await login("finance@novaan.vn");
+  controllerAuth = await login("controller@novaan.vn");
   supplierAuth = await login("supplier@phuminh.vn");
   auditorAuth = await login("auditor@scw.vn");
   return {
@@ -345,19 +343,11 @@ if (s1.ok) {
                 role: "CONTRACT_OWNER",
                 duties: duties("APPROVER"),
               },
-              // The buyer's documents are submitted by its contract officer, and its finance
-              // approver orders the payments: the contract service refuses a team without them.
               {
-                userId: legalAuth.user.id,
+                userId: controllerAuth.user.id,
                 party: "BUYER",
-                role: "LEGAL_REVIEWER",
+                role: "ADMIN_AUDITOR",
                 duties: duties("EXECUTOR"),
-              },
-              {
-                userId: financeAuth.user.id,
-                party: "BUYER",
-                role: "FINANCE_APPROVER",
-                duties: [],
               },
               {
                 userId: supplierAuth.user.id,
