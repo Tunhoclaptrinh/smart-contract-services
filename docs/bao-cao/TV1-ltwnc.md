@@ -111,8 +111,7 @@ khác. Các service NestJS lưu bản ghi dạng JSON theo "collection" trong m�
 Quan hệ giữa các database là quan hệ theo mã, không có khoá ngoại: hợp đồng ở execution là ảnh chụp của
 bản đã ký ở contract; tổ chức ở các service là mã do identity cấp.
 
-[HÌNH: LT-b-2-ERD, sơ đồ thực thể–quan hệ **logic** theo từng database, quan hệ chéo vẽ nét đứt; tách từ
-`../codecash/docs/diagrams/erd-codebase.drawio` và đối chiếu bảng "Dữ liệu sở hữu" trong `SERVICE.md`
+[HÌNH: LT-b-2-ERD, sơ đồ thực thể–quan hệ **logic** theo từng database, quan hệ chéo vẽ nét đứt; đối chiếu bảng "Dữ liệu sở hữu" trong `SERVICE.md`
 từng repo; ghi chú dưới hình rằng bảng vật lý của service NestJS là `records` và `audit_log`]
 
 [THIẾU: đề ghi cơ sở dữ liệu "cùng ORM tương ứng"; TV1 viết thêm hai, ba câu lý do dùng lớp

@@ -37,7 +37,7 @@ tảng chỉ quản trị tài khoản và cấu hình (SoD-1); ngoại lệ ph�
 một mốc (BR-A07, đã có).
 
 [HÌNH: MS-1-1-luong-theo-vai-tro, sơ đồ BPMN luồng tổng thể theo làn vai trò, thêm làn chỉ service thực
-hiện từng bước; lấy từ `../codecash/docs/bpmn/luong-tong-the-theo-vai-tro.drawio`, đổi nhãn sang SCW]
+hiện từng bước; nhãn theo SCW]
 
 *Nguồn: `docs/PHAN_TICH_THIET_KE.md` §2; `packages/contracts/permissions.json`;
 `btl-backend-contract/service/src/contracts/members.ts`.*
@@ -53,8 +53,7 @@ NestJS chia mô-đun, engine quyết định viết bằng Python chạy như ti
 ứng dụng web. Tính đến hết ngày 26/11/2026 kho mã cũ có 263 commit. Bản nháp hợp đồng, văn bản ký và
 hợp đồng đang thực hiện dùng chung một tệp kiểu dài 1.707 dòng và chung bảng dữ liệu.
 
-[HÌNH: MS-2-1-kien-truc-cu, kiến trúc một khối trước khi tách; lấy từ
-`../codecash/docs/bpmn/kien-truc-he-thong.drawio`]
+[HÌNH: MS-2-1-kien-truc-cu, kiến trúc một khối trước khi tách]
 
 **Bài toán và tải.** Mỗi lần chi một mốc, người phụ trách phải kiểm đủ chứng từ, đúng thẩm quyền, đủ
 phê duyệt, không tranh chấp, số ngày trễ và tiền phạt, và chưa chi trước đó. Sai ở bất kỳ khâu nào dẫn
@@ -84,7 +83,7 @@ consumer idempotent; không join chéo nên phải chép dữ liệu có chủ �
 database và 10 container thay vì một ứng dụng; lỗi ghép giữa hai service chỉ lộ khi chạy cả hệ.
 
 *Nguồn: `docs/LUAN_CU_KIEN_TRUC.md` §1, §2.5; số commit đếm bằng `git log --all --until=2026-11-27`
-trong `../codecash` ngày 03/12; số dòng `types.ts` và số bản ghi dữ liệu mẫu đếm trực tiếp từ tệp.*
+ngày 03/12; số dòng `types.ts` và số bản ghi dữ liệu mẫu đếm trực tiếp từ tệp.*
 
 ### 2.2. Sơ đồ một trang, bảng service, dữ liệu, trách nhiệm
 
