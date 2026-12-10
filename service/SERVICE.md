@@ -52,17 +52,10 @@ Chi tiết ở `service/openapi.yaml`. Mỗi endpoint có ít nhất một lỗi
 | Phát | Nhận |
 | --- | --- |
 
-## Nguồn CodeCash
-
-Tệp trong `../codecash` chuyển vào service này (xem `docs/DOI_CHIEU_CODECASH.md`), và đã chuyển chưa.
-
-| Tệp cũ | Sang | Trạng thái |
-| --- | --- | --- |
-
 ## Rà soát nghiệp vụ
 
-Chỗ mã cũ lệch, thiếu so với `../codecash/docs/NGHIEP_VU.md`, và đã xử lý thế nào.
+Chỗ mã lệch, thiếu so với `docs/PHAN_TICH_THIET_KE.md`, và đã xử lý thế nào.
 
-## Cải tiến so với CodeCash
+## Cải tiến
 
 Những gì làm khác hoặc tốt hơn bản cũ, và vì sao (dùng cho báo cáo).

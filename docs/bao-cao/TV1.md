@@ -63,8 +63,8 @@ nào đã có sẵn trong repo ở dạng dùng ngay.
 
 | Tên | Loại | Mô tả | Lấy từ đâu |
 | --- | --- | --- | --- |
-| MS-1-1-luong-theo-vai-tro | vẽ sửa | BPMN theo làn vai trò, thêm làn service | `../codecash/docs/bpmn/luong-tong-the-theo-vai-tro.drawio` |
-| MS-2-1-kien-truc-cu | vẽ sửa | kiến trúc một khối | `../codecash/docs/bpmn/kien-truc-he-thong.drawio` |
+| MS-1-1-luong-theo-vai-tro | vẽ sửa | BPMN theo làn vai trò, thêm làn service | — |
+| MS-2-1-kien-truc-cu | vẽ sửa | kiến trúc một khối | — |
 | MS-2-2-toan-canh | vẽ mới | sơ đồ một trang, phân biệt đã nối và chưa nối | `HE_THONG.md` §2, `TV1-ON-TAP.md` §1.3 |
 | MS-2-3-token-ba-lop | vẽ | tuần tự đăng nhập, ba lớp, làm mới | `TV1-ON-TAP.md` §3.1 |
 | MS-2-4-do-thi-phu-thuoc | vẽ | đồ thị đồng bộ và sự kiện | `LUAN_CU_KIEN_TRUC.md` §5, thêm decision → identity |
@@ -76,7 +76,7 @@ nào đã có sẵn trong repo ở dạng dùng ngay.
 | MS-5-3-actions | chụp | ba job xanh của run mới nhất | GitHub Actions repo cha |
 | MS-5-4-newman | chụp | bảng tổng kết Newman | log job `stack` hoặc chạy cục bộ |
 | LT-b-1-toan-canh | vẽ | trình duyệt → gateway → service → database | `HE_THONG.md` §2 |
-| LT-b-2-ERD | vẽ tách | ERD logic theo database | `../codecash/docs/diagrams/erd-codebase.drawio` + các `SERVICE.md` |
+| LT-b-2-ERD | vẽ tách | ERD logic theo database | các `SERVICE.md` |
 | LT-c-1-ma-tran-quyen | chụp | màn ma trận quyền, hộp xác nhận kèm lý do | `/platform/permissions` |
 | LT-c-2-menu-theo-vai-tro | chụp ghép | menu của 2–3 vai trò | web chạy qua gateway |
 | LT-c-3-khoi-403 | chụp | vai trò thiếu quyền mở thẳng địa chỉ | web chạy qua gateway |

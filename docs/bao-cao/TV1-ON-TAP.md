@@ -140,10 +140,10 @@ Giải thích từng loại đường:
 
 ## 2. Vì sao chia như vậy
 
-### 2.1. Điểm xuất phát: CodeCash là một khối
+### 2.1. Điểm xuất phát: hệ thống là một khối
 
-CodeCash là bài dự thi trước đó: một API NestJS chia mô-đun, engine Python chạy như **tiến trình
-con**, một web. Mã cũ ở `../codecash/` (chỉ đọc). Số đo kiểm lại ngày 03/12: 263 commit tính tới hết
+Hệ thống là bài dự thi trước đó: một API NestJS chia mô-đun, engine Python chạy như **tiến trình
+con**, một web. Số đo kiểm lại ngày 03/12: 263 commit tính tới hết
 26/11/2026 (`git log --all --until=2026-11-27`), tệp kiểu dùng chung `apps/api/src/domain/types.ts`
 dài 1.707 dòng. Bộ dữ liệu mẫu của bài toán gốc: 100 hợp đồng, 405 mốc, 1.134 sự kiện, 65 bên, 128
 luật (đếm từ 5 tệp CSV).
@@ -175,7 +175,7 @@ Một ranh giới đáng giá khi hai bên **khác nhau thật**. Sáu câu hỏ
 | --- | --- | --- |
 | T1 Ngôn ngữ nghiệp vụ | cùng một từ có nghĩa khác không | "hợp đồng" ở contract là bản đang thương lượng, sửa được; ở execution là cam kết đã ký, bất biến; ở signing là "văn bản" có mã băm |
 | T2 Nhất quán | cái gì phải đổi cùng một giao dịch | chứng từ, trạng thái mốc, nhật ký, sự kiện: một `transact` trong execution |
-| T3 Nhịp thay đổi | có hay sửa cùng lúc không | đo từ lịch sử CodeCash, xem dưới |
+| T3 Nhịp thay đổi | có hay sửa cùng lúc không | đo từ lịch sử hệ thống, xem dưới |
 | T4 Rủi ro và quyền | lộ hay sai thì mất gì | khoá ký JWT chỉ identity giữ; khoá ngân hàng (sau này) chỉ payment |
 | T5 Phụ thuộc ngoài | gọi hệ ngoài không | signing (nhà ký), payment (ngân hàng), identity (GitHub, Google OAuth) |
 | T6 Cách hỏng | hỏng thì phần khác có chạy tiếp không | audit sập: thao tác vẫn chạy, nhật ký chờ trong hàng đợi (thí nghiệm F4: 100/100 mục không mất) |
