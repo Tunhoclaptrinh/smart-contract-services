@@ -1,0 +1,10 @@
+2026-12-09 | Execution a1a858a | Node v24.19.0
+Báo cáo trích dòng tổng kết của lượt chạy lại.
+Tại repo Execution: build @sc/nest-common, sau đó build @sc/execution-service.
+Tại service: node --test --test-name-pattern="F1 keeps verified submissions" test/executions.test.mjs
+
+✔ F1 keeps verified submissions across a Decision outage (33266.3908ms)
+ℹ F1: writes=5/5; p95=76.5 ms; recovered=11952.5 ms
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0

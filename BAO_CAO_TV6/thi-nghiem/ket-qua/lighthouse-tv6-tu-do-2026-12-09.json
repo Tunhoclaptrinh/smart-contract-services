@@ -1,0 +1,35 @@
+{
+  "source": "Chép số hiển thị từ hai ảnh Chrome DevTools do TV6 cung cấp trong cuộc trò chuyện",
+  "dateShownInAuditActivity": "2026-12-09",
+  "path": "/audit/overview",
+  "runContext": "Chế độ chạy được xác định từ các phiên local đã mở cho TV6. Cổng 5183 chạy dev và cổng 4188 chạy preview sau build.",
+  "runs": [
+    {
+      "url": "http://127.0.0.1:5183/audit/overview",
+      "runMode": "dev",
+      "reportTimeShown": "16:29:42",
+      "performance": 25,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 91,
+      "fcpSeconds": 76.7,
+      "lcpSeconds": 151.4,
+      "journalCountShownInPage": 2039,
+      "devToolsViewportShown": null
+    },
+    {
+      "url": "http://127.0.0.1:4188/audit/overview",
+      "runMode": "build-preview",
+      "reportTimeShown": "16:52:47",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "fcpSeconds": 1.2,
+      "lcpSeconds": 1.8,
+      "journalCountShownInPage": 2060,
+      "devToolsViewportShown": { "width": 384, "height": 650 }
+    }
+  ],
+  "limits": "Mỗi cổng có một ảnh. Ảnh thiếu commit, lệnh khởi động, phiên bản Lighthouse, cấu hình đo Lighthouse và các giá trị TBT, CLS, lượng JS truyền tải. Kích thước trong thanh thiết bị DevTools mô tả khung đang hiển thị, chưa xác định cấu hình Lighthouse."
+}

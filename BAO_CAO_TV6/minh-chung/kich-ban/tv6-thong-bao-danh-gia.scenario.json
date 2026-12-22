@@ -1,0 +1,15 @@
+{
+  "name": "tv6-thong-bao-danh-gia",
+  "login": "owner@novaan.vn",
+  "lang": "vi",
+  "viewports": ["1280x800", "390x844"],
+  "steps": [
+    { "goto": "/audit/notifications" },
+    { "waitFor": "css=[data-testid=audit-inbox]" },
+    { "waitFor": "text=Mốc đã được đánh giá" },
+    { "screenshot": "thong-bao" },
+    { "click": "text=Mốc đã được đánh giá" },
+    { "waitFor": "css=[data-testid=evaluation-detail-descriptions]" },
+    { "screenshot": "chi-tiet-danh-gia" }
+  ]
+}

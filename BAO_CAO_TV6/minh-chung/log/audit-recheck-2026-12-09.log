@@ -1,0 +1,182 @@
+pnpm.cmd : $ pnpm build && node --test packages/nest-common/test/*.test.mjs scripts/*.test.mjs && pnpm --filter 
+"{./service}" --filter "{./gateway}" --if-present test && node scripts/smoke-service.mjs
+At line:2 char:197
++ ... EXITCODE }; pnpm.cmd test *> ../BAO_CAO_TV6/minh-chung/log/audit-rech ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm build &&...oke-service.mjs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ pnpm -r build
+$ node -e "require('node:fs').rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+$ node -e "require('node:fs').rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+﹣ real RabbitMQ: failing consumer parks in DLQ after 3 attempts, listDead reads without deleting, replayDead returns to original queue only (1.7823ms) # BUS_URL is not set
+✔ a token signed with the local key verifies and carries the actor (314.568ms)
+✔ the JWKS publishes the public key only (2.7659ms)
+✔ a token with HS256, a foreign key or a changed claim is refused (243.744ms)
+✔ an unknown key id makes the verifier fetch JWKS_URL (176.1043ms)
+✔ concurrent callers share one in-flight JWKS fetch without failing (311.0125ms)
+✔ an event takes the actor and request id of the current request (9.3787ms)
+✔ outside a request the actor is the system (1.1818ms)
+✔ malformed envelopes are refused (0.7643ms)
+✔ schemas parse and the catalogue names each type once with a known producer (32.9108ms)
+✔ notifyData attaches unique recipientIds and hasRecipientIds validates them (1.709ms)
+✔ withEvaluationTerms derives the data pack's evaluation columns and keeps given ones (0.9261ms)
+✔ formula-looking cells are neutralised, tab and CR included (66.2027ms)
+✔ file names carry a stamp and a UTF-8 form (11.9289ms)
+✔ CSV export can title columns with their labels (51.2568ms)
+✔ XLSX export is a real workbook with a typed, guarded sheet (283.9103ms)
+✔ unknown formats and headers are refused; big exports are capped (1063.7969ms)
+✔ the same key and body run once and replay the stored answer (77.1821ms)
+✔ the same key with another body is refused; another caller has its own keys (58.5734ms)
+✔ a repeat while the first runs is 409; a failure frees the key (58.2659ms)
+✔ the @Idempotent() route replays over HTTP with the same status (1635.5603ms)
+✔ the CSV reader handles quotes, CRLF, BOM, semicolons and blank lines (52.9709ms)
+✔ a CSV import reads typed cells and ignores exported system columns (45.7256ms)
+✔ headers match through a mapping; unknown columns are refused (98.8339ms)
+✔ skip-invalid writes the valid rows and returns the others (126.9525ms)
+✔ upsert updates the record with the same unique key and creates the rest (123.95ms)
+✔ the template can carry labels; the import reads either (44.7936ms)
+✔ the earlier forms still work: one value or a list (77.915ms)
+✔ numbers from a query string compare as numbers (96.3873ms)
+✔ booleans from a query string, ne, nin and isNull (252.7435ms)
+✔ contains and startsWith ignore accents and case (141.6088ms)
+✔ operators that do not fit the field type are refused (286.1309ms)
+✔ text sorts in Vietnamese order with numeric parts (258.9117ms)
+✔ columns projects fields, facets count over the whole scope (236.0548ms)
+✔ the column endpoint describes types, operators and options (187.2753ms)
+✔ money-vnd.v1.json schema documents whole VND integer string convention (7.0495ms)
+✔ parseVnd handles zero, large BigInt values, and rejects invalid inputs (2.2215ms)
+✔ compareVnd, addVnd, subtractVnd, and millionToVnd stay exact on huge values (2.2984ms)
+✔ multiplyVndByRate and multiplyVndByPercent handle zero, large numbers, rounding, and bad rates (1.699ms)
+✔ formatVnd renders full, compact, and million contexts in vi and en (5.2344ms)
+✔ topic patterns match like AMQP (28.573ms)
+✔ an event written with the change is published once, and the relay goes quiet (65.7023ms)
+✔ audit entries go out as audit.entry once each; bookkeeping writes add none (83.3442ms)
+[Nest] 14176  - 12/09/2026, 12:06:19 PM    WARN [Outbox] relay paused: broker down
+✔ a failed publish keeps the event for the next pass (88.0161ms)
+✔ a consumer handles an event once even when it is delivered twice (63.962ms)
+✔ a failing handler is retried, then parked; the queue keeps flowing (51.378ms)
+✔ replayDead sends the message back only to its original queue and removes it from DLQ (9.829ms)
+✔ updates apply to the guards immediately and survive storage restart (158.9731ms)
+✔ only SYSTEM_ADMIN with administration:update can change grants (55.1876ms)
+✔ the role-wide administration grant cannot be stripped even with several admin accounts (103.2509ms)
+✔ own-role escalation and reset bypass are rejected (91.8271ms)
+✔ ceilings reject all scope for a role outside the allowlist, including on load (43.3473ms)
+✔ audit seals actor, target role, permission, before, after and required reason with the outbox (104.2379ms)
+✔ reset restores defaults and adds an auditable version (218.0052ms)
+✔ invalid role, permission, scope, blank reason and stale writes never persist (99.7795ms)
+✔ concurrent edits accept one revision and reject the stale one (165.9443ms)
+✔ replicas reload newer events, ignore stale events and reject untrusted producers (79.3624ms)
+✔ a newly started service requests the current identity snapshot over the bus (562.0196ms)
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [InstanceLoader] TestModule dependencies initialized +55ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RoutesResolver] PermissionsController {/api/v1/permissions}: +413ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions, GET} route +15ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions/effective, GET} route +7ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions/matrix, GET} route +1ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions/matrix/history, GET} route +2ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions/matrix/:role/:permissionKey, PUT} route +2ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [RouterExplorer] Mapped {/api/v1/permissions/matrix/reset, POST} route +11ms
+[Nest] 22260  - 12/09/2026, 12:06:20 PM     LOG [NestApplication] Nest application successfully started +4ms
+[Nest] 22260  - 12/09/2026, 12:06:21 PM     LOG [HTTP] GET /api/v1/permissions/matrix 7ms bffcc1f7-e39d-40a6-90ce-2967a05a1df6
+[Nest] 22260  - 12/09/2026, 12:06:22 PM     LOG [HTTP] GET /api/v1/permissions/effective 10ms 5792842c-9b4f-4bc9-9928-ce6545b986d5
+✔ matrix HTTP endpoints require JWT, SYSTEM_ADMIN and current permission (2493.8989ms)
+✔ HTTP writes validate DTO, return RFC 9457 errors and preserve protected administration (252.1205ms)
+[Nest] 22260  - 12/09/2026, 12:06:22 PM     LOG [HTTP] PUT /api/v1/permissions/matrix/SUPPLIER/contracts%3Aread 98ms 525cd0c0-f65f-4a74-98ee-c05aad211f70
+[Nest] 22260  - 12/09/2026, 12:06:22 PM     LOG [HTTP] GET /api/v1/permissions/effective 1ms a14dadaf-2178-44d7-a9f4-7047239fae80
+[Nest] 22260  - 12/09/2026, 12:06:22 PM     LOG [HTTP] GET /api/v1/permissions/matrix/history 1ms c2cd472e-320e-492a-b7ca-0104af66c2a2
+[Nest] 22260  - 12/09/2026, 12:06:22 PM     LOG [HTTP] POST /api/v1/permissions/matrix/reset 72ms 5e4fd559-2fee-41e2-ba01-cdd3a0317078
+✔ HTTP update, history, effective snapshot and reset share one versioned contract (396.9575ms)
+✔ validatePermissionMatrix catches invalid roles, scopes, keys and recordScopes with clear errors (84.109ms)
+✔ contract-drafts filters list and denies detail for company users outside the contract (145.8159ms)
+✔ updating permissions.json changes record read/update scopes without code edits (162.2873ms)
+﹣ records keep their order and shape, writes check versions and unique keys (1.4244ms) # DATABASE_URL is not set
+﹣ the database keeps the audit chain and recorded events as written (0.3474ms) # DATABASE_URL is not set
+﹣ a demo reset keeps the old store, chain included, under an archive schema (0.2904ms) # DATABASE_URL is not set
+✔ field codes split into field and code (45.0869ms)
+✔ a validation problem keeps the first code as message and lists all (17.0538ms)
+✔ problem body follows RFC 9457 and keeps the old fields (17.0847ms)
+✔ class-validator errors map to our codes, nested included (18.6534ms)
+✔ create reports every field problem at once (30.2003ms)
+✔ import refuses the file with every problem and its row (16.6182ms)
+✔ draftProblems enforces legal penalty cap and whole VND money bounds (9.7006ms)
+✔ a 2xx answer returns the envelope's data and forwards token and request id (115.405ms)
+✔ a business 4xx comes back unchanged and is never retried (27.5489ms)
+✔ idempotent calls retry infrastructure failures, POST does not (439.1753ms)
+✔ slow targets give 504, unreachable ones 503, missing config 503 (136.2336ms)
+✔ the circuit opens after repeated infrastructure failures and fails fast (242.3072ms)
+✔ business answers do not open the circuit; a good trial closes it (65.419ms)
+✔ the bulkhead refuses calls beyond the limit instead of queueing (535.2886ms)
+Cloning into 'C:\Users\admin\AppData\Local\Temp\check-docs-LAGcLc\work'...
+warning: You appear to have cloned an empty repository.
+done.
+Switched to a new branch 'main'
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+To C:\Users\admin\AppData\Local\Temp\check-docs-LAGcLc\origin.git
+ * [new branch]      main -> main
+Switched to a new branch 'core/sync-base'
+Cloning into 'C:\Users\admin\AppData\Local\Temp\check-docs-4cyEyF\work'...
+warning: You appear to have cloned an empty repository.
+done.
+Switched to a new branch 'main'
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+To C:\Users\admin\AppData\Local\Temp\check-docs-4cyEyF\origin.git
+ * [new branch]      main -> main
+Switched to a new branch 'core/other-sync'
+warning: in the working copy of 'packages/nest-common/src/bus.ts', LF will be replaced by CRLF the next time Git touches it
+Cloning into 'C:\Users\admin\AppData\Local\Temp\check-docs-dAk42k\work'...
+warning: You appear to have cloned an empty repository.
+done.
+Switched to a new branch 'main'
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+To C:\Users\admin\AppData\Local\Temp\check-docs-dAk42k\origin.git
+ * [new branch]      main -> main
+To C:\Users\admin\AppData\Local\Temp\check-docs-dAk42k\origin.git
+ * [new branch]      base -> base
+Switched to a new branch 'core/chassis-change'
+warning: in the working copy of 'packages/nest-common/src/demo.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/nest-common/MODULES.md', LF will be replaced by CRLF the next time Git touches it
+✔ skips when branch is core/sync-base even without origin/base (3188.0788ms)
+✔ skips when origin/base does not exist in a service repository (4845.7728ms)
+✔ enforces MODULES.md on core/* branch when origin/base exists (8539.8265ms)
+✔ refuses excluded ports and embedded credentials before any HTTP call (4.7649ms)
+✔ extracts decorated route/permission literals rather than URL-based guesses (466.5084ms)
+✔ fails on missing OpenAPI routes or permissions not in the canonical matrix (394.6032ms)
+✔ covers read/write authentication, denied roles and proved organization isolation for all services (2025.8657ms)
+✔ records a leaking service as FAIL without repairing it (1327.1961ms)
+✔ never treats foreign 404 as proof when the owned positive control is also missing (1075.938ms)
+✔ reports missing seed roles as BLOCKED rather than inventing a token or a passing case (939.1099ms)
+✔ network failure is NOT_RUN, not a successful authorization refusal (1232.1383ms)
+✔ Markdown escapes response metadata and never stores access tokens (1.2994ms)
+✔ uses current matrix grants rather than stale default grants (1293.0894ms)
+ℹ tests 94
+ℹ suites 0
+ℹ pass 90
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 47813.5124
+$ node --test test/*.test.mjs
+✔ the canonical batch matches the shared Signing digest (2.3707ms)
+✔ Audit stores and verifies a signed anchor using the Signing key endpoint (230.1373ms)
+✔ audit HTTP routes enforce authentication and their permission matrix (6513.0264ms)
+▶ TV6 audit service with a real file repository and the chassis MemoryBus
+  ✔ relay copies a sealed identity row once despite both forms of replay (63.2384ms)
+  ✔ an anchor matches before mutation and verification flags later content changes (19.2279ms)
+  ✔ a bad audit entry parks after three attempts and the next event still executes (22.6378ms)
+  ✔ records decision events on the local chain and exports only the filtered digest (31.1155ms)
+  ✔ audits decision hashes and payment outcomes without exporting payloads (92.7797ms)
+  ✔ discovers execution DLQ and replays only to the original queue (14.5819ms)
+✔ TV6 audit service with a real file repository and the chassis MemoryBus (271.5442ms)
+Recorded outage measurements in C:\Users\admin\AppData\Local\Temp\scw-f4-5OkSSH\f4.json
+✔ F4 observes both queued activations and matches the invalid UUID in audit's DLQ (950.8456ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14699.3154
+service smoke passed: health, auth required, token accepted, forged token refused, problem+json, DTO validation

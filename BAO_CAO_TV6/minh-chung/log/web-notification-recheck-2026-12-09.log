@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 D:/btl/btl-frontend
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  12:05:33
+   Duration  43.00s (setup 63%, transform 12%, tests 11%, environment 11%, import 4%)
+

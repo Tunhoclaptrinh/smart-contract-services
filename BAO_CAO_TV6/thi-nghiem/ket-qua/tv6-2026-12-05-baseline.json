@@ -1,0 +1,26 @@
+{
+  "mode": "baseline",
+  "project": "tv6-final",
+  "e2ePassed": 10,
+  "signatureRequestId": "54cb1bb6-ae1f-43f0-aa03-b1056869a84a",
+  "deviceApprovalRequestId": "ef99025b-d07c-460f-aabb-681358597104",
+  "contractId": "B010-2026-0001",
+  "contractState": "ACTIVE",
+  "expectedMilestones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "importedMilestones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "executionAuditIds": [
+    "3718e0b3-7485-48db-9b42-2bd5f705191e"
+  ],
+  "missingContracts": 0,
+  "newDeadLetters": 0
+}

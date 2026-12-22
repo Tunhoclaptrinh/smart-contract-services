@@ -1,0 +1,125 @@
+{
+  "source": "tv6-fast-overview-final-lh, bộ đo riêng được ghi trong kịch bản Web 7a0aed8",
+  "lighthouseVersion": "13.6.0",
+  "url": "http://127.0.0.1:4188/audit/overview",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "samples": [
+    {
+      "run": 1,
+      "performance": 90,
+      "fcpMs": 618.0794,
+      "lcpMs": 618.0794,
+      "tbtMs": 420.0000000000001,
+      "cls": 0,
+      "javascriptBytes": 29583,
+      "overviewApi": [
+        {
+          "path": "/api/v1/auth/me",
+          "query": "",
+          "networkRequestTime": 139.7750000357628,
+          "networkEndTime": 176.70500004291534,
+          "transferSize": 814,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit/overview",
+          "query": "",
+          "networkRequestTime": 140.0580000281334,
+          "networkEndTime": 313.4190000295639,
+          "transferSize": 413,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit-entries",
+          "query": "?page=1&limit=30",
+          "networkRequestTime": 141.23299998044968,
+          "networkEndTime": 483.0610000491142,
+          "transferSize": 12452,
+          "statusCode": 200
+        }
+      ],
+      "fetchedAt": "2026-12-09T09:46:42.651Z"
+    },
+    {
+      "run": 2,
+      "performance": 99,
+      "fcpMs": 638.1974,
+      "lcpMs": 638.1974,
+      "tbtMs": 129.5,
+      "cls": 0,
+      "javascriptBytes": 29583,
+      "overviewApi": [
+        {
+          "path": "/api/v1/auth/me",
+          "query": "",
+          "networkRequestTime": 134.0329999923706,
+          "networkEndTime": 169.57699996232986,
+          "transferSize": 814,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit/overview",
+          "query": "",
+          "networkRequestTime": 134.8860000371933,
+          "networkEndTime": 285.2330000400543,
+          "transferSize": 413,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit-entries",
+          "query": "?page=1&limit=30",
+          "networkRequestTime": 137.29199999570847,
+          "networkEndTime": 238.56300002336502,
+          "transferSize": 12452,
+          "statusCode": 200
+        }
+      ],
+      "fetchedAt": "2026-12-09T09:46:52.599Z"
+    },
+    {
+      "run": 3,
+      "performance": 99,
+      "fcpMs": 614.6247,
+      "lcpMs": 614.6247,
+      "tbtMs": 117,
+      "cls": 0,
+      "javascriptBytes": 29583,
+      "overviewApi": [
+        {
+          "path": "/api/v1/auth/me",
+          "query": "",
+          "networkRequestTime": 116.30900001525879,
+          "networkEndTime": 137.70899999141693,
+          "transferSize": 814,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit/overview",
+          "query": "",
+          "networkRequestTime": 117.18199998140335,
+          "networkEndTime": 234.98100000619888,
+          "transferSize": 413,
+          "statusCode": 200
+        },
+        {
+          "path": "/api/v1/audit-entries",
+          "query": "?page=1&limit=30",
+          "networkRequestTime": 119.86900001764297,
+          "networkEndTime": 194.83200001716614,
+          "transferSize": 12452,
+          "statusCode": 200
+        }
+      ],
+      "fetchedAt": "2026-12-09T09:47:04.937Z"
+    }
+  ],
+  "median": {
+    "performance": 99,
+    "fcpMs": 618.0794,
+    "lcpMs": 618.0794,
+    "tbtMs": 129.5,
+    "cls": 0,
+    "javascriptBytes": 29583
+  }
+}

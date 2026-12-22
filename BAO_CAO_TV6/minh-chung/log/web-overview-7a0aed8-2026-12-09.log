@@ -1,0 +1,14 @@
+Web 7a0aed8 | Vitest trên máy rà soát
+node node_modules/vitest/vitest.mjs run src/features/audit/overview-entry.test.ts src/features/audit/audit.test.tsx --pool=threads --maxWorkers=1 --testTimeout=60000
+
+ RUN  v5.1.1 D:/btl/btl-frontend
+
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  17:11:16
+   Duration  39.87s (setup 61%, tests 21%, environment 15%, transform 2%, import 1%)
+
+    Isolate  2 workers spawned · ~3.28s startup each (spawn + environment, per file)
+             at least ~3.28s faster with isolate: false — reuses workers across files instead of one per file
+
