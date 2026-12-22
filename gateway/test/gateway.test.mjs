@@ -91,6 +91,46 @@ test("an exact route takes its own path and nothing below it", () => {
   assert.equal(routeFor(routes, "/api/v1/resources/"), undefined);
 });
 
+test("the deployed payOS webhook reaches payment without opening other payment routes", async () => {
+  const config = JSON.parse(
+    readFileSync(new URL("../routes.json", import.meta.url), "utf8"),
+  );
+  const hook = "/api/v1/payos/webhook";
+  assert.equal(routeFor(config.routes, hook)?.service, "payment");
+  assert.equal(routeFor(config.routes, hook + "/extra"), undefined);
+  assert.equal(isPublic(config.public, "POST", hook), true);
+  assert.equal(isPublic(config.public, "GET", hook), false);
+  assert.equal(
+    isPublic(config.public, "POST", "/api/v1/payment-orders"),
+    false,
+  );
+
+  const proxy = createGateway({
+    routes: config.routes,
+    public: config.public,
+    targets: { payment: `http://127.0.0.1:${upstream.address().port}` },
+    origins: [],
+    rateLimit: 30,
+    timeoutMs: 200,
+  });
+  try {
+    const url = `http://127.0.0.1:${await listen(proxy)}`;
+    const response = await fetch(url + hook, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).data.path, hook);
+    assert.equal((await fetch(url + hook)).status, 401);
+    assert.equal((await fetch(url + hook + "/extra")).status, 404);
+    assert.equal((await fetch(url + "/api/v1/payment-orders")).status, 401);
+  } finally {
+    proxy.closeAllConnections();
+    proxy.close();
+  }
+});
+
 test("public routes pass without a token; others need a valid one", async () => {
   const open = await fetch(`${base}/api/v1/auth/login`, {
     method: "POST",
