@@ -1,0 +1,39 @@
+
+ RUN  v5.1.1 D:/btl/btl-frontend
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  49 passed (49)
+   Start at  12:02:53
+   Duration  88.30s (setup 62%, tests 20%, environment 15%, transform 1%, import 1%)
+
+    Isolate  5 workers spawned · ~5.56s startup each (spawn + environment, per file)
+             at least ~8.35s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.56 |    78.69 |   85.21 |   91.58 |                   
+ audit             |   89.05 |     77.9 |   84.72 |   90.76 |                   
+  ...tyLogPage.tsx |   93.75 |    77.14 |   89.47 |   93.75 | 157,189           
+  ...boardPage.tsx |      92 |    94.28 |      90 |   95.83 | 101               
+  DlqPage.tsx      |   80.95 |    66.66 |   78.57 |      85 | 47-69             
+  ...grityPage.tsx |    87.5 |    63.33 |   78.57 |   85.71 | 51,117-133        
+  ...tionsPage.tsx |   77.77 |    70.37 |      75 |   82.35 | 50,76-77          
+  audit-ui.tsx     |     100 |    95.83 |     100 |     100 | 17                
+ audit/components  |   84.84 |       90 |   71.42 |   86.66 |                   
+  AnchorPanel.tsx  |      80 |       75 |   71.42 |   77.77 | 32-41             
+  AuditHash.tsx    |   86.95 |    93.75 |   71.42 |   90.47 | 65,108            
+ audit/pages       |   93.33 |    77.77 |    93.1 |   96.29 |                   
+  ...QueuePage.tsx |   93.33 |    72.72 |   95.45 |   97.56 | 173               
+  ...grityPage.tsx |   93.33 |     82.6 |   85.71 |    92.3 | 68                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.56% ( 206/230 )
+Branches     : 78.69% ( 229/291 )
+Functions    : 85.21% ( 98/115 )
+Lines        : 91.58% ( 196/214 )
+================================================================================

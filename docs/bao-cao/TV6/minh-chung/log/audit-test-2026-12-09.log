@@ -1,0 +1,9 @@
+﻿ℹ tests 94
+ℹ pass 90
+ℹ fail 0
+ℹ skipped 4
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ skipped 0
+service smoke passed: health, auth required, token accepted, forged token refused, problem+json, DTO validation

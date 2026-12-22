@@ -1,0 +1,14 @@
+﻿2026-12-09 | Signing 1711ebb | Node v24.19.0
+Working directory: btl-backend-signing/service
+Command: node --test --test-name-pattern="^F3 / S1" test/signing.test.mjs
+
+✔ F3 / S1: 20 requests with unavailable compensation and 20 with successful compensation (198749.235ms)
+ℹ F3: stuck BEFORE 20/20, AFTER 0/20. Request to confirmed compensation p50=4224.4ms p95=4800.5ms
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204879.6957

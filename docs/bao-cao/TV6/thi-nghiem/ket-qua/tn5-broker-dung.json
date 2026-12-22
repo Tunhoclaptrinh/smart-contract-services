@@ -1,0 +1,146 @@
+{
+ "measuredAt": "2026-12-08T15:00:23.636Z",
+ "project": "scw-tv1",
+ "commits": {
+  "btl-backend": "f3dc66b",
+  "btl-backend-identity": "0ed8799",
+  "btl-backend-execution": "e6d2a0c",
+  "btl-backend-payment": "becbfef",
+  "btl-backend-audit": "4effb1c",
+  "btl-backend-decision": "f4dee75"
+ },
+ "runs": [
+  {
+   "key": "truoc",
+   "label": "Phát một lần, lỗi thì bỏ",
+   "down": "audit",
+   "logins": 50,
+   "loginOk": 50,
+   "loginP95Ms": 300,
+   "queuedWhileDown": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 100,
+     "consumers": 0
+    }
+   ],
+   "deliveredWithoutRestart": 50,
+   "waitedMs": 12118,
+   "queuesAfterBrokerOrAuditBack": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 5,
+     "consumers": 1
+    }
+   ],
+   "afterAuditRestart": null,
+   "delivered": 50,
+   "lost": 0
+  },
+  {
+   "key": "truoc",
+   "label": "Phát một lần, lỗi thì bỏ",
+   "down": "rabbitmq",
+   "logins": 50,
+   "loginOk": 50,
+   "loginP95Ms": 316,
+   "queuedWhileDown": null,
+   "deliveredWithoutRestart": 0,
+   "waitedMs": 30264,
+   "queuesAfterBrokerOrAuditBack": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 0,
+     "consumers": 1
+    }
+   ],
+   "afterAuditRestart": {
+    "delivered": 0,
+    "afterMs": 31088
+   },
+   "delivered": 0,
+   "lost": 50
+  },
+  {
+   "key": "sau",
+   "label": "Outbox + con trỏ (mã gốc)",
+   "down": "audit",
+   "logins": 50,
+   "loginOk": 50,
+   "loginP95Ms": 299,
+   "queuedWhileDown": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 100,
+     "consumers": 0
+    }
+   ],
+   "deliveredWithoutRestart": 50,
+   "waitedMs": 14696,
+   "queuesAfterBrokerOrAuditBack": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 0,
+     "consumers": 1
+    }
+   ],
+   "afterAuditRestart": null,
+   "delivered": 50,
+   "lost": 0
+  },
+  {
+   "key": "sau",
+   "label": "Outbox + con trỏ (mã gốc)",
+   "down": "rabbitmq",
+   "logins": 50,
+   "loginOk": 50,
+   "loginP95Ms": 307,
+   "queuedWhileDown": null,
+   "deliveredWithoutRestart": 0,
+   "waitedMs": 30931,
+   "queuesAfterBrokerOrAuditBack": [
+    {
+     "name": "audit.all.dlq",
+     "messages": 0,
+     "consumers": 0
+    },
+    {
+     "name": "audit.all",
+     "messages": 100,
+     "consumers": 0
+    }
+   ],
+   "afterAuditRestart": {
+    "delivered": 50,
+    "afterMs": 13686
+   },
+   "delivered": 50,
+   "lost": 0
+  }
+ ]
+}

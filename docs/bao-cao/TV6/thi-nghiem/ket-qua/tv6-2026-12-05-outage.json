@@ -1,0 +1,30 @@
+{
+  "mode": "outage",
+  "project": "tv6-final",
+  "e2ePassed": 10,
+  "invalidEventId": "8c346118-a134-4271-bd4c-c3e73f9dcb3e",
+  "signatureRequestId": "af8e6db7-c5c3-4411-86c3-d26aa7ade1f4",
+  "deviceApprovalRequestId": "59009961-5013-43ee-873f-4c343f408870",
+  "contractId": "B010-2026-0002",
+  "contractState": "ACTIVE",
+  "expectedMilestones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "queuedWhileStopped": 2,
+  "importedMilestones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "recoveryMs": 15275,
+  "invalidEventAttempts": 3,
+  "executionAuditIds": [
+    "268e9a30-ce6b-40b5-84e1-ce16c3e9ffa9"
+  ],
+  "missingContracts": 0,
+  "newDeadLetters": 1
+}

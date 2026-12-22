@@ -1,0 +1,26 @@
+{
+  "contractId": "B010-2026-0003",
+  "milestoneId": "B010-2026-0003:1",
+  "evaluationId": "7c57a503-6b9b-4ace-807a-b6e31976d265",
+  "eventId": "51be4536-2c91-4207-a19a-32bf6767d735",
+  "requestId": "e0d02f75-e4e0-4962-9ee9-06d7a206dd78",
+  "actorId": "service:execution",
+  "buyerId": "B010",
+  "decision": "HOLD",
+  "recipientIds": [
+    "u-owner",
+    "u-novaan-controller"
+  ],
+  "notificationCounts": {
+    "u-owner": 1,
+    "u-novaan-controller": 1,
+    "u-supplier": 0,
+    "u-novaan-admin": 0
+  },
+  "replayVerified": true,
+  "csvVerified": true,
+  "legacyMilestoneId": "B010-2026-0001:1",
+  "legacyError": "SIGNED_FACTS_UNAVAILABLE",
+  "verifiedChains": 7,
+  "e2ePassed": 10
+}

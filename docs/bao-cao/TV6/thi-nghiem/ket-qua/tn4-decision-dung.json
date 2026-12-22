@@ -1,0 +1,954 @@
+{
+ "measuredAt": "2026-12-08T14:55:03.811Z",
+ "project": "scw-tv1",
+ "commits": {
+  "btl-backend": "f3dc66b",
+  "btl-backend-identity": "0ed8799",
+  "btl-backend-execution": "e6d2a0c",
+  "btl-backend-payment": "becbfef",
+  "btl-backend-audit": "4effb1c",
+  "btl-backend-decision": "f4dee75"
+ },
+ "contractsPerVariant": 4,
+ "milestonesPerContract": [
+  1,
+  4
+ ],
+ "decisionDownExtraMs": 20000,
+ "watchMs": 45000,
+ "evidenceWithoutDocumentId": true,
+ "runs": [
+  {
+   "key": "sync",
+   "label": "Gọi decision đồng bộ trong request",
+   "actions": 12,
+   "accepted": 0,
+   "failed": 12,
+   "approvalPreviewWhileDown": {
+    "status": 503,
+    "code": "UPSTREAM_UNAVAILABLE:decision",
+    "ms": 29
+   },
+   "statusWhileDown": {
+    "WAITING_APPROVAL": 4,
+    "WAITING_EVIDENCE": 4
+   },
+   "statusAtEnd": {
+    "WAITING_APPROVAL": 4,
+    "WAITING_EVIDENCE": 4
+   },
+   "allEvaluatedAfterRestartMs": null,
+   "decisionsAtEnd": {
+    "mốc 1: WAITING_APPROVAL HOLD APPROVAL_QUORUM_NOT_MET": 4,
+    "mốc 4: WAITING_EVIDENCE HOLD MISSING_REQUIRED_EVENT": 4
+   },
+   "watchedMs": 45538,
+   "actionLog": [
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 74
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 12
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 19
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 9
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 10
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 8
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 11
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 8
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 8
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 8
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 9
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 503,
+     "code": "UPSTREAM_UNAVAILABLE:decision",
+     "ms": 8
+    }
+   ],
+   "timeline": [
+    {
+     "atMs": 31,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 1062,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 2101,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 3130,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 4168,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 5206,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 6229,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 7264,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 8301,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 9337,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 10367,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 11403,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 12470,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 13497,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 14518,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 15541,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 16564,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 17588,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 18616,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 19653,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 20696,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 21728,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 22759,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 23800,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 24832,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 25865,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 26891,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 27920,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 28965,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 30008,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 31032,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 32065,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 33095,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 34141,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 35175,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 36212,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 37234,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 38263,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 39293,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 40318,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 41340,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 42379,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 43408,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    },
+    {
+     "atMs": 44443,
+     "counts": {
+      "WAITING_APPROVAL": 4,
+      "WAITING_EVIDENCE": 4
+     }
+    }
+   ]
+  },
+  {
+   "key": "nojob",
+   "label": "Nhận trước, không có job chấm lại",
+   "actions": 12,
+   "accepted": 12,
+   "failed": 0,
+   "approvalPreviewWhileDown": {
+    "status": 503,
+    "code": "UPSTREAM_NOT_CONFIGURED:decision",
+    "ms": 24
+   },
+   "statusWhileDown": {
+    "PENDING_EVALUATION": 8
+   },
+   "statusAtEnd": {
+    "PENDING_EVALUATION": 8
+   },
+   "allEvaluatedAfterRestartMs": null,
+   "decisionsAtEnd": {
+    "mốc 1: PENDING_EVALUATION undefined undefined": 4,
+    "mốc 4: PENDING_EVALUATION undefined undefined": 4
+   },
+   "watchedMs": 45518,
+   "actionLog": [
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 85
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 28
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 24
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 24
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 24
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 22
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 26
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 23
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 23
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 20
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 21
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 22
+    }
+   ],
+   "timeline": [
+    {
+     "atMs": 25,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 1062,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 2087,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 3126,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 4164,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 5192,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 6226,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 7267,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 8302,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 9326,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 10355,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 11372,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 12416,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 13461,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 14498,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 15538,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 16575,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 17625,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 18649,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 19679,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 20748,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 21772,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 22812,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 23840,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 24865,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 25902,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 26932,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 27966,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 28991,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 30016,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 31047,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 32097,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 33115,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 34145,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 35179,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 36214,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 37246,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 38271,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 39311,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 40344,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 41388,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 42422,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 43465,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 44494,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    }
+   ]
+  },
+  {
+   "key": "sau",
+   "label": "Mã gốc: PENDING_EVALUATION + job 2 s",
+   "actions": 12,
+   "accepted": 12,
+   "failed": 0,
+   "approvalPreviewWhileDown": {
+    "status": 503,
+    "code": "UPSTREAM_UNAVAILABLE:decision",
+    "ms": 27
+   },
+   "statusWhileDown": {
+    "PENDING_EVALUATION": 8
+   },
+   "statusAtEnd": {
+    "ELIGIBLE_FOR_PAYMENT": 4,
+    "ON_HOLD": 4
+   },
+   "allEvaluatedAfterRestartMs": 7258,
+   "decisionsAtEnd": {
+    "mốc 1: ELIGIBLE_FOR_PAYMENT RELEASE ALL_CONDITIONS_MET": 4,
+    "mốc 4: ON_HOLD HOLD MISSING_REQUIRED_EVENT": 4
+   },
+   "watchedMs": 7291,
+   "actionLog": [
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 55
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 23
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 21
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 27
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 23
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 25
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 26
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 21
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 20
+    },
+    {
+     "action": "nộp chứng từ mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 21
+    },
+    {
+     "action": "duyệt mốc 4",
+     "status": 201,
+     "code": null,
+     "ms": 26
+    },
+    {
+     "action": "duyệt mốc 1",
+     "status": 201,
+     "code": null,
+     "ms": 25
+    }
+   ],
+   "timeline": [
+    {
+     "atMs": 24,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 1060,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 2105,
+     "counts": {
+      "PENDING_EVALUATION": 8
+     }
+    },
+    {
+     "atMs": 3131,
+     "counts": {
+      "ELIGIBLE_FOR_PAYMENT": 3,
+      "ON_HOLD": 3,
+      "PENDING_EVALUATION": 2
+     }
+    },
+    {
+     "atMs": 4159,
+     "counts": {
+      "ELIGIBLE_FOR_PAYMENT": 3,
+      "ON_HOLD": 3,
+      "PENDING_EVALUATION": 2
+     }
+    },
+    {
+     "atMs": 5186,
+     "counts": {
+      "ELIGIBLE_FOR_PAYMENT": 3,
+      "ON_HOLD": 3,
+      "PENDING_EVALUATION": 2
+     }
+    },
+    {
+     "atMs": 6208,
+     "counts": {
+      "ELIGIBLE_FOR_PAYMENT": 3,
+      "ON_HOLD": 3,
+      "PENDING_EVALUATION": 2
+     }
+    },
+    {
+     "atMs": 7258,
+     "counts": {
+      "ELIGIBLE_FOR_PAYMENT": 4,
+      "ON_HOLD": 4
+     }
+    }
+   ]
+  }
+ ]
+}
