@@ -10,6 +10,7 @@ Nhánh `main` có thêm API Gateway và cấu hình chạy toàn hệ; mỗi ser
 
 - [Bản đồ repo và minh chứng kiến trúc](docs/BAN_DO_MINH_CHUNG.md).
 - [Hệ thống, API, dữ liệu và triển khai](docs/HE_THONG.md).
+- [Cấu hình PayOS QR và webhook](docs/bao-cao/PAYOS_QR_RUNTIME.md).
 - [Nguồn gốc và phạm vi kế thừa](docs/NGUON_GOC.md).
 - [Giao diện web](https://github.com/Tunhoclaptrinh/smart-contract-web).
 

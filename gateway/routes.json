@@ -103,6 +103,11 @@
       "service": "payment"
     },
     {
+      "prefix": "/api/v1/payos/webhook",
+      "service": "payment",
+      "exact": true
+    },
+    {
       "prefix": "/api/v1/audit-entries",
       "service": "audit"
     },
@@ -138,6 +143,7 @@
     "POST /api/v1/auth/oauth/exchange",
     "GET /api/v1/.well-known/jwks.json",
     "GET /api/v1/public/*",
-    "POST /api/v1/bank-callbacks"
+    "POST /api/v1/bank-callbacks",
+    "POST /api/v1/payos/webhook"
   ]
 }
