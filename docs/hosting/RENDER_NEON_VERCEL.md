@@ -158,8 +158,10 @@ Sau khi có URL Vercel thật, cập nhật `WEB_ORIGIN` ở Identity nếu khá
 
 ## 6. Kiểm tra sử dụng và giới hạn chức năng
 
-- Mở web, đăng nhập bằng tài khoản seed với `SEED_PASSWORD` trong file riêng. `DEMO_LOGIN=false`
-  để không bật đăng nhập một click trên Internet. Có thể tự đăng ký tổ chức nếu đã bật signup.
+- Blueprint của bản trình diễn đặt `DEMO_LOGIN=true` ở Identity: trang đăng nhập hiện danh sách
+  tài khoản mẫu và cho phép chọn tài khoản để đăng nhập không cần mật khẩu. Người có URL web
+  đều có thể dùng các tài khoản mẫu này. Đăng nhập bằng `SEED_PASSWORD` vẫn hoạt động; khi dùng
+  dữ liệu riêng, đổi `DEMO_LOGIN=false`, sync Blueprint và deploy Identity lại.
 - Kiểm tra đổi tuyến/reload SPA, đăng nhập/refresh, tải PDF, soạn/ký, thực hiện mốc và thông báo.
 - Kiểm restart Signing rồi tải lại đúng tài liệu/kiểm chữ ký cũ. Bytes ở Neon; cache đĩa có thể mất.
 - Ngân hàng là **simulator** chạy cùng container Payment, không chuyển tiền thật. Khởi động
@@ -171,9 +173,9 @@ Sau khi có URL Vercel thật, cập nhật `WEB_ORIGIN` ở Identity nếu khá
 - Ký local là provider mô phỏng Ed25519 có seed ổn định, không phải dịch vụ CA trả phí. Luồng
   chứng thư thực và OAuth/Gemini tùy chọn cần cấu hình nhà cung cấp riêng; không có key thì UI/API
   cần thể hiện tính năng chưa cấu hình, không điền giá trị giả.
-- Không chạy `seed-demo.mjs` cũ trên cloud với `DEMO_LOGIN=false`: script đó dùng demo-login và
-  một số trạng thái lịch sử. Người dùng seed đăng nhập bằng mật khẩu; tạo bản ghi qua luồng hiện
-  tại. Khởi tạo dữ liệu hàng loạt chỉ thực hiện sau khi kiểm lại script với phiên bản API đang deploy.
+- `seed-demo.mjs` dùng demo-login nên yêu cầu `DEMO_LOGIN=true`. Khởi tạo dữ liệu hàng loạt
+  chỉ thực hiện sau khi kiểm lại script với phiên bản API đang deploy; bật đăng nhập demo không
+  tự chạy seed và không đặt lại dữ liệu nghiệp vụ đã có.
 
 Vercel external rewrite có giới hạn chờ upstream; cold start nhiều service nối tiếp có thể vượt
 mức chờ. Warm-up khi chuẩn bị trình diễn, rồi thao tác lại nếu gặp 503/504; không coi đây là SLA.
