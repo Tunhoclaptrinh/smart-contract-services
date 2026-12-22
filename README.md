@@ -1,5 +1,7 @@
 # Smart Contract Workflow — Backend
 
+Báo cáo thành viên 6: [bộ tài liệu và minh chứng](docs/bao-cao/TV6/DOC-TRUOC.md). Kho tài liệu ba môn được tổ chức riêng tại [smart-contract-docs](https://github.com/Tunhoclaptrinh/smart-contract-docs) (cần quyền truy cập).
+
 Backend quản lý vòng đời hợp đồng: định danh, hợp đồng, ký, thực hiện mốc, đánh giá, chi tiền
 và kiểm toán. Dự án dùng trong BTL **Microservices** và cung cấp API cho phần **Web nâng cao**.
 

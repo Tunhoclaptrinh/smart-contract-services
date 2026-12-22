@@ -1,0 +1,101 @@
+pnpm.cmd : [WARN] Could not lock the dependency install at D:\btl\.tv6-web-recheck-478ca419: Access is denied. (os 
+error 5). Installing without it, which is unsafe if another pnpm is installing there concurrently.
+At line:14 char:2
++  pnpm.cmd exec vitest run src/features/audit src/features/guide/Guide ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WARN] Could no...e concurrently.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Scope: all 5 workspace projects
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × installing dependencies
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\admin\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set 
+"verifyDepsBeforeRun: false" to skip this install.
+
+ RUN  v5.1.1 D:/btl/.tv6-web-recheck-478ca419
+      Coverage enabled with v8
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start threads worker for test files 
+D:/btl/.tv6-web-recheck-478ca419/src/shared/auth/AccountPages.test.tsx.
+ ❯ ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/node_modules/vitest/
+dist/chunks/index.ER9afepi.js:6037:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ listOnTimeout node:internal/timers:597:9
+ ❯ process.processTimers node:internal/timers:571:7
+ ❯ Pool.schedule ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/node_m
+odules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+     Errors  2 errors
+   Start at  15:25:13
+   Duration  402.51s (setup 72%, environment 18%, transform 5%, tests 3%, import 1%)
+
+    Isolate  5 workers spawned · ~24.59s startup each (spawn + environment, per file)
+             at least ~36.89s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   48.69 |    39.86 |   41.73 |   49.53 |                   
+ audit             |   27.73 |    22.09 |   20.83 |   28.46 |                   
+  ...tyLogPage.tsx |   65.62 |    57.14 |    42.1 |   65.62 | 55-96,107,157-189 
+  ...boardPage.tsx |       0 |        0 |       0 |       0 | 22-200            
+  DlqPage.tsx      |       0 |        0 |       0 |       0 | 18-108            
+  ...grityPage.tsx |       0 |        0 |       0 |       0 | 19-133            
+  ...tionsPage.tsx |       0 |        0 |       0 |       0 | 20-103            
+  audit-ui.tsx     |     100 |    83.33 |     100 |     100 | 17,122-138,145    
+ audit/components  |   54.54 |       30 |   42.85 |   56.66 |                   
+  AnchorPanel.tsx  |      80 |       75 |   71.42 |   77.77 | 32-41             
+  AuditHash.tsx    |   43.47 |    18.75 |   14.28 |   47.61 | 33-34,53-108      
+ audit/pages       |   93.33 |    77.77 |    93.1 |   96.29 |                   
+  ...QueuePage.tsx |   93.33 |    72.72 |   95.45 |   97.56 | 173               
+  ...grityPage.tsx |   93.33 |     82.6 |   85.71 |    92.3 | 68                
+-------------------|---------|----------|---------|---------|-------------------
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/
+node_modules/vitest/dist/chunks/index.ER9afepi.js:5477:58
+ ❯ listOnTimeout node:internal/timers:635:17
+ ❯ process.processTimers node:internal/timers:571:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start threads worker for test files 
+D:/btl/.tv6-web-recheck-478ca419/src/features/audit/audit.test.tsx.
+ ❯ ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/node_modules/vitest/
+dist/chunks/index.ER9afepi.js:6037:94
+ ❯ Pool.schedule ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/node_m
+odules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../btl-frontend/node_modules/.pnpm/vitest@5.1.1_@types+node@26_bae6fc24f7a577e6910b18fcaa5e150a/
+node_modules/vitest/dist/chunks/index.ER9afepi.js:5477:58
+ ❯ listOnTimeout node:internal/timers:635:17
+ ❯ process.processTimers node:internal/timers:571:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+=============================== Coverage summary ===============================
+Statements   : 48.69% ( 112/230 )
+Branches     : 39.86% ( 116/291 )
+Functions    : 41.73% ( 48/115 )
+Lines        : 49.53% ( 106/214 )
+================================================================================
+ERROR: Coverage for lines (49.53%) does not meet global threshold (50%)
+ERROR: Coverage for functions (41.73%) does not meet global threshold (50%)
+ERROR: Coverage for statements (48.69%) does not meet global threshold (50%)
+ERROR: Coverage for branches (39.86%) does not meet global threshold (50%)

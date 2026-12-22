@@ -1,0 +1,141 @@
+{
+  "notices": [
+    {
+      "type": "contract.review_requested",
+      "uuid": "c0aa2dae-4d50-4e58-aca4-51699c345495",
+      "recipientIds": [
+        "u-supplier"
+      ],
+      "notifications": {
+        "u-owner": 0,
+        "u-novaan-controller": 0,
+        "u-supplier": 1,
+        "u-novaan-admin": 0
+      },
+      "replay": true
+    },
+    {
+      "type": "contract.agreed",
+      "uuid": "789b5aff-3606-415c-9414-b05dfee28d4b",
+      "recipientIds": [
+        "u-novaan-controller",
+        "u-novaan-finance",
+        "u-supplier"
+      ],
+      "notifications": {
+        "u-owner": 0,
+        "u-novaan-controller": 1,
+        "u-supplier": 1,
+        "u-novaan-admin": 0,
+        "u-novaan-finance": 1
+      },
+      "replay": true
+    },
+    {
+      "type": "evidence.verified",
+      "uuid": "cf296944-1f32-4208-9a85-efbb0c93c825",
+      "recipientIds": [
+        "u-owner"
+      ],
+      "notifications": {
+        "u-owner": 1,
+        "u-novaan-controller": 0,
+        "u-novaan-admin": 0
+      },
+      "replay": true
+    },
+    {
+      "type": "evidence.rejected",
+      "uuid": "dca6fa60-a8a0-4662-91a0-e00bbd78986c",
+      "recipientIds": [
+        "u-owner"
+      ],
+      "notifications": {
+        "u-owner": 1,
+        "u-novaan-controller": 0,
+        "u-novaan-admin": 0
+      },
+      "replay": true
+    },
+    {
+      "type": "payment.settled",
+      "uuid": "0dc471b0-644d-4d0c-aca8-1cc432408225",
+      "recipientIds": [
+        "u-novaan-finance"
+      ],
+      "notifications": {
+        "u-novaan-finance": 1,
+        "u-owner": 0,
+        "u-novaan-admin": 0
+      },
+      "replay": true
+    },
+    {
+      "type": "payment.failed",
+      "uuid": "7e1a509c-12de-4f53-857d-3957d47ef29b",
+      "recipientIds": [
+        "u-novaan-finance"
+      ],
+      "notifications": {
+        "u-novaan-finance": 1,
+        "u-owner": 0,
+        "u-novaan-admin": 0
+      },
+      "replay": true
+    }
+  ],
+  "payments": [
+    {
+      "milestoneId": "B010-2026-0006:1",
+      "eligibility": {
+        "milestoneId": "B010-2026-0006:1",
+        "contractId": "B010-2026-0006",
+        "status": "ELIGIBLE_FOR_PAYMENT",
+        "eligible": true
+      },
+      "decision": "RELEASE",
+      "order": {
+        "status": 201,
+        "id": "e52cca61-683d-4a93-b00c-60ce4c6e6b94",
+        "requestId": "743d72f7-8a34-442b-9e54-3d0a9ddbdc73"
+      },
+      "initialTransfer": {
+        "status": 504,
+        "code": "UPSTREAM_TIMEOUT:bank-simulator"
+      },
+      "lastReconciliation": {
+        "status": 200,
+        "state": "SETTLED"
+      },
+      "transferStatus": "SETTLED"
+    },
+    {
+      "milestoneId": "B010-2026-0006:2",
+      "eligibility": {
+        "milestoneId": "B010-2026-0006:2",
+        "contractId": "B010-2026-0006",
+        "status": "ELIGIBLE_FOR_PAYMENT",
+        "eligible": true
+      },
+      "decision": "RELEASE",
+      "order": {
+        "status": 201,
+        "id": "d8360d72-9620-481b-a37f-fcb84c56e7e5",
+        "requestId": "5d7d022f-ddc6-41ea-bb93-f0091e4a65bb"
+      },
+      "initialTransfer": {
+        "status": 504,
+        "code": "UPSTREAM_TIMEOUT:bank-simulator"
+      },
+      "lastReconciliation": {
+        "status": 200,
+        "state": "FAILED"
+      },
+      "transferStatus": "FAILED"
+    }
+  ],
+  "errors": [],
+  "contractId": "B010-2026-0006",
+  "e2ePassed": 10,
+  "verifiedChains": 7
+}

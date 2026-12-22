@@ -1,0 +1,16 @@
+Signing 1711ebb | retry with rebuilt shared package and service
+✖ S1 restarts after TV2 locked the contract and before its reply reaches signing (28286.3894ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35649.451
+
+✖ failing tests:
+
+test at test\signing.test.mjs:526:1
+✖ S1 restarts after TV2 locked the contract and before its reply reaches signing (28286.3894ms)
+  [TimeoutError: The operation was aborted due to timeout]

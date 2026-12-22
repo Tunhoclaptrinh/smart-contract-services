@@ -1,0 +1,36 @@
+{
+  "lighthouseVersion": "13.6.0",
+  "samples": [
+    {
+      "run": 1,
+      "performance": 48,
+      "lcpMs": 1684.5985,
+      "tbtMs": 10254,
+      "cls": 0.24990067106573252,
+      "javascriptBytes": 712204
+    },
+    {
+      "run": 2,
+      "performance": 43,
+      "lcpMs": 4292.0573,
+      "tbtMs": 805.5,
+      "cls": 0.24990067106573252,
+      "javascriptBytes": 712204
+    },
+    {
+      "run": 3,
+      "performance": 41,
+      "lcpMs": 4469.7826000000005,
+      "tbtMs": 835,
+      "cls": 0.24990067106573252,
+      "javascriptBytes": 712204
+    }
+  ],
+  "median": {
+    "performance": 43,
+    "lcpMs": 4292.0573,
+    "tbtMs": 835,
+    "cls": 0.24990067106573252,
+    "javascriptBytes": 712204
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "contract": "B010-2026-0004",
+  "milestone": "B010-2026-0004:4",
+  "eventType": "WARRANTY_COMPLETED",
+  "docId": "cbd415fe-a1a2-41b0-87dc-0281e4b17b4c",
+  "evidenceId": "518a5d15-17b2-4adf-b2cf-9b482059fbab",
+  "eventId": "ffc80686-1852-444b-b708-f028b1f35651",
+  "recipient": "u-supplier",
+  "outsider": "u-owner",
+  "counts": [
+    1,
+    0
+  ],
+  "verifiedChains": 7,
+  "uploadStatus": 201,
+  "submitStatus": 201
+}

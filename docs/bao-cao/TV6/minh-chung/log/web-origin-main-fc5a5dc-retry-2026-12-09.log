@@ -1,0 +1,54 @@
+
+ RUN  v5.1.1 D:/btl/.tv6-web-recheck-478ca419
+
+ ✓ src/shared/auth/AccountPages.test.tsx > roles an inviter may hand out > follows SoD: a company administrator only its company's business roles 4ms
+ ✓ src/shared/auth/AccountPages.test.tsx > forgotten password > confirms the same way whatever the email 1637ms
+ ✓ src/shared/auth/AccountPages.test.tsx > forgotten password > explains a rate limit 613ms
+ ✓ src/shared/auth/AccountPages.test.tsx > password reset link > sets the new password with the code of the link 1245ms
+ ✓ src/shared/auth/AccountPages.test.tsx > password reset link > says when the link was used or expired, and when it has no code 801ms
+ ✓ src/shared/auth/AccountPages.test.tsx > password reset link > refuses a password shorter than 12 characters before calling the API 298ms
+ ✓ src/shared/auth/AccountPages.test.tsx > invitation link > shows the invitation, activates the account and signs in 1115ms
+ ✓ src/shared/auth/AccountPages.test.tsx > invitation link > says when the invitation is no longer valid 153ms
+ ✓ src/shared/auth/AccountPages.test.tsx > change password > keeps the success notice mounted inside the authenticated route 1566ms
+ ✓ src/shared/auth/AccountPages.test.tsx > change password > shows the API's reason when the current password is wrong 1185ms
+ ✓ src/shared/auth/AccountPages.test.tsx > change password > renews the session on success 1452ms
+ ✓ src/features/audit/audit.test.tsx > filters internal writes from the bounded journal preview and keeps a preview failure local 1024ms
+ ✓ src/features/audit/audit.test.tsx > shows the DLQ action to system administrators without requesting audit records 87ms
+ ✓ src/features/audit/audit.test.tsx > Audit journal > shows a localized page title 412ms
+ ✓ src/features/audit/audit.test.tsx > Audit journal > displays data returned by the API 182ms
+ ✓ src/features/audit/audit.test.tsx > Audit journal > shows a recoverable business error 185ms
+ ✓ src/features/audit/audit.test.tsx > Audit journal > reloads after a failed request 248ms
+ ✓ src/features/audit/audit.test.tsx > Integrity check > shows a localized page title 207ms
+ ✓ src/features/audit/audit.test.tsx > Integrity check > displays data returned by the API 135ms
+ ✓ src/features/audit/audit.test.tsx > Integrity check > shows a recoverable business error 109ms
+ ✓ src/features/audit/audit.test.tsx > Integrity check > reloads after a failed request 234ms
+ ✓ src/features/audit/audit.test.tsx > Dead-letter queue > shows a localized page title 211ms
+ ✓ src/features/audit/audit.test.tsx > Dead-letter queue > displays data returned by the API 130ms
+ ✓ src/features/audit/audit.test.tsx > Dead-letter queue > shows a recoverable business error 91ms
+ ✓ src/features/audit/audit.test.tsx > Dead-letter queue > reloads after a failed request 220ms
+ ✓ src/features/audit/audit.test.tsx > Notifications > shows a localized page title 99ms
+ ✓ src/features/audit/audit.test.tsx > Notifications > displays data returned by the API 90ms
+ ✓ src/features/audit/audit.test.tsx > Notifications > shows a recoverable business error 90ms
+ ✓ src/features/audit/audit.test.tsx > Notifications > reloads after a failed request 185ms
+ ✓ src/features/audit/audit.test.tsx > Overview > shows a localized page title 107ms
+ ✓ src/features/audit/audit.test.tsx > Overview > displays data returned by the API 117ms
+ ✓ src/features/audit/audit.test.tsx > Overview > shows a recoverable business error 112ms
+ ✓ src/features/audit/audit.test.tsx > Overview > reloads after a failed request 206ms
+ ✓ src/features/audit/audit.test.tsx > passes the selected source to the journal API 526ms
+ ✓ src/features/audit/audit.test.tsx > opens audit metadata and keeps the full request ID and hashes available 492ms
+ ✓ src/features/audit/audit.test.tsx > copies the full journal hash and distinguishes an invalid, different and matching reference 1023ms
+ ✓ src/features/audit/audit.test.tsx > requests the next journal page from the server 367ms
+ ✓ src/features/audit/audit.test.tsx > uses server sealing results for integrity statuses 1ms
+ ✓ src/features/audit/audit.test.tsx > keeps replay disabled for messages the backend cannot requeue 113ms
+ ✓ src/features/audit/audit.test.tsx > marks a notification read and refreshes the list 117ms
+ ✓ src/features/audit/audit.test.tsx > hides counters the overview endpoint reports as out of scope 85ms
+ ✓ src/features/audit/audit.test.tsx > replays a delivery from the execution queue and reloads the list 298ms
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  15:32:33
+   Duration  52.46s (setup 52%, tests 34%, environment 10%, transform 3%, import 1%)
+
+    Isolate  2 workers spawned · ~2.90s startup each (spawn + environment, per file)
+             at least ~2.90s faster with isolate: false — reuses workers across files instead of one per file
+

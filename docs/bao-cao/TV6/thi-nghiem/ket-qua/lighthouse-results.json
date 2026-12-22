@@ -1,0 +1,56 @@
+[
+  {
+    "build": "eager",
+    "run": 1,
+    "performance": 50,
+    "lcpMs": 5567.4574,
+    "tbtMs": 910,
+    "cls": 0.00003144938083250963,
+    "javascriptBytes": 599061
+  },
+  {
+    "build": "lazy",
+    "run": 1,
+    "performance": 49,
+    "lcpMs": 5682.1084,
+    "tbtMs": 967,
+    "cls": 0.00003144938083250963,
+    "javascriptBytes": 600769
+  },
+  {
+    "build": "eager",
+    "run": 2,
+    "performance": 50,
+    "lcpMs": 5511.4604,
+    "tbtMs": 979,
+    "cls": 0.00003144938083250963,
+    "javascriptBytes": 599061
+  },
+  {
+    "build": "lazy",
+    "run": 2,
+    "performance": 50,
+    "lcpMs": 5638.8424,
+    "tbtMs": 921,
+    "cls": 0.00003144938083250963,
+    "javascriptBytes": 600769
+  },
+  {
+    "build": "eager",
+    "run": 3,
+    "performance": 50,
+    "lcpMs": 5468.2074,
+    "tbtMs": 965,
+    "cls": 0.00003144938083250963,
+    "javascriptBytes": 599061
+  },
+  {
+    "build": "lazy",
+    "run": 3,
+    "performance": 59,
+    "lcpMs": 5533.8786,
+    "tbtMs": 464,
+    "cls": 0,
+    "javascriptBytes": 600769
+  }
+]
